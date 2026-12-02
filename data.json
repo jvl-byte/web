@@ -52,7 +52,7 @@
       "pdf": "asd",
       "comprar": "asd",
       "precio": "asd",
-      "descargaLibre": false,
+      "descargaLibre": true,
       "agotado": false
     }
   ]
