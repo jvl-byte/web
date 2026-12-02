@@ -44,15 +44,15 @@
       "numero": "1",
       "fecha": "Diciembre 2026",
       "descripcion": {
-        "es": "asd",
-        "en": "asd",
-        "pt": "asd"
+        "es": "Primer número de la fanzine Di Poyk, en el cual se elabora acerca de la importancia de construir comunidad a la hora de armar una escena klezmer. Con redactores locales e internacionales, Di Poyk actúa como una plataforma para dar cuenta de todo lo que pasa alrededor del klezmer y la música ídish en Latinoamérica.",
+        "en": "First issue of the fanzine Di Poyk, which explores the importance of building community when creating a klezmer scene. Featuring local and international writers, Di Poyk acts as a platform to document everything happening around klezmer and Yiddish music in Latin America.",
+        "pt": "Primeira edição do fanzine Di Poyk, na qual se reflete sobre a importância de construir comunidade na hora de formar uma cena klezmer. Com redatores locais e internacionais, Di Poyk atua como uma plataforma para dar conta de tudo o que acontece em torno do klezmer e da música iídiche na América Latina."
       },
       "cover": "di-poyk-1-portada.jpg",
       "pdf": "asd",
-      "comprar": "asd",
-      "precio": "asd",
-      "descargaLibre": true,
+      "comprar": "",
+      "precio": "$7000",
+      "descargaLibre": false,
       "agotado": false
     }
   ]
