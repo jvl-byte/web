@@ -63,6 +63,13 @@ body::before {
   background: var(--paper);
   padding: 1rem 1.1rem 1rem 0.9rem;
   border-radius: 8px;
+  transition: opacity 0.25s;
+}
+
+/* Se oculta solo mientras tapa contenido (ver setupDotNavAutoHide en script.js) */
+.dot-nav.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .dot-nav-item {
@@ -135,6 +142,13 @@ body::before {
   gap: 0;
   border: 1.5px solid var(--ink);
   background: var(--paper);
+  transition: opacity 0.25s;
+}
+
+/* Se oculta al salir del hero (ver setupLangAutoHide en script.js) */
+.lang-switcher.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .lang-btn {

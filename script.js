@@ -331,6 +331,103 @@ function setupDotNav() {
   );
 
   sections.forEach(section => observer.observe(section));
+
+  setupDotNavAutoHide(document.getElementById('dotNav'));
+}
+
+// Oculta el menú de puntos mientras tape contenido (texto, imágenes, botones,
+// paneles, bordes...). Muestrea varios puntos del área que ocupa el menú y mira
+// qué hay debajo; los contenedores de ancho completo (secciones) no cuentan.
+function setupDotNavAutoHide(nav) {
+  if (!nav || !document.elementsFromPoint) return;
+
+  const MEDIA = /^(img|video|canvas|svg|iframe|picture|button|input|textarea|select)$/i;
+  const intersects = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+  function paintsOver(el, area) {
+    if (nav.contains(el) || el === document.documentElement || el === document.body) return false;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.opacity === '0') return false;
+    if (MEDIA.test(el.tagName)) return true;
+
+    // Texto: se compara contra el rectángulo real de cada línea escrita
+    for (const node of el.childNodes) {
+      if (node.nodeType === 3 && node.textContent.trim()) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) if (intersects(r, area)) return true;
+      }
+    }
+
+    // Cajas visibles (borde, fondo o sombra), salvo contenedores de ancho completo
+    if (el.getBoundingClientRect().width < window.innerWidth * 0.95) {
+      const hasBorder = ['Top', 'Right', 'Bottom', 'Left'].some(s =>
+        parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none');
+      const bg = cs.backgroundColor;
+      const hasBg = bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg);
+      if (hasBorder || hasBg || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none') return true;
+    }
+    return false;
+  }
+
+  function overlapsContent() {
+    const r = nav.getBoundingClientRect();
+    const area = { left: r.left - 4, right: r.right + 4, top: r.top - 4, bottom: r.bottom + 4 };
+    const xs = [0.1, 0.5, 0.9].map(f => area.left + (area.right - area.left) * f);
+    const ys = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1].map(f => area.top + (area.bottom - area.top) * f);
+    for (const x of xs) {
+      for (const y of ys) {
+        if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;
+        for (const el of document.elementsFromPoint(x, y)) {
+          if (paintsOver(el, area)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  let last = null;
+  const update = () => {
+    const hide = overlapsContent();
+    if (hide !== last) { nav.classList.toggle('is-hidden', hide); last = hide; }
+  };
+
+  let ticking = false;
+  const schedule = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('jevel:langchange', schedule);
+  // Los paneles se animan sin disparar scroll: se revisa de vez en cuando
+  setInterval(schedule, 300);
+  update();
+}
+
+// ---- SELECTOR DE IDIOMA: visible solo sobre el hero ----
+// Queda fijo mientras el hero (o el encabezado, en páginas sin hero) está en
+// pantalla y se oculta en cuanto se sale de él; reaparece al volver arriba.
+function setupLangAutoHide() {
+  const sw = document.querySelector('.lang-switcher');
+  const anchor = document.getElementById('hero') || document.querySelector('.page-header');
+  if (!sw || !anchor) return;
+
+  const update = () => {
+    const inHero = anchor.getBoundingClientRect().bottom > sw.getBoundingClientRect().bottom;
+    sw.classList.toggle('is-hidden', !inHero);
+  };
+
+  let ticking = false;
+  const schedule = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
 }
 
 // ---- INIT ----
@@ -341,5 +438,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupTilt();
   setupAudio();
   setupDotNav();
+  setupLangAutoHide();
   console.log('Jevel initialized successfully');
 });
