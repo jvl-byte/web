@@ -63,7 +63,7 @@
   // o: { wrap, items, state:{sel}, portrait, prev, next,
   //      title(it), short(it), year(it), tag(it), head(it), meta(it), body(it), actions(it) }
   // Todas las funciones devuelven HTML ya escapado. Cada item usa: titulo, cover.
-  function makePanels(o) {
+  function buildPanels(o) {
     const { wrap, items, state } = o;
     const n = items.length;
     if (!n) { wrap.innerHTML = `<div class="recordbox-empty">${t('recordboxEmpty')}</div>`; return; }
@@ -156,6 +156,42 @@
       if (e.key === 'ArrowRight') select(state.sel + 1);
     };
     select(state.sel);
+  }
+
+
+  // ---- Portadas: se comprueba que cada archivo exista antes de dibujar ----
+  // Si el nombre viene sin extensión (ej. "Di Poyk 1 - Portada") se prueban
+  // las extensiones habituales. Si el archivo no existe, la portada queda
+  // vacía y se usa la tapa tipográfica en vez de una imagen rota.
+  const IMG_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
+  function probe(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      const done = ok => { clearTimeout(timer); resolve(ok); };
+      const timer = setTimeout(() => done(false), 6000);
+      img.onload = () => done(true);
+      img.onerror = () => done(false);
+      img.src = src;
+    });
+  }
+  function resolveCover(it) {
+    if (!it.cover) return Promise.resolve();
+    if (it._coverP) return it._coverP; // evita comprobar dos veces si se re-renderiza
+    const orig = it.cover;
+    const hasExt = /\.[a-z0-9]{2,5}$/i.test(orig);
+    const candidates = hasExt ? [orig] : IMG_EXTS.map(e => orig + e);
+    it._coverP = (async () => {
+      let found = '';
+      for (const c of candidates) { if (await probe(c)) { found = c; break; } }
+      if (!found) console.warn('Portada no encontrada:', orig);
+      it.cover = found;
+    })();
+    return it._coverP;
+  }
+  function resolveCovers(items) { return Promise.all(items.map(resolveCover)); }
+
+  function makePanels(o) {
+    return resolveCovers(o.items || []).then(() => buildPanels(o));
   }
 
   window.JevelPanels = { t, esc, getDescripcion, asset, makePanels, openCover };
