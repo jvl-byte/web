@@ -44,14 +44,14 @@
       "numero": "1",
       "fecha": "Diciembre 2026",
       "descripcion": {
-        "es": "",
-        "en": "",
-        "pt": ""
+        "es": "asd",
+        "en": "asd",
+        "pt": "asd"
       },
       "cover": "Di Poyk 1 - Portada",
-      "pdf": "",
-      "comprar": "",
-      "precio": "",
+      "pdf": "asd",
+      "comprar": "asd",
+      "precio": "asd",
       "descargaLibre": false,
       "agotado": false
     }
