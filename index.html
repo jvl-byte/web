@@ -241,6 +241,45 @@
     return localStorage.getItem('jevel-language') || 'es';
   }
 
+  function renderRelease(data, lang) {
+    const disco = (data.discos || []).find(d => d.destacado);
+    if (!disco) return;
+
+    const listenLabel = { es: 'Escuchar en Bandcamp →', en: 'Listen on Bandcamp →', pt: 'Ouvir no Bandcamp →' };
+    const listenNow   = { es: 'Escuchar ahora', en: 'Listen now', pt: 'Ouvir agora' };
+    const descripcion = getDescripcion(disco, lang);
+
+    const coverHtml = disco.cover
+      ? `<img src="${disco.cover}" alt="${disco.subtitulo || disco.titulo}" class="cover-img" onerror="this.style.display='none'"/>`
+      : `<div style="width:100%;aspect-ratio:1;background:var(--paper-dark);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:4rem;color:var(--mid)">✦</div>`;
+
+    document.getElementById('release-inner').innerHTML = `
+      ${disco.bandcamp
+        ? `<a href="${disco.bandcamp}" target="_blank" class="cover-link" aria-label="Escuchar en Bandcamp">
+             <div class="cover-wrap">
+               ${coverHtml}
+               <div class="cover-overlay"><span>${listenLabel[lang] || listenLabel.es}</span></div>
+             </div>
+           </a>`
+        : `<div class="cover-link"><div class="cover-wrap">${coverHtml}</div></div>`
+      }
+      <div class="release-info">
+        <h2 class="release-title">${disco.titulo || ''}</h2>
+        ${disco.subtitulo  ? `<h3 class="release-subtitle">${disco.subtitulo}</h3>` : ''}
+        ${disco.artista    ? `<p class="release-artist">${disco.artista}</p>` : ''}
+        ${descripcion      ? `<p class="release-desc">${descripcion}</p>` : ''}
+        ${disco.bandcamp
+          ? `<a href="${disco.bandcamp}" target="_blank" class="btn-bandcamp">
+               <span>${listenNow[lang] || listenNow.es}</span>
+               <span class="btn-arrow">→</span>
+             </a>`
+          : ''}
+        ${(() => { const res = getReseña(disco, data); return res ? `<a href="prensa.html#${res.id}" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--mid);margin-top:0.8rem;transition:color 0.15s,border-color 0.15s" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--mid)';this.style.borderColor='var(--mid)'">${t('reviewPrefix')} ${res.titulo}</a>` : ''; })()}
+      </div>`;
+
+    if (typeof setupTilt === 'function') setupTilt();
+  }
+
   const catState = { sel: 0 };
 
   function renderRecordbox(data, lang) {
