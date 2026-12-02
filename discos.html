@@ -220,11 +220,19 @@ function getDescripcion(d, lang) {
   return desc[lang] || desc.es || desc.en || desc.pt || '';
 }
 
+// Los covers en data.json son solo el nombre del archivo; la carpeta se agrega acá.
+function asset(dir, name) {
+  if (!name) return '';
+  return /^(?:https?:|data:)|\//.test(name) ? name : dir + '/' + name;
+}
+
 async function loadDiscos() {
   try {
     const r = await fetch(`data.json?t=${Date.now()}`);
     const data = await r.json();
-    renderDiscos(data.discos || []);
+    const discos = data.discos || [];
+    discos.forEach(d => { d.cover = asset('tapas', d.cover); });
+    renderDiscos(discos);
   } catch(e) {
     document.getElementById('discos-grid').innerHTML = '<div class="empty-msg">Error al cargar discos.</div>';
   }
