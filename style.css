@@ -119,12 +119,8 @@ body::before {
 }
 
 @media (max-width: 640px) {
+  /* En celular el menú de puntos no se muestra */
   .dot-nav {
-    left: 0.3rem;
-    gap: 0.9rem;
-    padding: 0.5rem 0.55rem;
-  }
-  .dot-nav-label {
     display: none;
   }
   .dot-nav-item {
