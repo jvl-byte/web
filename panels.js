@@ -218,7 +218,8 @@
 .bm-desc { margin: 0; font-family: var(--font-body,'Libre Baskerville',serif); font-size: 0.9rem; line-height: 1.65; color: var(--mid,#5a5044); }
 .bm-action { margin-top: auto; padding: 24px 26px; background: var(--ink,#1a1209); color: var(--paper,#fafafa); box-shadow: 6px 6px 0 var(--accent,#c8440a); }
 .bm-cta { margin: 0 0 20px; font-family: var(--font-display,'Special Elite',serif); font-weight: 400; font-size: 1.55rem; line-height: 1.2; }
-.bm-pay { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 34px; padding-bottom: 18px; margin-bottom: 16px; border-bottom: 1px solid rgba(250,250,250,0.3); }
+.bm-pay { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 34px; }
+.bm-step { margin: 16px 0 0; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(250,250,250,0.3); font-family: var(--font-body,'Libre Baskerville',serif); font-size: 1rem; line-height: 1.45; font-style: italic; }
 .bm-label { display: block; margin-bottom: 7px; font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #cfc6b6; }
 .bm-price { display: block; font-family: var(--font-display,'Special Elite',serif); font-size: 2.2rem; line-height: 1; }
 .bm-aliasrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -245,7 +246,8 @@
   .bm-desc { grid-column: 1 / -1; grid-row: 2; font-size: 0.82rem; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   .bm-action { grid-column: 1 / -1; grid-row: 3; margin-top: 0; padding: 16px 16px 18px; box-shadow: 5px 5px 0 var(--accent,#c8440a); }
   .bm-cta { font-size: 1.15rem; margin-bottom: 14px; }
-  .bm-pay { gap: 12px 22px; padding-bottom: 14px; margin-bottom: 12px; }
+  .bm-pay { gap: 12px 22px; }
+  .bm-step { font-size: 0.9rem; margin-top: 12px; padding-bottom: 12px; margin-bottom: 12px; }
   .bm-price { font-size: 1.7rem; }
   .bm-alias { font-size: 1.1rem; padding: 5px 10px; }
 }
@@ -289,6 +291,7 @@
               ${it.precio ? `<div><span class="bm-label">${esc(t('fanzinePrice'))}</span><span class="bm-price">${esc(it.precio)}</span></div>` : ''}
               <div><span class="bm-label">${esc(t('fanzineAlias'))}</span><div class="bm-aliasrow"><span class="bm-alias">${esc(opts.alias)}</span><button class="pn-btn bm-copy" type="button">${esc(t('fanzineCopy'))}</button></div></div>
             </div>
+            <p class="bm-step">${esc(t('fanzineSendProof'))}</p>
             <div class="bm-contact"><span class="bm-label">${esc(t('fanzineContact'))}</span><a class="bm-mail" href="mailto:${esc(opts.email)}">${esc(opts.email)}</a></div>
             ${it.comprar ? `<a class="pn-btn bm-link" href="${esc(it.comprar)}" target="_blank" rel="noopener">${esc(t('fanzineBuyLink'))} →</a>` : ''}
           </div>
