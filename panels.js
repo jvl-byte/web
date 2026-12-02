@@ -60,7 +60,7 @@
   const pnFits = new Map(); // wrap -> fit(); se reajusta todo al cambiar el tamaño de la ventana
   window.addEventListener('resize', () => pnFits.forEach(f => f()));
 
-  // o: { wrap, items, state:{sel}, portrait, prev, next,
+  // o: { wrap, items, state:{sel}, portrait, prev, next, onBuy(item) (para botones con data-buy),
   //      title(it), short(it), year(it), tag(it), head(it), meta(it), body(it), actions(it) }
   // Todas las funciones devuelven HTML ya escapado. Cada item usa: titulo, cover.
   function makePanels(o) {
@@ -150,6 +150,7 @@
       el.querySelector('.pn-hit').addEventListener('click', () => select(i));
       const vb = el.querySelector('.view-cover');
       if (vb) vb.addEventListener('click', () => openCover(items[i]));
+      el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => o.onBuy && o.onBuy(items[i], b)));
     });
     q('.crate-prev').addEventListener('click', () => select(state.sel - 1));
     q('.crate-next').addEventListener('click', () => select(state.sel + 1));
@@ -202,5 +203,78 @@
     });
   }
 
-  window.JevelPanels = { t, esc, getDescripcion, asset, makePanels, openCover };
+
+  // ---- Ventana previa a la compra (fanzines) ----
+  // opts: { item, desc, alias, email }
+  function openBuy(opts) {
+    const it = opts.item;
+    const opener = document.activeElement;
+    const box = document.createElement('div');
+    box.className = 'bm';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', it.titulo || '');
+    const cover = it.cover
+      ? `<img src="${esc(it.cover)}" alt="" draggable="false"/>`
+      : fallbackHtml(esc(it.titulo), '');
+    box.innerHTML = `
+      <div class="bm-box">
+        <button class="bm-close" type="button" aria-label="${esc(t('fanzineClose'))}">✕</button>
+        <div class="bm-cover">${cover}</div>
+        <div class="bm-body">
+          <div>
+            ${it.numero ? `<div class="bm-num">${esc(t('fanzineIssue'))} ${esc(it.numero)}</div>` : ''}
+            <h2 class="bm-title" dir="auto">${esc(it.titulo)}</h2>
+          </div>
+          ${opts.desc ? `<div class="bm-desc">${esc(opts.desc)}</div>` : ''}
+          <div class="bm-cta">${esc(t('fanzineBuyPre'))}</div>
+          <div class="bm-rows">
+            ${it.precio ? `<div class="bm-row"><span class="bm-label">${esc(t('fanzinePrice'))}</span><span class="bm-val">${esc(it.precio)}</span></div>` : ''}
+            <div class="bm-row"><span class="bm-label">${esc(t('fanzineAlias'))}</span><span class="bm-val bm-alias">${esc(opts.alias)}</span><button class="pn-btn ghost bm-copy" type="button">${esc(t('fanzineCopy'))}</button></div>
+            <div class="bm-row"><span class="bm-label">${esc(t('fanzineContact'))}</span><a class="bm-val bm-mail" href="mailto:${esc(opts.email)}">${esc(opts.email)}</a></div>
+          </div>
+          ${it.comprar ? `<a class="pn-btn solid" href="${esc(it.comprar)}" target="_blank" rel="noopener">${esc(t('fanzineBuyLink'))} →</a>` : ''}
+        </div>
+      </div>`;
+
+    const close = () => {
+      document.removeEventListener('keydown', onKey);
+      box.remove();
+      document.body.style.overflow = '';
+      if (opener && opener.focus) opener.focus();
+    };
+    const onKey = e => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { // el foco no se escapa de la ventana
+        const f = [...box.querySelectorAll('button, a[href]')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    box.querySelector('.bm-close').addEventListener('click', close);
+
+    const copyBtn = box.querySelector('.bm-copy');
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(opts.alias); ok = true; } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = opts.alias; document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      if (ok) {
+        copyBtn.textContent = t('fanzineCopied');
+        setTimeout(() => { copyBtn.textContent = t('fanzineCopy'); }, 1800);
+      }
+    });
+
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    document.body.appendChild(box);
+    box.querySelector('.bm-close').focus();
+  }
+
+  window.JevelPanels = { t, esc, getDescripcion, asset, makePanels, openCover, openBuy };
 })();
