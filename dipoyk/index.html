@@ -4,8 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Di Poyk · Jevel</title>
-<link rel="stylesheet" href="../style.css?v=8"/>
-<link rel="stylesheet" href="../panels.css?v=8"/>
+<link rel="stylesheet" href="../style.css?v=10"/>
+<link rel="stylesheet" href="../panels.css?v=10"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -78,11 +78,13 @@
   <p class="footer-text">© 2026 Jevel · <span data-i18n="footerLocation">Buenos Aires, Argentina</span></p>
 </footer>
 
-<script src="../script.js?v=8"></script>
-<script src="../panels.js?v=8"></script>
+<script src="../script.js?v=10"></script>
+<script src="../panels.js?v=10"></script>
 <script>
 (function () {
-  const { t, esc, getDescripcion, asset, makePanels } = JevelPanels;
+  const { t, esc, getDescripcion, asset, makePanels, openBuy } = JevelPanels;
+  const PAYMENT_ALIAS = 'jeveldiscos';
+  const CONTACT_EMAIL = 'jeveldiscos@gmail.com';
   let data = null;
   const state = { sel: 0 };
 
@@ -101,12 +103,11 @@
       head: z => z.numero ? `${t('fanzineIssue')} ${esc(z.numero)}` : '',
       meta: z => esc(z.fecha),
       body: z => esc(getDescripcion(z, lang)),
+      onBuy: z => openBuy({ item: z, desc: getDescripcion(z, currentLang()), alias: PAYMENT_ALIAS, email: CONTACT_EMAIL }),
       actions: z => {
         const buy = z.agotado
           ? `<span class="pn-note">${t('fanzineSold')}</span>`
-          : z.comprar
-            ? `<a class="pn-btn solid" href="${esc(z.comprar)}" target="_blank" rel="noopener">${t('fanzineBuy')}${z.precio ? ' · ' + esc(z.precio) : ''} →</a>`
-            : '';
+          : `<button class="pn-btn solid" type="button" data-buy>${t('fanzineBuy')}${z.precio ? ' · ' + esc(z.precio) : ''} →</button>`;
         const dl = z.pdf && z.descargaLibre
           ? `<a class="pn-btn ghost" href="${esc(z.pdf)}" download target="_blank" rel="noopener">${t('fanzineDl')}</a>`
           : '';
