@@ -40,7 +40,7 @@
 .pn-hit:hover { background: rgba(26,18,9,0.14); }
 .pn-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
 .pn-panel.on .pn-hit { visibility: hidden; }
-.pn-soon { box-sizing: border-box; padding: 18px 0; border: 2px dashed var(--mid); color: var(--mid); writing-mode: vertical-rl; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; }
+.pn-soon { box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 18px 0; border: 2px dashed var(--mid); color: var(--ink); writing-mode: vertical-rl; text-align: center; font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; }
 /* Modo vertical (pantallas angostas o muchos discos) */
 .pn-grid.vert { grid-template-columns: 1fr; grid-template-rows: var(--rows); height: auto; padding-right: 0; }
 .pn-grid.vert .pn-soon { display: none; }
