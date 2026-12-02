@@ -36,5 +36,24 @@
     }
   ],
   "reseñas": [],
-  "blogs": []
+  "blogs": [],
+  "fanzines": [
+    {
+      "id": "1796185836927",
+      "titulo": "El Baile Ídish",
+      "numero": "1",
+      "fecha": "Diciembre 2026",
+      "descripcion": {
+        "es": "",
+        "en": "",
+        "pt": ""
+      },
+      "cover": "Di Poyk 1 - Portada",
+      "pdf": "",
+      "comprar": "",
+      "precio": "",
+      "descargaLibre": false,
+      "agotado": false
+    }
+  ]
 }
