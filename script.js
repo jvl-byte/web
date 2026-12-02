@@ -305,10 +305,14 @@ function setupDotNav() {
     .map(item => document.getElementById(item.dataset.section))
     .filter(Boolean);
 
+  const nav = document.getElementById('dotNav');
+  const darkSections = ['game']; // secciones con fondo oscuro
+
   const setActive = (id) => {
     navItems.forEach(item => {
       item.classList.toggle('active', item.dataset.section === id);
     });
+    if (nav) nav.classList.toggle('on-dark', darkSections.includes(id));
   };
 
   const observer = new IntersectionObserver(
