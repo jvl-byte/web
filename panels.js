@@ -204,9 +204,64 @@
   }
 
 
+  // Los estilos de esta ventana viajan dentro de panels.js (no dependen de panels.css)
+  const BUY_CSS = `
+.bm { position: fixed; inset: 0; z-index: 2000; background: rgba(26,18,9,0.72); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+.bm-box { position: relative; display: flex; gap: 34px; width: 100%; max-width: 920px; max-height: calc(100vh - 40px); overflow-y: auto; box-sizing: border-box; padding: 34px; background: var(--paper,#fafafa); border: 2px solid var(--ink,#1a1209); box-shadow: 8px 8px 0 var(--ink,#1a1209); }
+.bm-close { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; font-size: 1.1rem; color: var(--ink,#1a1209); z-index: 1; }
+.bm-close:hover { color: var(--accent,#c8440a); }
+.bm-cover { flex: 0 0 auto; align-self: flex-start; width: min(270px, calc((100vh - 150px) * 0.75)); aspect-ratio: 3 / 4; border: 2px solid var(--ink,#1a1209); box-shadow: 6px 6px 0 var(--ink,#1a1209); overflow: hidden; background: #2f6f68; color: #f3ead2; }
+.bm-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bm-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-right: 30px; }
+.bm-kicker { font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid,#5a5044); }
+.bm-title { margin: 8px 0 0; font-family: var(--font-display,'Special Elite',serif); font-weight: 400; font-size: 2.1rem; line-height: 1.08; overflow-wrap: anywhere; }
+.bm-desc { margin: 0; font-family: var(--font-body,'Libre Baskerville',serif); font-size: 0.9rem; line-height: 1.65; color: var(--mid,#5a5044); }
+.bm-action { margin-top: auto; padding: 24px 26px; background: var(--ink,#1a1209); color: var(--paper,#fafafa); box-shadow: 6px 6px 0 var(--accent,#c8440a); }
+.bm-cta { margin: 0 0 20px; font-family: var(--font-display,'Special Elite',serif); font-weight: 400; font-size: 1.55rem; line-height: 1.2; }
+.bm-pay { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 34px; padding-bottom: 18px; margin-bottom: 16px; border-bottom: 1px solid rgba(250,250,250,0.3); }
+.bm-label { display: block; margin-bottom: 7px; font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #cfc6b6; }
+.bm-price { display: block; font-family: var(--font-display,'Special Elite',serif); font-size: 2.2rem; line-height: 1; }
+.bm-aliasrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bm-alias { padding: 6px 14px; border: 2px dashed var(--paper,#fafafa); font-family: var(--font-mono,'Courier Prime',monospace); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.04em; }
+.bm-contact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.bm-contact .bm-label { margin: 0; }
+.bm-mail { font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.98rem; color: var(--paper,#fafafa); border-bottom: 1px solid var(--paper,#fafafa); text-decoration: none; overflow-wrap: anywhere; }
+.bm-mail:hover { color: #f0a070; border-color: #f0a070; }
+.bm .pn-btn { font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none; padding: 10px 16px; cursor: pointer; border: 2px solid var(--paper,#fafafa); background: var(--paper,#fafafa); color: var(--ink,#1a1209); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.bm .pn-btn:hover { background: var(--accent,#c8440a); border-color: var(--accent,#c8440a); color: var(--paper,#fafafa); }
+.bm .bm-link { display: inline-block; margin-top: 16px; background: transparent; color: var(--paper,#fafafa); }
+.bm .bm-link:hover { background: var(--paper,#fafafa); border-color: var(--paper,#fafafa); color: var(--ink,#1a1209); }
+.bm .pn-cover-fallback { box-sizing: border-box; width: 100%; height: 100%; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.bm .pn-cover-fallback b { font-family: var(--font-display,'Special Elite',serif); font-weight: 400; font-size: 2rem; line-height: 1; }
+@media (max-height: 720px) { .bm-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; } .bm-box { padding: 26px; } .bm-action { padding: 18px 22px; } .bm-cta { font-size: 1.3rem; margin-bottom: 14px; } }
+@media (max-width: 640px) {
+  .bm { padding: 12px; }
+  .bm-box { display: grid; grid-template-columns: 104px 1fr; gap: 14px 16px; padding: 18px 16px; max-height: calc(100vh - 24px); }
+  .bm-cover { grid-column: 1; grid-row: 1; width: 104px; box-shadow: 4px 4px 0 var(--ink,#1a1209); }
+  .bm-body { display: contents; }
+  .bm-head { grid-column: 2; grid-row: 1; align-self: center; padding-right: 28px; }
+  .bm-title { font-size: 1.35rem; margin-top: 6px; }
+  .bm-kicker { font-size: 0.68rem; }
+  .bm-desc { grid-column: 1 / -1; grid-row: 2; font-size: 0.82rem; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .bm-action { grid-column: 1 / -1; grid-row: 3; margin-top: 0; padding: 16px 16px 18px; box-shadow: 5px 5px 0 var(--accent,#c8440a); }
+  .bm-cta { font-size: 1.15rem; margin-bottom: 14px; }
+  .bm-pay { gap: 12px 22px; padding-bottom: 14px; margin-bottom: 12px; }
+  .bm-price { font-size: 1.7rem; }
+  .bm-alias { font-size: 1.1rem; padding: 5px 10px; }
+}
+`;
+  function ensureBuyStyles() {
+    if (document.getElementById('bm-styles')) return;
+    const st = document.createElement('style');
+    st.id = 'bm-styles';
+    st.textContent = BUY_CSS;
+    document.head.appendChild(st);
+  }
+
   // ---- Ventana previa a la compra (fanzines) ----
   // opts: { item, desc, alias, email }
   function openBuy(opts) {
+    ensureBuyStyles();
     const it = opts.item;
     const opener = document.activeElement;
     const box = document.createElement('div');
@@ -217,23 +272,26 @@
     const cover = it.cover
       ? `<img src="${esc(it.cover)}" alt="" draggable="false"/>`
       : fallbackHtml(esc(it.titulo), '');
+    const kicker = [it.numero ? `${t('fanzineIssue')} ${it.numero}` : '', it.fecha].filter(Boolean).map(esc).join(' · ');
     box.innerHTML = `
       <div class="bm-box">
         <button class="bm-close" type="button" aria-label="${esc(t('fanzineClose'))}">✕</button>
         <div class="bm-cover">${cover}</div>
         <div class="bm-body">
-          <div>
-            ${it.numero ? `<div class="bm-num">${esc(t('fanzineIssue'))} ${esc(it.numero)}</div>` : ''}
+          <div class="bm-head">
+            ${kicker ? `<div class="bm-kicker">${kicker}</div>` : ''}
             <h2 class="bm-title" dir="auto">${esc(it.titulo)}</h2>
           </div>
-          ${opts.desc ? `<div class="bm-desc">${esc(opts.desc)}</div>` : ''}
-          <div class="bm-cta">${esc(t('fanzineBuyPre'))}</div>
-          <div class="bm-rows">
-            ${it.precio ? `<div class="bm-row"><span class="bm-label">${esc(t('fanzinePrice'))}</span><span class="bm-val">${esc(it.precio)}</span></div>` : ''}
-            <div class="bm-row"><span class="bm-label">${esc(t('fanzineAlias'))}</span><span class="bm-val bm-alias">${esc(opts.alias)}</span><button class="pn-btn ghost bm-copy" type="button">${esc(t('fanzineCopy'))}</button></div>
-            <div class="bm-row"><span class="bm-label">${esc(t('fanzineContact'))}</span><a class="bm-val bm-mail" href="mailto:${esc(opts.email)}">${esc(opts.email)}</a></div>
+          ${opts.desc ? `<p class="bm-desc">${esc(opts.desc)}</p>` : ''}
+          <div class="bm-action">
+            <p class="bm-cta">${esc(t('fanzineBuyPre'))}</p>
+            <div class="bm-pay">
+              ${it.precio ? `<div><span class="bm-label">${esc(t('fanzinePrice'))}</span><span class="bm-price">${esc(it.precio)}</span></div>` : ''}
+              <div><span class="bm-label">${esc(t('fanzineAlias'))}</span><div class="bm-aliasrow"><span class="bm-alias">${esc(opts.alias)}</span><button class="pn-btn bm-copy" type="button">${esc(t('fanzineCopy'))}</button></div></div>
+            </div>
+            <div class="bm-contact"><span class="bm-label">${esc(t('fanzineContact'))}</span><a class="bm-mail" href="mailto:${esc(opts.email)}">${esc(opts.email)}</a></div>
+            ${it.comprar ? `<a class="pn-btn bm-link" href="${esc(it.comprar)}" target="_blank" rel="noopener">${esc(t('fanzineBuyLink'))} →</a>` : ''}
           </div>
-          ${it.comprar ? `<a class="pn-btn solid" href="${esc(it.comprar)}" target="_blank" rel="noopener">${esc(t('fanzineBuyLink'))} →</a>` : ''}
         </div>
       </div>`;
 
