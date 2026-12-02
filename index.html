@@ -5,87 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Jevel</title>
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="panels.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* ---- RECORD BOX ---- */
 .recordbox { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
-.recordbox-empty { padding: 3rem 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--mid); letter-spacing: 0.05em; }
 @media (max-width: 600px) { .recordbox { padding: 3rem 1rem; } }
 
-/* ---- CATÁLOGO: PANELES ---- */
-.pn-grid { --cols: none; --rows: none; --aw: 600px; display: grid; grid-template-columns: var(--cols); gap: 12px; height: 540px; margin-top: 0.4rem; padding-right: 6px; transition: grid-template-columns 0.6s cubic-bezier(0.22,1,0.36,1), grid-template-rows 0.6s cubic-bezier(0.22,1,0.36,1); }
-.pn-panel { position: relative; min-width: 0; min-height: 0; border: 2px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
-.pn-panel:not(.on):hover { transform: translateY(-10px); }
-.pn-panel.on { box-shadow: 6px 6px 0 var(--ink); }
-.pn-off { position: absolute; inset: 0; color: var(--pn-ink); background: var(--pn-bg); transition: opacity 0.35s; }
-.pn-off-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
-.pn-off.has-img { color: var(--paper); }
-.pn-off.has-img::after { content: ''; position: absolute; inset: 0; background: rgba(26,18,9,0.58); }
-.pn-off > span { position: absolute; z-index: 1; }
-.pn-num { left: 0; right: 0; top: 18px; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; }
-.pn-short { left: 50%; top: 64px; transform: translateX(-50%); writing-mode: vertical-rl; font-family: var(--font-display); font-size: 1.33rem; letter-spacing: 0.05em; white-space: nowrap; max-height: calc(100% - 120px); overflow: hidden; text-overflow: ellipsis; }
-.pn-year { left: 0; right: 0; bottom: 18px; text-align: center; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; }
-.pn-panel.on .pn-off { opacity: 0; pointer-events: none; }
-.pn-on { position: absolute; left: 0; top: 0; bottom: 0; width: var(--aw); box-sizing: border-box; padding: 28px; display: flex; gap: 28px; opacity: 0; visibility: hidden; transition: opacity 0.4s 0.2s; }
-.pn-panel.on .pn-on { opacity: 1; visibility: visible; }
-.pn-left { flex: 0 0 360px; }
-.pn-cover { box-sizing: border-box; width: 360px; height: 360px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); overflow: hidden; background: var(--pn-bg); color: var(--pn-ink); }
-.pn-cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
-.pn-cover-fallback { box-sizing: border-box; width: 100%; height: 100%; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
-.pn-cover-fallback b { font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1; }
-.pn-cover-fallback i { font-size: 0.85rem; }
-.pn-tag { margin-top: 22px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
-.pn-right { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-.pn-artist { font-style: italic; font-size: 0.86rem; line-height: 1.4; color: var(--mid); }
-.pn-title { margin: 10px 0; font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; line-height: 1.12; overflow-wrap: anywhere; }
-.pn-meta { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--mid); }
-.pn-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 6px; }
-.pn-actions .pn-btn { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none; padding: 11px 18px; cursor: pointer; border: 2px solid var(--ink); transition: background 0.15s, color 0.15s, border-color 0.15s; }
-.pn-btn.solid { color: var(--paper); background: var(--ink); box-shadow: 5px 5px 0 -2px var(--paper), 5px 5px 0 0 var(--ink); }
-.pn-btn.solid:hover { background: var(--accent); border-color: var(--accent); }
-.pn-btn.ghost { color: var(--ink); background: transparent; }
-.pn-btn.ghost:hover { background: var(--ink); color: var(--paper); }
-.pn-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: transparent; border: 0; cursor: pointer; z-index: 2; }
-.pn-hit:hover { background: rgba(26,18,9,0.14); }
-.pn-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
-.pn-panel.on .pn-hit { visibility: hidden; }
-.pn-soon { box-sizing: border-box; padding: 18px 0; border: 2px dashed var(--mid); color: var(--mid); writing-mode: vertical-rl; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; }
-/* Modo vertical (pantallas angostas o muchos discos) */
-.pn-grid.vert { grid-template-columns: 1fr; grid-template-rows: var(--rows); height: auto; padding-right: 0; }
-.pn-grid.vert .pn-soon { display: none; }
-.pn-grid.vert .pn-panel:not(.on):hover { transform: none; }
-.pn-grid.vert .pn-off { display: flex; align-items: center; gap: 14px; padding: 0 16px; }
-.pn-grid.vert .pn-off > span { position: static; text-align: left; }
-.pn-grid.vert .pn-short { writing-mode: horizontal-tb; transform: none; flex: 1; min-width: 0; max-height: none; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; }
-.pn-grid.vert .pn-on { width: 100%; flex-direction: column; gap: 20px; padding: 20px; overflow: hidden; }
-.pn-grid.vert .pn-left { flex: none; }
-.pn-grid.vert .pn-cover { width: min(100%, 320px); height: auto; aspect-ratio: 1; }
-.pn-grid.vert .pn-right { flex: none; gap: 18px; }
-
-/* Fanzines: tapa vertical + descripción */
-.pn-grid.portrait .pn-left { flex-basis: 270px; }
-.pn-grid.portrait .pn-cover { width: 270px; height: 360px; }
-.pn-desc { margin: 14px 0; min-height: 0; overflow-y: auto; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.7; color: var(--mid); white-space: pre-line; }
-.pn-note { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; color: var(--mid); padding: 11px 0; }
-.pn-grid.vert .pn-desc { overflow: visible; margin: 0; }
-.pn-grid.portrait.vert .pn-left { flex: none; }
-.pn-grid.portrait.vert .pn-cover { width: min(100%, 260px); height: auto; aspect-ratio: 3/4; }
-@media (prefers-reduced-motion: reduce) { .pn-grid, .pn-panel, .pn-on, .pn-off { transition: none !important; } }
-
-/* ---- FANZINE ---- */
+/* ---- FANZINES (acceso a /dipoyk) ---- */
 .fanzine { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
-.crate-bar { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; padding-bottom: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--mid); letter-spacing: 0.1em; }
-.crate-btn { width: 38px; height: 38px; font-family: var(--font-mono); font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); cursor: pointer; transition: background 0.15s, color 0.15s; }
-.crate-btn:hover:not(:disabled), .crate-btn:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
-.crate-btn:disabled { opacity: 0.3; cursor: default; }
-.fz-lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(26,18,9,0.94); display: none; align-items: center; justify-content: center; padding: 2rem; cursor: zoom-out; }
-.fz-lightbox.open { display: flex; }
-.fz-lightbox img { max-width: 100%; max-height: 100%; border: 2px solid var(--paper); box-shadow: 8px 8px 0 rgba(250,250,250,0.15); }
-.fz-lightbox-close { position: absolute; top: 1rem; right: 1.2rem; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); background: none; border: 1px solid rgba(250,250,250,0.4); padding: 0.4rem 0.9rem; cursor: pointer; }
-@media (max-width: 600px) {
-  .fanzine { padding: 3rem 1rem; }
-}
+.fanzine-teaser { text-align: center; padding: 1rem 0 0.5rem; }
+.fanzine-teaser-title { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; margin-bottom: 1rem; }
+.fanzine-teaser-desc { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.8; color: var(--mid); max-width: 46ch; margin: 0 auto 2rem; }
+@media (max-width: 600px) { .fanzine { padding: 3rem 1rem; } }
 </style>
 </head>
 <body>
@@ -208,10 +141,17 @@
   <div class="section-ornament">✦</div>
 </section>
 
-<!-- FANZINE -->
+<!-- FANZINES → /dipoyk -->
 <section class="fanzine" id="fanzine">
   <div class="section-label" data-i18n="fanzineLabel">fanzine</div>
-  <div id="fanzine-wrap"><div class="recordbox-empty" data-i18n="recordboxLoading">Cargando...</div></div>
+  <div class="fanzine-teaser">
+    <h2 class="fanzine-teaser-title">Di Poyk</h2>
+    <p class="fanzine-teaser-desc" data-i18n="fanzineTeaser">Todos los números de nuestros fanzines, en Di Poyk.</p>
+    <a href="dipoyk/" class="btn-bandcamp">
+      <span data-i18n="fanzineBtn">Ver los fanzines</span>
+      <span class="btn-arrow">→</span>
+    </a>
+  </div>
   <div class="section-ornament">✦</div>
 </section>
 
@@ -285,34 +225,16 @@
   <p class="footer-text"><span data-i18n="footerLocation">Buenos Aires, Argentina</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 900 600" style="vertical-align:middle;margin-left:4px"><rect width="900" height="200" y="0" fill="#74acdf"/><rect width="900" height="200" y="200" fill="#fff"/><rect width="900" height="200" y="400" fill="#74acdf"/><circle cx="450" cy="300" r="60" fill="#f6b40e" stroke="#85340a" stroke-width="4"/></svg></p>
 </footer>
 
-<div class="fz-lightbox" id="fz-lightbox" role="dialog" aria-modal="true">
-  <button class="fz-lightbox-close" id="fz-lightbox-close" type="button">Cerrar</button>
-  <img id="fz-lightbox-img" alt=""/>
-</div>
-
 <script src="script.js"></script>
+<script src="panels.js"></script>
 <script>
 (function () {
   let discosData = null; // guarda el data.json ya parseado para poder re-renderizar al cambiar idioma
 
-  // Devuelve la descripción en el idioma pedido. Acepta tanto el formato nuevo
-  // ({es,en,pt}) como discos viejos donde "descripcion" es un string simple.
-  function getDescripcion(d, lang) {
-    const desc = d.descripcion;
-    if (!desc) return '';
-    if (typeof desc === 'string') return desc;
-    return desc[lang] || desc.es || desc.en || desc.pt || '';
-  }
+  const { t, esc, getDescripcion, asset, makePanels, openCover } = JevelPanels;
 
-  // Las rutas en data.json son solo el nombre del archivo; la carpeta se agrega acá.
-  // Si el valor ya trae una carpeta o es una URL completa, se respeta tal cual.
-  function asset(dir, name) {
-    if (!name) return '';
-    return /^(?:https?:|data:)|\//.test(name) ? name : dir + '/' + name;
-  }
   function normalizeAssets(data) {
     (data.discos || []).forEach(d => { d.cover = asset('tapas', d.cover); });
-    (data.fanzines || []).forEach(z => { z.cover = asset('fanzines', z.cover); z.pdf = asset('fanzines', z.pdf); });
   }
 
   function getReseña(disco, data) {
@@ -325,180 +247,10 @@
     return localStorage.getItem('jevel-language') || 'es';
   }
 
-  function t(key) {
-    return (window._jevelT && window._jevelT[key]) || key;
-  }
-
-  function renderRelease(data, lang) {
-    const disco = (data.discos || []).find(d => d.destacado);
-    if (!disco) return;
-
-    const listenLabel = { es: 'Escuchar en Bandcamp →', en: 'Listen on Bandcamp →', pt: 'Ouvir no Bandcamp →' };
-    const listenNow   = { es: 'Escuchar ahora', en: 'Listen now', pt: 'Ouvir agora' };
-    const descripcion = getDescripcion(disco, lang);
-
-    const coverHtml = disco.cover
-      ? `<img src="${disco.cover}" alt="${disco.subtitulo || disco.titulo}" class="cover-img" onerror="this.style.display='none'"/>`
-      : `<div style="width:100%;aspect-ratio:1;background:var(--paper-dark);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:4rem;color:var(--mid)">✦</div>`;
-
-    document.getElementById('release-inner').innerHTML = `
-      ${disco.bandcamp
-        ? `<a href="${disco.bandcamp}" target="_blank" class="cover-link" aria-label="Escuchar en Bandcamp">
-             <div class="cover-wrap">
-               ${coverHtml}
-               <div class="cover-overlay"><span>${listenLabel[lang] || listenLabel.es}</span></div>
-             </div>
-           </a>`
-        : `<div class="cover-link"><div class="cover-wrap">${coverHtml}</div></div>`
-      }
-      <div class="release-info">
-        <h2 class="release-title">${disco.titulo || ''}</h2>
-        ${disco.subtitulo  ? `<h3 class="release-subtitle">${disco.subtitulo}</h3>` : ''}
-        ${disco.artista    ? `<p class="release-artist">${disco.artista}</p>` : ''}
-        ${descripcion      ? `<p class="release-desc">${descripcion}</p>` : ''}
-        ${disco.bandcamp
-          ? `<a href="${disco.bandcamp}" target="_blank" class="btn-bandcamp">
-               <span>${listenNow[lang] || listenNow.es}</span>
-               <span class="btn-arrow">→</span>
-             </a>`
-          : ''}
-        ${(() => { const res = getReseña(disco, data); return res ? `<a href="prensa.html#${res.id}" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--mid);margin-top:0.8rem;transition:color 0.15s,border-color 0.15s" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--mid)';this.style.borderColor='var(--mid)'">${t('reviewPrefix')} ${res.titulo}</a>` : ''; })()}
-      </div>`;
-
-    if (typeof setupTilt === 'function') setupTilt();
-  }
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
-  const fzLb = document.getElementById('fz-lightbox');
-  function openZineCover(z) {
-    const img = document.getElementById('fz-lightbox-img');
-    img.src = z.cover; img.alt = z.titulo || '';
-    fzLb.classList.add('open');
-    document.getElementById('fz-lightbox-close').focus();
-  }
-  fzLb.addEventListener('click', () => fzLb.classList.remove('open'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') fzLb.classList.remove('open'); });
-
   const catState = { sel: 0 };
-  const fzState = { sel: 0 };
-
-  // ---- PANELES (catálogo y fanzines) ----
-  const PN_PALETTE = [
-    { bg: '#2f6f68', ink: '#f3ead2' },
-    { bg: '#efe6d2', ink: '#1a1209' },
-    { bg: '#c8440a', ink: '#fafafa' },
-    { bg: '#7a9a6d', ink: '#1a1209' },
-    { bg: '#1a1209', ink: '#fafafa' }
-  ];
-  const PN_SOON_W = 60, PN_GAP = 12;
-  const pnFits = []; // funciones de reajuste (una por grupo de paneles) para el resize
-  window.addEventListener('resize', () => pnFits.forEach(f => f()));
-
-  // o: { wrap, items, state:{sel}, portrait, prev, next, soon,
-  //      title(it), short(it), year(it), tag(it), head(it), meta(it), body(it), actions(it) }
-  // Todas las funciones devuelven HTML ya escapado.
-  function makePanels(o) {
-    const { wrap, items, state } = o;
-    const n = items.length;
-    if (!n) { wrap.innerHTML = `<div class="recordbox-empty">${t('recordboxEmpty')}</div>`; return; }
-    if (state.sel >= n) state.sel = 0;
-
-    const panels = items.map((d, i) => {
-      const p = PN_PALETTE[i % PN_PALETTE.length];
-      const cover = d.cover
-        ? `<img src="${esc(d.cover)}" alt="" draggable="false"/>`
-        : `<div class="pn-cover-fallback"><div><b dir="auto">${esc(d.titulo)}</b></div><i>${o.head(d)}</i></div>`;
-      const body = o.body ? o.body(d) : '';
-      return `
-      <div class="pn-panel" data-i="${i}" style="--pn-bg:${p.bg};--pn-ink:${p.ink}">
-        <div class="pn-off${d.cover ? ' has-img' : ''}">
-          ${d.cover ? `<img class="pn-off-img" src="${esc(d.cover)}" alt="" loading="lazy" draggable="false"/>` : ''}
-          <span class="pn-num">${String(i + 1).padStart(2, '0')}</span>
-          <span class="pn-short" dir="auto">${o.short(d)}</span>
-          <span class="pn-year">${o.year(d)}</span>
-        </div>
-        <div class="pn-on">
-          <div class="pn-left">
-            <div class="pn-cover">${cover}</div>
-            <div class="pn-tag">${o.tag(d)}</div>
-          </div>
-          <div class="pn-right">
-            <div>
-              ${o.head(d) ? `<div class="pn-artist">${o.head(d)}</div>` : ''}
-              <h2 class="pn-title" dir="auto">${esc(d.titulo)}</h2>
-              ${o.meta(d) ? `<div class="pn-meta">${o.meta(d)}</div>` : ''}
-            </div>
-            ${body ? `<div class="pn-desc">${body}</div>` : '<div></div>'}
-            <div class="pn-actions">
-              ${o.actions(d)}
-              ${d.cover ? `<button class="pn-btn ghost view-cover" type="button">${t('fanzineView')}</button>` : ''}
-            </div>
-          </div>
-        </div>
-        <button class="pn-hit" type="button" aria-label="${esc(d.titulo)}"></button>
-      </div>`;
-    }).join('');
-
-    wrap.innerHTML = `
-      <div class="crate-bar">
-        <span class="crate-count"></span>
-        <button class="crate-btn crate-prev" type="button" aria-label="${o.prev}">←</button>
-        <button class="crate-btn crate-next" type="button" aria-label="${o.next}">→</button>
-      </div>
-      <div class="pn-grid${o.portrait ? ' portrait' : ''}">${panels}<div class="pn-soon" aria-hidden="true">${t('comingSoon')}</div></div>`;
-
-    const grid = wrap.querySelector('.pn-grid');
-    const q = s => wrap.querySelector(s);
-
-    // Ancho del panel abierto según el espacio disponible; si no alcanza para
-    // mostrar tapa + texto, pasa a modo vertical (acordeón).
-    const fit = () => {
-      const W = grid.clientWidth;
-      const cw = n <= 2 ? 120 : n <= 4 ? 96 : 72;
-      const aw = W - (n - 1) * cw - PN_SOON_W - PN_GAP * n;
-      grid.classList.toggle('vert', aw < (o.portrait ? 540 : 620));
-      grid.style.setProperty('--aw', aw + 'px');
-      grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
-      grid.style.setProperty('--rows', items.map((_, i) => (i === state.sel ? (o.portrait ? '760px' : '660px') : '64px')).join(' '));
-    };
-    pnFits[o.slot] = fit;
-
-    const select = i => {
-      if (i < 0 || i >= n) return;
-      state.sel = i;
-      wrap.querySelectorAll('.pn-panel').forEach(el => {
-        const on = +el.dataset.i === i;
-        el.classList.toggle('on', on);
-        el.querySelector('.pn-hit').setAttribute('aria-pressed', on);
-      });
-      q('.crate-count').textContent = `${i + 1} / ${n}`;
-      q('.crate-prev').disabled = i === 0;
-      q('.crate-next').disabled = i === n - 1;
-      fit();
-    };
-
-    wrap.querySelectorAll('.pn-panel').forEach(el => {
-      const i = +el.dataset.i;
-      el.querySelector('.pn-hit').addEventListener('click', () => select(i));
-      const vb = el.querySelector('.view-cover');
-      if (vb) vb.addEventListener('click', () => openZineCover(items[i]));
-    });
-    q('.crate-prev').addEventListener('click', () => select(state.sel - 1));
-    q('.crate-next').addEventListener('click', () => select(state.sel + 1));
-    wrap.onkeydown = e => {
-      if (e.key === 'ArrowLeft') select(state.sel - 1);
-      if (e.key === 'ArrowRight') select(state.sel + 1);
-    };
-    select(state.sel);
-  }
 
   function renderRecordbox(data, lang) {
-    document.getElementById('fz-lightbox-close').textContent = t('fanzineClose');
     makePanels({
-      slot: 0,
       wrap: document.getElementById('recordbox-wrap'),
       items: (data.discos || []).filter(d => d.recordbox),
       state: catState,
@@ -516,36 +268,10 @@
     });
   }
 
-  function renderFanzine(data, lang) {
-    makePanels({
-      slot: 1,
-      wrap: document.getElementById('fanzine-wrap'),
-      items: data.fanzines || [],
-      state: fzState, portrait: true,
-      prev: t('fanzinePrev'), next: t('fanzineNext'),
-      short: z => z.numero ? 'Nº ' + esc(z.numero) : esc(z.titulo),
-      year: z => esc(z.fecha),
-      tag: z => `Jevel ✦ ${esc(z.fecha)}`,
-      head: z => z.numero ? `${t('fanzineIssue')} ${esc(z.numero)}` : '',
-      meta: z => esc(z.fecha),
-      body: z => esc(getDescripcion(z, lang)),
-      actions: z => {
-        const buy = z.agotado
-          ? `<span class="pn-note">${t('fanzineSold')}</span>`
-          : z.comprar
-            ? `<a class="pn-btn solid" href="${esc(z.comprar)}" target="_blank" rel="noopener">${t('fanzineBuy')}${z.precio ? ' · ' + esc(z.precio) : ''} →</a>`
-            : '';
-        const dl = z.pdf && z.descargaLibre ? `<a class="pn-btn ghost" href="${esc(z.pdf)}" download target="_blank" rel="noopener">${t('fanzineDl')}</a>` : '';
-        return buy + dl;
-      }
-    });
-  }
-
   function renderAll(lang) {
     if (!discosData) return;
     renderRelease(discosData, lang);
     renderRecordbox(discosData, lang);
-    renderFanzine(discosData, lang);
   }
 
   async function loadData() {
