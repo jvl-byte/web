@@ -63,7 +63,7 @@
   // o: { wrap, items, state:{sel}, portrait, prev, next,
   //      title(it), short(it), year(it), tag(it), head(it), meta(it), body(it), actions(it) }
   // Todas las funciones devuelven HTML ya escapado. Cada item usa: titulo, cover.
-  function buildPanels(o) {
+  function makePanels(o) {
     const { wrap, items, state } = o;
     const n = items.length;
     if (!n) { wrap.innerHTML = `<div class="recordbox-empty">${t('recordboxEmpty')}</div>`; return; }
@@ -71,14 +71,15 @@
 
     const panels = items.map((d, i) => {
       const p = PN_PALETTE[i % PN_PALETTE.length];
-      const cover = d.cover
-        ? `<img src="${esc(d.cover)}" alt="" draggable="false"/>`
-        : `<div class="pn-cover-fallback"><div><b dir="auto">${esc(d.titulo)}</b></div><i>${o.head(d)}</i></div>`;
+      const cands = coverCandidates(d);
+      const cover = cands.length
+        ? `<img src="${esc(cands[d._ci])}" alt="" draggable="false"/>`
+        : fallbackHtml(esc(d.titulo), o.head(d));
       const body = o.body ? o.body(d) : '';
       return `
       <div class="pn-panel" data-i="${i}" style="--pn-bg:${p.bg};--pn-ink:${p.ink}">
-        <div class="pn-off${d.cover ? ' has-img' : ''}">
-          ${d.cover ? `<img class="pn-off-img" src="${esc(d.cover)}" alt="" loading="lazy" draggable="false"/>` : ''}
+        <div class="pn-off${cands.length ? ' has-img' : ''}">
+          ${cands.length ? `<img class="pn-off-img" alt="" draggable="false"/>` : ''}
           <span class="pn-num">${String(i + 1).padStart(2, '0')}</span>
           <span class="pn-short" dir="auto">${o.short(d)}</span>
           <span class="pn-year">${o.year(d)}</span>
@@ -97,7 +98,7 @@
             ${body ? `<div class="pn-desc">${body}</div>` : '<div></div>'}
             <div class="pn-actions">
               ${o.actions(d)}
-              ${d.cover ? `<button class="pn-btn ghost view-cover" type="button">${t('fanzineView')}</button>` : ''}
+              ${cands.length ? `<button class="pn-btn ghost view-cover" type="button">${t('fanzineView')}</button>` : ''}
             </div>
           </div>
         </div>
@@ -145,6 +146,7 @@
 
     wrap.querySelectorAll('.pn-panel').forEach(el => {
       const i = +el.dataset.i;
+      wireCover(el, items[i], o);
       el.querySelector('.pn-hit').addEventListener('click', () => select(i));
       const vb = el.querySelector('.view-cover');
       if (vb) vb.addEventListener('click', () => openCover(items[i]));
@@ -159,39 +161,45 @@
   }
 
 
-  // ---- Portadas: se comprueba que cada archivo exista antes de dibujar ----
-  // Si el nombre viene sin extensión (ej. "Di Poyk 1 - Portada") se prueban
-  // las extensiones habituales. Si el archivo no existe, la portada queda
-  // vacía y se usa la tapa tipográfica en vez de una imagen rota.
+  // ---- Portadas ----
+  // El nombre en data.json puede venir sin extensión (ej. "Di Poyk 1 - Portada");
+  // en ese caso se prueban las extensiones habituales, una por una, usando la
+  // propia imagen (sin esperar ni descargar nada de antemano). Si ninguna
+  // existe, se usa la tapa tipográfica en vez de una imagen rota.
   const IMG_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
-  function probe(src) {
-    return new Promise(resolve => {
-      const img = new Image();
-      const done = ok => { clearTimeout(timer); resolve(ok); };
-      const timer = setTimeout(() => done(false), 6000);
-      img.onload = () => done(true);
-      img.onerror = () => done(false);
-      img.src = src;
+  function coverCandidates(it) {
+    if (!it._cands) {
+      const base = it.cover || '';
+      it._cands = !base ? [] : /\.[a-z0-9]{2,5}$/i.test(base) ? [base] : IMG_EXTS.map(e => base + e);
+      it._ci = 0;
+    }
+    return it._cands;
+  }
+  function fallbackHtml(title, head) {
+    return `<div class="pn-cover-fallback"><div><b dir="auto">${title}</b></div><i>${head}</i></div>`;
+  }
+  // Conecta la <img> de la tapa grande de un panel: ella decide qué archivo
+  // existe; la imagen del panel cerrado copia el resultado.
+  function wireCover(panel, it, o) {
+    const cands = coverCandidates(it);
+    const img = panel.querySelector('.pn-cover img');
+    if (!img || !cands.length) return;
+    const off = panel.querySelector('.pn-off-img');
+    img.addEventListener('load', () => {
+      it.cover = cands[it._ci];
+      if (off) off.src = cands[it._ci];
     });
-  }
-  function resolveCover(it) {
-    if (!it.cover) return Promise.resolve();
-    if (it._coverP) return it._coverP; // evita comprobar dos veces si se re-renderiza
-    const orig = it.cover;
-    const hasExt = /\.[a-z0-9]{2,5}$/i.test(orig);
-    const candidates = hasExt ? [orig] : IMG_EXTS.map(e => orig + e);
-    it._coverP = (async () => {
-      let found = '';
-      for (const c of candidates) { if (await probe(c)) { found = c; break; } }
-      if (!found) console.warn('Portada no encontrada:', orig);
-      it.cover = found;
-    })();
-    return it._coverP;
-  }
-  function resolveCovers(items) { return Promise.all(items.map(resolveCover)); }
-
-  function makePanels(o) {
-    return resolveCovers(o.items || []).then(() => buildPanels(o));
+    img.addEventListener('error', () => {
+      if (it._ci < cands.length - 1) { it._ci++; img.src = cands[it._ci]; return; }
+      console.warn('Portada no encontrada:', cands[0]);
+      it.cover = ''; it._cands = [];
+      panel.querySelector('.pn-cover').innerHTML = fallbackHtml(esc(it.titulo), o.head(it));
+      const offBox = panel.querySelector('.pn-off');
+      if (off) off.remove();
+      if (offBox) offBox.classList.remove('has-img');
+      const vb = panel.querySelector('.view-cover');
+      if (vb) vb.remove();
+    });
   }
 
   window.JevelPanels = { t, esc, getDescripcion, asset, makePanels, openCover };
