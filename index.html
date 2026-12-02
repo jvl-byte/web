@@ -13,6 +13,57 @@
 .recordbox-empty { padding: 3rem 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--mid); letter-spacing: 0.05em; }
 @media (max-width: 600px) { .recordbox { padding: 3rem 1rem; } }
 
+/* ---- CATÁLOGO: PANELES ---- */
+.pn-grid { --cols: none; --rows: none; --aw: 600px; display: grid; grid-template-columns: var(--cols); gap: 12px; height: 540px; margin-top: 0.4rem; padding-right: 6px; transition: grid-template-columns 0.6s cubic-bezier(0.22,1,0.36,1), grid-template-rows 0.6s cubic-bezier(0.22,1,0.36,1); }
+.pn-panel { position: relative; min-width: 0; min-height: 0; border: 2px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+.pn-panel:not(.on):hover { transform: translateY(-10px); }
+.pn-panel.on { box-shadow: 6px 6px 0 var(--ink); }
+.pn-off { position: absolute; inset: 0; color: var(--pn-ink); background: var(--pn-bg); transition: opacity 0.35s; }
+.pn-off-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
+.pn-off.has-img { color: var(--paper); }
+.pn-off.has-img::after { content: ''; position: absolute; inset: 0; background: rgba(26,18,9,0.58); }
+.pn-off > span { position: absolute; z-index: 1; }
+.pn-num { left: 0; right: 0; top: 18px; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; }
+.pn-short { left: 50%; top: 64px; transform: translateX(-50%); writing-mode: vertical-rl; font-family: var(--font-display); font-size: 1.33rem; letter-spacing: 0.05em; white-space: nowrap; max-height: calc(100% - 120px); overflow: hidden; text-overflow: ellipsis; }
+.pn-year { left: 0; right: 0; bottom: 18px; text-align: center; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; }
+.pn-panel.on .pn-off { opacity: 0; pointer-events: none; }
+.pn-on { position: absolute; left: 0; top: 0; bottom: 0; width: var(--aw); box-sizing: border-box; padding: 28px; display: flex; gap: 28px; opacity: 0; visibility: hidden; transition: opacity 0.4s 0.2s; }
+.pn-panel.on .pn-on { opacity: 1; visibility: visible; }
+.pn-left { flex: 0 0 360px; }
+.pn-cover { box-sizing: border-box; width: 360px; height: 360px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); overflow: hidden; background: var(--pn-bg); color: var(--pn-ink); }
+.pn-cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
+.pn-cover-fallback { box-sizing: border-box; width: 100%; height: 100%; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+.pn-cover-fallback b { font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1; }
+.pn-cover-fallback i { font-size: 0.85rem; }
+.pn-tag { margin-top: 22px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+.pn-right { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.pn-artist { font-style: italic; font-size: 0.86rem; line-height: 1.4; color: var(--mid); }
+.pn-title { margin: 10px 0; font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; line-height: 1.12; overflow-wrap: anywhere; }
+.pn-meta { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--mid); }
+.pn-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 6px; }
+.pn-actions .pn-btn { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none; padding: 11px 18px; cursor: pointer; border: 2px solid var(--ink); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.pn-btn.solid { color: var(--paper); background: var(--ink); box-shadow: 5px 5px 0 -2px var(--paper), 5px 5px 0 0 var(--ink); }
+.pn-btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+.pn-btn.ghost { color: var(--ink); background: transparent; }
+.pn-btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.pn-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: transparent; border: 0; cursor: pointer; z-index: 2; }
+.pn-hit:hover { background: rgba(26,18,9,0.14); }
+.pn-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+.pn-panel.on .pn-hit { visibility: hidden; }
+.pn-soon { box-sizing: border-box; padding: 18px 0; border: 2px dashed var(--mid); color: var(--mid); writing-mode: vertical-rl; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; }
+/* Modo vertical (pantallas angostas o muchos discos) */
+.pn-grid.vert { grid-template-columns: 1fr; grid-template-rows: var(--rows); height: auto; padding-right: 0; }
+.pn-grid.vert .pn-soon { display: none; }
+.pn-grid.vert .pn-panel:not(.on):hover { transform: none; }
+.pn-grid.vert .pn-off { display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+.pn-grid.vert .pn-off > span { position: static; text-align: left; }
+.pn-grid.vert .pn-short { writing-mode: horizontal-tb; transform: none; flex: 1; min-width: 0; max-height: none; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; }
+.pn-grid.vert .pn-on { width: 100%; flex-direction: column; gap: 20px; padding: 20px; overflow: hidden; }
+.pn-grid.vert .pn-left { flex: none; }
+.pn-grid.vert .pn-cover { width: min(100%, 320px); height: auto; aspect-ratio: 1; }
+.pn-grid.vert .pn-right { flex: none; gap: 18px; }
+@media (prefers-reduced-motion: reduce) { .pn-grid, .pn-panel, .pn-on, .pn-off { transition: none !important; } }
+
 /* ---- FANZINE (cajón horizontal) ---- */
 .fanzine { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
 .crate-bar { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; padding-bottom: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--mid); letter-spacing: 0.1em; }
@@ -418,28 +469,118 @@
   const catState = { sel: 0 };
   const fzState = { sel: 0 };
 
+  // ---- CATÁLOGO EN PANELES ----
+  const PN_PALETTE = [
+    { bg: '#2f6f68', ink: '#f3ead2' },
+    { bg: '#efe6d2', ink: '#1a1209' },
+    { bg: '#c8440a', ink: '#fafafa' },
+    { bg: '#7a9a6d', ink: '#1a1209' },
+    { bg: '#1a1209', ink: '#fafafa' }
+  ];
+  const PN_SOON_W = 60, PN_GAP = 12;
+  let pnFit = null; // se reasigna en cada render; lo usa el listener de resize
+
   function renderRecordbox(data, lang) {
     document.getElementById('fz-lightbox-close').textContent = t('fanzineClose');
-    makeCrate({
-      wrap: document.getElementById('recordbox-wrap'),
-      items: (data.discos || []).filter(d => d.recordbox),
-      state: catState, sq: true,
-      prev: t('catalogPrev'), next: t('catalogNext'),
-      label: d => esc(d.subtitulo || d.titulo),
-      detail: d => {
-        const res = getReseña(d, data);
-        return `
-          ${d.artista ? `<div class="zine-num cat-artist">${esc(d.artista)}</div>` : ''}
-          <h2 class="zine-title" style="margin-bottom:0.5rem">${esc(d.titulo)}</h2>
-          <div class="zine-num" style="margin-bottom:1.8rem">${[esc(d.subtitulo), esc(d.año)].filter(Boolean).join(' · ')}</div>
-          <div class="zine-actions">
-            ${d.bandcamp ? `<a class="btn-bandcamp" href="${esc(d.bandcamp)}" target="_blank" rel="noopener"><span>${t('playlistBtn')}</span><span class="btn-arrow">→</span></a>` : ''}
-            ${res ? `<a class="btn-secondary-zine" href="prensa.html#${esc(res.id)}">${t('reviewLink')}</a>` : ''}
-            ${d.cover ? `<button class="btn-secondary-zine view-cover" type="button">${t('fanzineView')}</button>` : ''}
-          </div>`;
-      }
+    const wrap = document.getElementById('recordbox-wrap');
+    const items = (data.discos || []).filter(d => d.recordbox);
+    pnFit = null;
+    if (!items.length) { wrap.innerHTML = `<div class="recordbox-empty">${t('recordboxEmpty')}</div>`; return; }
+    const n = items.length;
+    const state = catState;
+    if (state.sel >= n) state.sel = 0;
+
+    const panels = items.map((d, i) => {
+      const p = PN_PALETTE[i % PN_PALETTE.length];
+      const short = esc(d.subtitulo || d.titulo);
+      const res = getReseña(d, data);
+      const cover = d.cover
+        ? `<img src="${esc(d.cover)}" alt="" draggable="false"/>`
+        : `<div class="pn-cover-fallback"><div><b dir="auto">${esc(d.titulo)}</b></div><i>${esc(d.artista)}</i></div>`;
+      return `
+      <div class="pn-panel" data-i="${i}" style="--pn-bg:${p.bg};--pn-ink:${p.ink}">
+        <div class="pn-off${d.cover ? ' has-img' : ''}">
+          ${d.cover ? `<img class="pn-off-img" src="${esc(d.cover)}" alt="" loading="lazy" draggable="false"/>` : ''}
+          <span class="pn-num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="pn-short" dir="auto">${short}</span>
+          <span class="pn-year">${esc(d.año)}</span>
+        </div>
+        <div class="pn-on">
+          <div class="pn-left">
+            <div class="pn-cover">${cover}</div>
+            <div class="pn-tag">Jevel ✦ ${esc(d.año)}</div>
+          </div>
+          <div class="pn-right">
+            <div>
+              ${d.artista ? `<div class="pn-artist">${esc(d.artista)}</div>` : ''}
+              <h2 class="pn-title" dir="auto">${esc(d.titulo)}</h2>
+              <div class="pn-meta">${[esc(d.subtitulo), esc(d.año)].filter(Boolean).join(' · ')}</div>
+            </div>
+            <div class="pn-actions">
+              ${d.bandcamp ? `<a class="pn-btn solid" href="${esc(d.bandcamp)}" target="_blank" rel="noopener">${t('playlistBtn')} →</a>` : ''}
+              ${res ? `<a class="pn-btn ghost" href="prensa.html#${esc(res.id)}">${t('reviewLink')}</a>` : ''}
+              ${d.cover ? `<button class="pn-btn ghost view-cover" type="button">${t('fanzineView')}</button>` : ''}
+            </div>
+          </div>
+        </div>
+        <button class="pn-hit" type="button" aria-label="${esc(d.titulo)}"></button>
+      </div>`;
+    }).join('');
+
+    wrap.innerHTML = `
+      <div class="crate-bar">
+        <span class="crate-count"></span>
+        <button class="crate-btn crate-prev" type="button" aria-label="${t('catalogPrev')}">←</button>
+        <button class="crate-btn crate-next" type="button" aria-label="${t('catalogNext')}">→</button>
+      </div>
+      <div class="pn-grid">${panels}<div class="pn-soon" aria-hidden="true">${t('comingSoon')}</div></div>`;
+
+    const grid = wrap.querySelector('.pn-grid');
+    const q = s => wrap.querySelector(s);
+
+    // Calcula el ancho del panel abierto según el ancho disponible; si no
+    // alcanza para mostrar tapa + texto, pasa a modo vertical (acordeón).
+    const fit = () => {
+      const W = grid.clientWidth;
+      const cw = n <= 2 ? 120 : n <= 4 ? 96 : 72;
+      const aw = W - (n - 1) * cw - PN_SOON_W - PN_GAP * n;
+      const vert = aw < 620;
+      grid.classList.toggle('vert', vert);
+      grid.style.setProperty('--aw', aw + 'px');
+      grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
+      grid.style.setProperty('--rows', items.map((_, i) => (i === state.sel ? '660px' : '64px')).join(' '));
+    };
+    pnFit = fit;
+
+    const select = i => {
+      if (i < 0 || i >= n) return;
+      state.sel = i;
+      wrap.querySelectorAll('.pn-panel').forEach(el => {
+        const on = +el.dataset.i === i;
+        el.classList.toggle('on', on);
+        el.querySelector('.pn-hit').setAttribute('aria-pressed', on);
+      });
+      q('.crate-count').textContent = `${i + 1} / ${n}`;
+      q('.crate-prev').disabled = i === 0;
+      q('.crate-next').disabled = i === n - 1;
+      fit();
+    };
+
+    wrap.querySelectorAll('.pn-panel').forEach(el => {
+      const i = +el.dataset.i;
+      el.querySelector('.pn-hit').addEventListener('click', () => select(i));
+      const vb = el.querySelector('.view-cover');
+      if (vb) vb.addEventListener('click', () => openZineCover(items[i]));
     });
+    q('.crate-prev').addEventListener('click', () => select(state.sel - 1));
+    q('.crate-next').addEventListener('click', () => select(state.sel + 1));
+    wrap.onkeydown = e => {
+      if (e.key === 'ArrowLeft') select(state.sel - 1);
+      if (e.key === 'ArrowRight') select(state.sel + 1);
+    };
+    select(state.sel);
   }
+  window.addEventListener('resize', () => { if (pnFit) pnFit(); });
 
   function renderFanzine(data, lang) {
     makeCrate({

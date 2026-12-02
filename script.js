@@ -36,6 +36,7 @@ const translations = {
     catalogLabel: "catálogo",
     recordboxLoading: "Cargando...",
     recordboxEmpty: "✦ &nbsp; Próximamente",
+    comingSoon: "Próximamente ✦",
     reviewLink: "Reseña →",
     pressAndBlog: "Prensa & Blog",
     navFanzine: "Fanzines",
@@ -84,6 +85,7 @@ const translations = {
     catalogLabel: "catalogue",
     recordboxLoading: "Loading...",
     recordboxEmpty: "✦ &nbsp; Coming soon",
+    comingSoon: "Coming soon ✦",
     reviewLink: "Review →",
     pressAndBlog: "Press & Blog",
     navFanzine: "Fanzines",
@@ -132,6 +134,7 @@ const translations = {
     catalogLabel: "catálogo",
     recordboxLoading: "Carregando...",
     recordboxEmpty: "✦ &nbsp; Em breve",
+    comingSoon: "Em breve ✦",
     reviewLink: "Resenha →",
     pressAndBlog: "Imprensa & Blog",
     navFanzine: "Fanzines",
@@ -305,14 +308,11 @@ function setupDotNav() {
     .map(item => document.getElementById(item.dataset.section))
     .filter(Boolean);
 
-  const nav = document.getElementById('dotNav');
-  const darkSections = ['game']; // secciones con fondo oscuro
 
   const setActive = (id) => {
     navItems.forEach(item => {
       item.classList.toggle('active', item.dataset.section === id);
     });
-    if (nav) nav.classList.toggle('on-dark', darkSections.includes(id));
   };
 
   const observer = new IntersectionObserver(
