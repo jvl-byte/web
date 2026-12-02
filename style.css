@@ -292,14 +292,6 @@ body::before {
   margin-bottom: 2rem;
 }
 
-.section-ornament {
-  text-align: center;
-  font-size: 1rem;
-  opacity: 0.3;
-  margin-top: 5rem;
-  letter-spacing: 1rem;
-}
-
 /* ---- RELEASE SECTION ---- */
 .release {
   padding: 6rem 2rem;
@@ -699,10 +691,6 @@ body::before {
   display: block;
   
 
-}
-
-.game .section-ornament {
-  color: var(--paper);
 }
 
 /* ---- CONTACT / LINKS SECTION ---- */
