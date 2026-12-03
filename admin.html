@@ -3,933 +3,1017 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Jevel · Admin</title>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Jevel · Administración</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #1a1209;
-  --paper: #f5f3f0;
-  --paper-dark: #e6dfd3;
-  --accent: #c8440a;
-  --mid: #7a6f62;
-  --border: #1a1209;
-  --font-display: 'Special Elite', serif;
-  --font-body: 'Libre Baskerville', serif;
-  --font-mono: 'Courier Prime', monospace;
+  --ink: #1a1209; --paper: #fafafa; --paper-dark: #e6dfd3; --accent: #c8440a;
+  --mid: #7a6f62; --soft: #5a5044; --ok: #2f6f4a; --warn: #a8650a; --err: #9b1c0c;
+  /* Tres fuentes, una por rol (igual que el sitio) */
+  --font-title: 'Special Elite', serif;
+  --font-text: 'Libre Baskerville', serif;
+  --font-ui: 'Courier Prime', monospace;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  min-height: 100vh;
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.5;
-}
+[hidden] { display: none !important; }
+html { font-size: 17px; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-text); line-height: 1.5; min-height: 100vh; }
+button, input, select, textarea { font: inherit; font-family: var(--font-ui); color: inherit; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 400; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* LOGIN */
-#login-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 2rem;
-}
-.login-box {
-  border: 2px solid var(--ink);
-  padding: 3rem 2.5rem;
-  max-width: 400px;
-  width: 100%;
-  box-shadow: 6px 6px 0 var(--ink);
-  background: var(--paper);
-}
-.login-logo {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  text-align: center;
-  margin-bottom: 0.3rem;
-  letter-spacing: 0.05em;
-}
-.login-sub {
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--mid);
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-.field-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--mid);
-  display: block;
-  margin-bottom: 0.5rem;
-}
-input[type="password"], input[type="text"], input[type="url"], input[type="number"], textarea, select {
-  width: 100%;
-  background: var(--paper-dark);
-  border: 1.5px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--ink);
-  padding: 0.65rem 0.9rem;
-  outline: none;
-  transition: border-color 0.2s;
-  appearance: none;
-}
-input:focus, textarea:focus, select:focus {
-  border-color: var(--accent);
-}
-textarea { resize: vertical; min-height: 100px; }
-.btn {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: var(--ink);
-  border: 2px solid var(--ink);
-  padding: 0.7rem 1.8rem;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-  width: 100%;
-  margin-top: 1.2rem;
-}
-.btn:hover { background: var(--accent); border-color: var(--accent); }
-.btn-secondary {
-  background: transparent;
-  color: var(--ink);
-  margin-top: 0.5rem;
-}
-.btn-secondary:hover { background: var(--paper-dark); border-color: var(--ink); color: var(--ink); }
-.btn-danger { background: #8b1a0a; border-color: #8b1a0a; }
-.btn-danger:hover { background: #6a1208; border-color: #6a1208; }
-.btn-sm {
-  width: auto;
-  padding: 0.4rem 1rem;
-  font-size: 0.75rem;
-  margin-top: 0;
-}
-.error-msg {
-  color: var(--accent);
-  font-size: 0.82rem;
-  margin-top: 0.8rem;
-  text-align: center;
-  min-height: 1.2em;
-}
+/* ---------- Botones ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; padding: .65rem 1.1rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; text-decoration: none; transition: background .15s, color .15s, border-color .15s; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+.btn.ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding-left: .5rem; padding-right: .5rem; }
+.btn.ghost:hover:not(:disabled) { background: transparent; color: var(--accent); }
+.btn.danger { color: var(--err); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding-left: .5rem; padding-right: .5rem; }
+.btn.danger:hover:not(:disabled) { background: var(--err); color: var(--paper); border-color: var(--err); text-decoration: none; }
+.btn.sm { padding: .45rem .8rem; font-size: .72rem; }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn.icon { width: 2.2rem; height: 2.2rem; padding: 0; font-size: 1rem; }
 
-/* APP */
-#app { display: none; }
-.topbar {
-  border-bottom: 2px solid var(--ink);
-  padding: 1rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--ink);
-  color: var(--paper);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.topbar-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  letter-spacing: 0.05em;
-}
-.topbar-sub {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(245,243,240,0.45);
-}
-.btn-logout {
-  background: transparent;
-  border: 1px solid rgba(245,243,240,0.3);
-  color: rgba(245,243,240,0.6);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.4rem 1rem;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-logout:hover { border-color: var(--paper); color: var(--paper); }
+/* ---------- Login ---------- */
+#login-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; padding: 2rem; background: var(--paper-dark); }
+.login-box { width: min(420px, 100%); background: var(--paper); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 2.2rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.login-logo { font-family: var(--font-title); font-size: 2.4rem; line-height: 1; }
+.login-sub { color: var(--soft); font-size: .95rem; margin-bottom: .4rem; }
+.login-box label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-family: var(--font-ui); }
+.login-box input { width: 100%; padding: .8rem; border: 2px solid var(--ink); background: var(--paper); font-size: .95rem; }
+.login-err { color: var(--err); font-size: .9rem; min-height: 1.3em; }
+.login-help { max-width: 420px; font-size: .88rem; color: var(--soft); line-height: 1.6; }
+.login-help ol { margin: .4rem 0 0 1.2rem; }
 
-.tabs {
-  display: flex;
-  border-bottom: 2px solid var(--ink);
-  background: var(--paper-dark);
-}
-.tab-btn {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 1rem 2rem;
-  background: none;
-  border: none;
-  border-right: 1px solid var(--ink);
-  cursor: pointer;
-  color: var(--mid);
-  transition: all 0.15s;
-}
-.tab-btn:hover { color: var(--ink); background: var(--paper); }
-.tab-btn.active { background: var(--paper); color: var(--ink); font-weight: 700; }
+/* ---------- Barra superior ---------- */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--ink); color: var(--paper); display: flex; align-items: center; gap: 1.2rem; padding: 0 1.4rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: .7rem; padding: .85rem 0; }
+.brand-name { font-family: var(--font-title); font-size: 1.5rem; line-height: 1; }
+.brand-sub { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #cfc6b6; font-family: var(--font-ui); }
+.tabs { display: flex; gap: .2rem; flex: 1; overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 4px solid transparent; color: #cfc6b6; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; padding: 1.1rem .9rem .9rem; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: .5rem; }
+.tab:hover { color: var(--paper); }
+.tab[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--accent); }
+.tab .n { background: #3a2f22; color: #fafafa; font-size: .68rem; padding: .1rem .45rem; border-radius: 99px; }
+.top-right { display: flex; align-items: center; gap: .9rem; margin-left: auto; font-size: .78rem; font-family: var(--font-ui); }
+.top-right a, .top-right button { color: var(--paper); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; letter-spacing: .06em; font-size: .78rem; }
+.top-right a:hover, .top-right button:hover { color: #f0a070; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border: 1px solid #5a4d3c; border-radius: 99px; text-decoration: none !important; }
+.chip i { width: .6rem; height: .6rem; border-radius: 50%; background: #8a7f70; display: inline-block; }
+.chip[data-s="ok"] i { background: #5fc08a; }
+.chip[data-s="busy"] i { background: #f0b34a; animation: pulse 1s infinite; }
+.chip[data-s="warn"] i { background: #f0b34a; }
+.chip[data-s="err"] i { background: #ef6b57; }
+@keyframes pulse { 50% { opacity: .25; } }
 
-.content {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 3rem 2rem;
-}
+/* ---------- Contenido ---------- */
+.content { max-width: 1000px; margin: 0 auto; padding: 2.4rem 1.4rem 8rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.6rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--ink); }
+.panel-head h1 { font-size: 2.2rem; line-height: 1.05; }
+.panel-head p { color: var(--soft); font-size: .95rem; max-width: 56ch; margin-top: .45rem; }
+.list { display: flex; flex-direction: column; gap: .9rem; }
+.empty { text-align: center; padding: 4rem 1rem; border: 2px dashed var(--mid); color: var(--soft); }
+.empty h3 { font-size: 1.4rem; margin-bottom: .5rem; color: var(--ink); }
+.empty .btn { margin-top: 1.2rem; }
 
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 1rem;
-}
-.section-title {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-}
-.count-badge {
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--mid);
-}
+.card { display: grid; grid-template-columns: auto auto 1fr auto; gap: 1rem; align-items: center; padding: .9rem 1rem; border: 2px solid var(--ink); background: var(--paper); transition: box-shadow .15s, background .3s; }
+.card:hover { box-shadow: 4px 4px 0 var(--ink); }
+.card.moved { background: #fbe9d9; }
+.pos { font-family: var(--font-ui); font-size: .8rem; color: var(--mid); width: 1.8rem; text-align: center; }
+.thumb { width: 72px; height: 72px; background: var(--paper-dark); border: 1.5px solid var(--ink); overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); color: var(--mid); font-size: 1.4rem; flex-shrink: 0; }
+.thumb.portrait { width: 56px; height: 75px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-main { min-width: 0; }
+.card-title { font-family: var(--font-title); font-size: 1.2rem; line-height: 1.15; overflow-wrap: anywhere; }
+.card-title small { font-family: var(--font-text); font-size: .85rem; color: var(--soft); margin-left: .4rem; }
+.card-meta { color: var(--soft); font-size: .88rem; margin-top: .2rem; overflow-wrap: anywhere; }
+.card-desc { color: var(--soft); font-size: .85rem; margin-top: .3rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+.badge { font-family: var(--font-ui); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .5rem; border: 1.5px solid var(--ink); background: var(--paper); }
+.badge.star { background: var(--ink); color: var(--paper); }
+.badge.warn { border-color: var(--warn); color: var(--warn); }
+.badge.off { border-color: var(--mid); color: var(--mid); border-style: dashed; }
+.card-actions { display: flex; align-items: center; gap: .3rem; }
+.move { display: flex; flex-direction: column; gap: .2rem; margin-right: .5rem; }
+.move .btn.icon { width: 1.9rem; height: 1.6rem; font-size: .8rem; }
 
-/* FORM */
-.form-panel {
-  border: 2px solid var(--ink);
-  padding: 2rem;
-  margin-bottom: 2.5rem;
-  background: var(--paper);
-  box-shadow: 4px 4px 0 var(--ink);
-  display: none;
-}
-.form-panel.open { display: block; }
-.form-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  margin-bottom: 1.8rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--paper-dark);
-}
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem 1.8rem;
-}
-.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-.form-group.full { grid-column: 1 / -1; }
-.form-actions { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
-.form-actions .btn { width: auto; margin-top: 0; }
+.order-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--ink); color: var(--paper); display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .9rem 1.2rem; box-shadow: 0 -4px 0 var(--accent); }
+.order-bar span { font-size: .95rem; }
+.order-bar .btn { border-color: var(--paper); }
+.order-bar .btn.primary { background: var(--paper); color: var(--ink); }
+.order-bar .btn.primary:hover:not(:disabled) { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.order-bar .btn:not(.primary):hover:not(:disabled) { background: var(--paper); color: var(--ink); }
 
-/* DESCRIPCIONES MULTI-IDIOMA */
-.desc-lang-group {
-  grid-column: 1 / -1;
-  border: 1.5px solid var(--ink);
-  background: var(--paper-dark);
-  padding: 1rem 1.2rem 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-.desc-lang-group > .field-label {
-  margin-bottom: 0;
-}
-.desc-lang-row { display: flex; flex-direction: column; gap: 0.35rem; }
-.desc-lang-tag {
-  font-size: 0.68rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 700;
-}
-.desc-lang-row textarea { min-height: 80px; background: var(--paper); }
+/* ---------- Panel lateral (formulario) ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(26,18,9,.6); z-index: 100; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(640px, 100%); z-index: 101; background: var(--paper); border-left: 2px solid var(--ink); display: flex; flex-direction: column; box-shadow: -8px 0 0 rgba(26,18,9,.2); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 2px solid var(--ink); background: var(--paper-dark); }
+.drawer-head h2 { font-size: 1.5rem; line-height: 1.1; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 1.4rem; display: flex; flex-direction: column; gap: 1.8rem; }
+.drawer-foot { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: 1rem 1.4rem; border-top: 2px solid var(--ink); background: var(--paper); }
+.drawer-foot .hint { flex-basis: 100%; font-size: .82rem; color: var(--soft); }
+fieldset.sec { border: 0; display: flex; flex-direction: column; gap: 1rem; }
+fieldset.sec legend { font-family: var(--font-title); font-size: 1.15rem; padding-bottom: .5rem; margin-bottom: .4rem; border-bottom: 1.5px solid var(--ink); width: 100%; }
+fieldset.sec .sec-help { font-size: .86rem; color: var(--soft); margin-top: -.4rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field.full { grid-column: 1 / -1; }
+.field label.lbl { display: block; font-family: var(--font-ui); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .35rem; }
+.field label.lbl .req { color: var(--accent); }
+.field input[type=text], .field input[type=url], .field input[type=number], .field select, .field textarea { width: 100%; padding: .7rem .75rem; border: 2px solid var(--ink); background: var(--paper); font-size: .92rem; border-radius: 0; }
+.field textarea { font-family: var(--font-text); font-size: .95rem; line-height: 1.6; min-height: 7rem; resize: vertical; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--err); background: #fdf1ef; }
+.field .help { font-size: .82rem; color: var(--soft); margin-top: .3rem; }
+.field .err { font-size: .84rem; color: var(--err); margin-top: .3rem; font-family: var(--font-ui); }
+.toggle { display: flex; gap: .8rem; align-items: flex-start; padding: .85rem 1rem; border: 2px solid var(--ink); background: var(--paper-dark); cursor: pointer; }
+.toggle input { width: 20px; height: 20px; margin-top: .15rem; accent-color: var(--ink); flex-shrink: 0; cursor: pointer; }
+.toggle b { display: block; font-family: var(--font-ui); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.toggle span { display: block; font-size: .84rem; color: var(--soft); margin-top: .15rem; }
+.lang-tabs { display: flex; gap: 0; margin-bottom: -2px; position: relative; z-index: 1; }
+.lang-tabs button { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem .9rem; border: 2px solid var(--ink); border-right-width: 0; background: var(--paper-dark); cursor: pointer; display: flex; align-items: center; gap: .4rem; }
+.lang-tabs button:last-child { border-right-width: 2px; }
+.lang-tabs button[aria-selected="true"] { background: var(--paper); border-bottom-color: var(--paper); font-weight: 700; }
+.lang-tabs .dot { width: .5rem; height: .5rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.lang-tabs .dot.on { background: var(--ink); }
+.asset { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.asset .thumb { width: 96px; height: 96px; }
+.asset .thumb.portrait { width: 80px; height: 107px; }
+.asset-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.asset-msg { font-size: .84rem; margin-top: .45rem; color: var(--soft); }
+.asset-msg.ok { color: var(--ok); } .asset-msg.warn { color: var(--warn); } .asset-msg.err { color: var(--err); }
+.asset-msg button { font: inherit; text-decoration: underline; background: none; border: 0; cursor: pointer; color: var(--accent); }
+.pos-choice { display: flex; gap: 1.4rem; font-size: .9rem; flex-wrap: wrap; }
+.pos-choice label { display: flex; gap: .45rem; align-items: center; cursor: pointer; font-family: var(--font-ui); }
 
-/* CARDS */
-.cards { display: flex; flex-direction: column; gap: 1.2rem; }
-.card {
-  border: 1.5px solid var(--ink);
-  padding: 1.5rem;
-  background: var(--paper);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  align-items: start;
-  transition: box-shadow 0.15s, transform 0.15s;
-}
-.card:hover {
-  box-shadow: 4px 4px 0 var(--ink);
-  transform: translate(-2px, -2px);
-}
-.card-title {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  margin-bottom: 0.2rem;
-}
-.card-meta {
-  font-size: 0.78rem;
-  color: var(--mid);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.6rem;
-}
-.card-desc {
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: var(--mid);
-  white-space: pre-line;
-}
-.card-desc .desc-lang-badge {
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-right: 0.4rem;
-}
-.card-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+/* ---------- Modales ---------- */
+.modal { position: fixed; inset: 0; z-index: 200; background: rgba(26,18,9,.7); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-box { background: var(--paper); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--accent); width: min(560px, 100%); max-height: 90vh; display: flex; flex-direction: column; }
+.modal-box.wide { width: min(860px, 100%); }
+.modal-head { padding: 1rem 1.3rem; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.modal-head h3 { font-size: 1.3rem; }
+.modal-body { padding: 1.3rem; overflow-y: auto; color: var(--soft); }
+.modal-foot { padding: 1rem 1.3rem; border-top: 2px solid var(--ink); display: flex; gap: .7rem; justify-content: flex-end; flex-wrap: wrap; }
+.picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .9rem; }
+.pick { border: 2px solid var(--ink); background: var(--paper); cursor: pointer; padding: 0; text-align: left; display: flex; flex-direction: column; }
+.pick:hover { box-shadow: 4px 4px 0 var(--ink); }
+.pick .pimg { aspect-ratio: 1; background: var(--paper-dark); display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 1.6rem; color: var(--mid); overflow: hidden; }
+.pick .pimg img { width: 100%; height: 100%; object-fit: cover; }
+.pick .pname { font-size: .72rem; padding: .4rem .5rem; overflow-wrap: anywhere; border-top: 1.5px solid var(--ink); }
+.toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 300; background: var(--ink); color: var(--paper); padding: .85rem 1.3rem; font-size: .92rem; max-width: min(90vw, 560px); box-shadow: 5px 5px 0 var(--accent); }
+.toast.err { background: var(--err); box-shadow: 5px 5px 0 var(--ink); }
+.loading { text-align: center; padding: 4rem 1rem; color: var(--soft); }
 
-/* STATUS */
-.status-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 0.8rem 2rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transform: translateY(100%);
-  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
-  z-index: 200;
-  text-align: center;
+@media (max-width: 720px) {
+  .topbar { padding: 0 .8rem; gap: .4rem; }
+  .brand-sub { display: none; }
+  .tabs { order: 3; flex-basis: 100%; }
+  .top-right { gap: .6rem; }
+  .content { padding: 1.6rem .9rem 8rem; }
+  .card { grid-template-columns: auto 1fr; }
+  .card .pos { display: none; }
+  .card-actions { grid-column: 1 / -1; justify-content: flex-end; border-top: 1px solid var(--paper-dark); padding-top: .6rem; }
+  .grid2 { grid-template-columns: 1fr; }
+  .drawer { width: 100%; border-left: 0; }
 }
-.status-bar.show { transform: translateY(0); }
-.status-bar.ok { background: var(--ink); color: var(--paper); }
-.status-bar.err { background: var(--accent); color: var(--paper); }
-
-.empty-state {
-  text-align: center;
-  padding: 4rem 2rem;
-  color: var(--mid);
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  border: 1px dashed var(--mid);
-}
-.empty-ornament { font-size: 2rem; margin-bottom: 1rem; opacity: 0.3; }
-
-@media (max-width: 600px) {
-  .form-grid { grid-template-columns: 1fr; }
-  .topbar { padding: 0.8rem 1rem; }
-  .content { padding: 2rem 1rem; }
-}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- ============ LOGIN ============ -->
 <div id="login-screen">
-  <div class="login-box">
+  <form class="login-box" id="login-form" autocomplete="off">
     <div class="login-logo">Jevel</div>
     <div class="login-sub">Panel de administración</div>
-    <label class="field-label" for="token-input">GitHub Token</label>
-    <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off"/>
-    <button class="btn" onclick="login()">Ingresar</button>
-    <div class="error-msg" id="login-error"></div>
-  </div>
-  <p style="font-size:0.72rem;letter-spacing:0.1em;color:var(--mid);text-align:center;max-width:340px">
-    Generá tu token en github.com/settings/tokens · Permisos necesarios: <strong>repo</strong>
-  </p>
-</div>
-
-<!-- APP -->
-<div id="app">
-  <div class="topbar">
-    <div>
-      <div class="topbar-title">Jevel Admin</div>
-      <div class="topbar-sub">jvl-byte/web</div>
-    </div>
-    <button class="btn-logout" onclick="logout()">Salir</button>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="setTab('discos')">Discos</button>
-    <button class="tab-btn" onclick="setTab('blogs')">Blog</button>
-    <button class="tab-btn" onclick="setTab('fanzines')">Fanzines</button>
-  </div>
-
-  <div class="content">
-
-    <!-- DISCOS -->
-    <div id="tab-discos">
-      <div class="section-head">
-        <div class="section-title">Discos</div>
-        <div style="display:flex;gap:0.8rem;align-items:center">
-          <span class="count-badge" id="count-discos">0 discos</span>
-          <button class="btn btn-sm" onclick="toggleForm('disco-form')">+ Agregar</button>
-        </div>
-      </div>
-      <div class="form-panel" id="disco-form">
-        <div class="form-title" id="disco-form-title">Nuevo disco</div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="field-label">Título (ídish/original)</label>
-            <input type="text" id="d-titulo" placeholder="מאַטעשפּיל"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Subtítulo (transliteración)</label>
-            <input type="text" id="d-subtitulo" placeholder="Mateshpil"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Artista(s)</label>
-            <input type="text" id="d-artista" placeholder="Julián Brenlle & ..."/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Año</label>
-            <input type="number" id="d-año" placeholder="2024"/>
-          </div>
-          <div class="desc-lang-group">
-            <label class="field-label">Descripción (por idioma)</label>
-            <div class="desc-lang-row">
-              <span class="desc-lang-tag">Español</span>
-              <textarea id="d-descripcion-es" placeholder="Una sesión klezmer..."></textarea>
-            </div>
-            <div class="desc-lang-row">
-              <span class="desc-lang-tag">English</span>
-              <textarea id="d-descripcion-en" placeholder="A klezmer session..."></textarea>
-            </div>
-            <div class="desc-lang-row">
-              <span class="desc-lang-tag">Português</span>
-              <textarea id="d-descripcion-pt" placeholder="Uma sessão klezmer..."></textarea>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="field-label">URL Bandcamp</label>
-            <input type="url" id="d-bandcamp" placeholder="https://jeveldiscos.bandcamp.com/album/..."/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Archivo de la tapa (carpeta tapas/)</label>
-            <input type="text" id="d-cover" placeholder="cover-disco.jpg"/>
-          </div>
-          <div class="form-group full">
-            <label class="field-label">Entrada de blog vinculada</label>
-            <select id="d-reseña">
-              <option value="">— Sin entrada —</option>
-            </select>
-          </div>
-          <div class="form-group" style="flex-direction:row;align-items:center;gap:0.8rem;padding:0.9rem;border:1.5px solid var(--ink);background:var(--paper-dark)">
-            <input type="checkbox" id="d-destacado" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--ink);cursor:pointer"/>
-            <div>
-              <label class="field-label" for="d-destacado" style="cursor:pointer;margin-bottom:0">★ Destacado en inicio</label>
-              <div style="font-size:0.72rem;color:var(--mid);margin-top:0.2rem">Lanzamiento principal, grande con cover. Solo uno a la vez.</div>
-            </div>
-          </div>
-          <div class="form-group" style="flex-direction:row;align-items:center;gap:0.8rem;padding:0.9rem;border:1.5px solid var(--ink);background:var(--paper-dark)">
-            <input type="checkbox" id="d-recordbox" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--ink);cursor:pointer"/>
-            <div>
-              <label class="field-label" for="d-recordbox" style="cursor:pointer;margin-bottom:0">□ Record Box</label>
-              <div style="font-size:0.72rem;color:var(--mid);margin-top:0.2rem">Aparece en la lista curada del catálogo en el inicio.</div>
-            </div>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-sm" onclick="saveItem('disco')">Guardar</button>
-          <button class="btn btn-sm btn-secondary" onclick="toggleForm('disco-form')">Cancelar</button>
-        </div>
-      </div>
-      <div class="cards" id="list-discos"></div>
-    </div>
-
-    <!-- BLOG -->
-    <div id="tab-blogs" style="display:none">
-      <div class="section-head">
-        <div class="section-title">Blog</div>
-        <div style="display:flex;gap:0.8rem;align-items:center">
-          <span class="count-badge" id="count-blogs">0 entradas</span>
-          <button class="btn btn-sm" onclick="toggleForm('blog-form')">+ Agregar</button>
-        </div>
-      </div>
-      <div class="form-panel" id="blog-form">
-        <div class="form-title" id="blog-form-title">Nueva entrada</div>
-        <div class="form-grid">
-          <div class="form-group full">
-            <label class="field-label">Título</label>
-            <input type="text" id="b-titulo" placeholder="Título de la entrada..."/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Fecha</label>
-            <input type="text" id="b-fecha" placeholder="Mayo 2025"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Categoría</label>
-            <select id="b-categoria">
-              <option value="nota">Nota</option>
-              <option value="cronica">Crónica</option>
-              <option value="entrevista">Entrevista</option>
-              <option value="editorial">Editorial</option>
-            </select>
-          </div>
-          <div class="form-group full">
-            <label class="field-label">Contenido (HTML o texto plano)</label>
-            <textarea id="b-contenido" style="min-height:200px" placeholder="Escribí el contenido acá..."></textarea>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-sm" onclick="saveItem('blog')">Guardar</button>
-          <button class="btn btn-sm btn-secondary" onclick="toggleForm('blog-form')">Cancelar</button>
-        </div>
-      </div>
-      <div class="cards" id="list-blogs"></div>
-    </div>
-
-    <!-- FANZINES -->
-    <div id="tab-fanzines" style="display:none">
-      <div class="section-head">
-        <div class="section-title">Fanzines</div>
-        <div style="display:flex;gap:0.8rem;align-items:center">
-          <span class="count-badge" id="count-fanzines">0 números</span>
-          <button class="btn btn-sm" onclick="toggleForm('fanzine-form')">+ Agregar</button>
-        </div>
-      </div>
-      <div class="form-panel" id="fanzine-form">
-        <div class="form-title" id="fanzine-form-title">Nuevo número</div>
-        <div class="form-grid">
-          <div class="form-group full">
-            <label class="field-label">Título</label>
-            <input type="text" id="f-titulo" placeholder="Título del número"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Número</label>
-            <input type="text" id="f-numero" placeholder="1"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Fecha</label>
-            <input type="text" id="f-fecha" placeholder="Marzo 2026"/>
-          </div>
-          <div class="desc-lang-group">
-            <label class="field-label">Descripción (por idioma)</label>
-            <div class="desc-lang-row"><span class="desc-lang-tag">Español</span><textarea id="f-descripcion-es"></textarea></div>
-            <div class="desc-lang-row"><span class="desc-lang-tag">English</span><textarea id="f-descripcion-en"></textarea></div>
-            <div class="desc-lang-row"><span class="desc-lang-tag">Português</span><textarea id="f-descripcion-pt"></textarea></div>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Archivo de portada (carpeta fanzines/)</label>
-            <input type="text" id="f-cover" placeholder="fanzine-01-portada.jpg"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Archivo PDF (carpeta fanzines/)</label>
-            <input type="text" id="f-pdf" placeholder="fanzine-01.pdf"/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Link de compra</label>
-            <input type="url" id="f-comprar" placeholder="https://mpago.la/..."/>
-          </div>
-          <div class="form-group">
-            <label class="field-label">Precio (texto)</label>
-            <input type="text" id="f-precio" placeholder="$5000 ARS"/>
-          </div>
-          <div class="form-group" style="flex-direction:row;align-items:center;gap:0.8rem;padding:0.9rem;border:1.5px solid var(--ink);background:var(--paper-dark)">
-            <input type="checkbox" id="f-libre" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--ink);cursor:pointer"/>
-            <div>
-              <label class="field-label" for="f-libre" style="cursor:pointer;margin-bottom:0">Descarga libre del PDF</label>
-              <div style="font-size:0.72rem;color:var(--mid);margin-top:0.2rem">Muestra el botón de descarga a todos. Si no, el PDF no se muestra en el sitio.</div>
-            </div>
-          </div>
-          <div class="form-group" style="flex-direction:row;align-items:center;gap:0.8rem;padding:0.9rem;border:1.5px solid var(--ink);background:var(--paper-dark)">
-            <input type="checkbox" id="f-agotado" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--ink);cursor:pointer"/>
-            <div>
-              <label class="field-label" for="f-agotado" style="cursor:pointer;margin-bottom:0">Agotado</label>
-              <div style="font-size:0.72rem;color:var(--mid);margin-top:0.2rem">Reemplaza el botón de compra por "Agotado".</div>
-            </div>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-sm" onclick="saveItem('fanzine')">Guardar</button>
-          <button class="btn btn-sm btn-secondary" onclick="toggleForm('fanzine-form')">Cancelar</button>
-        </div>
-      </div>
-      <div class="cards" id="list-fanzines"></div>
-    </div>
-
+    <label for="token-input">Token de GitHub</label>
+    <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" required/>
+    <button class="btn primary" type="submit">Ingresar</button>
+    <div class="login-err" id="login-error" role="alert"></div>
+  </form>
+  <div class="login-help">
+    <strong>¿Cómo consigo el token?</strong>
+    <ol>
+      <li>Entrá a <b>github.com/settings/tokens</b>.</li>
+      <li>Creá un token y tildá el permiso <b>repo</b>.</li>
+      <li>Pegalo acá. Queda guardado solo mientras esta pestaña esté abierta.</li>
+    </ol>
   </div>
 </div>
 
-<div class="status-bar" id="status-bar"></div>
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-name">Jevel</span><span class="brand-sub">Administración</span></div>
+    <nav class="tabs" role="tablist" aria-label="Secciones" id="tabs"></nav>
+    <div class="top-right">
+      <a href="./" target="_blank" rel="noopener">Ver sitio ↗</a>
+      <a class="chip" id="publish-chip" data-s="idle" target="_blank" rel="noopener" title="Estado de la publicación en GitHub"><i></i><span id="publish-text">Estado…</span></a>
+      <button type="button" id="logout">Salir</button>
+    </div>
+  </header>
+  <main class="content" id="content"></main>
+  <div class="order-bar" id="order-bar" hidden>
+    <span id="order-msg">Cambiaste el orden.</span>
+    <button class="btn primary sm" type="button" id="order-save">Guardar orden</button>
+    <button class="btn sm" type="button" id="order-discard">Descartar</button>
+  </div>
+</div>
+
+<!-- Formulario lateral -->
+<div class="overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head"><h2 id="drawer-title"></h2><button class="btn icon" type="button" id="drawer-x" aria-label="Cerrar">✕</button></div>
+  <form class="drawer-body" id="drawer-form" novalidate></form>
+  <div class="drawer-foot">
+    <button class="btn primary" type="button" id="btn-save">Guardar y publicar</button>
+    <button class="btn" type="button" id="btn-cancel">Cancelar</button>
+    <div class="hint" id="foot-hint">Al guardar, el cambio se publica en el sitio (tarda alrededor de un minuto en verse).</div>
+  </div>
+</aside>
+
+<!-- Modal genérico (confirmar / elegir archivo) -->
+<div class="modal" id="modal" hidden><div class="modal-box" id="modal-box" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
+// =====================================================================
+//  CONFIGURACIÓN
+// =====================================================================
 const REPO = 'jvl-byte/web';
 const FILE = 'data.json';
 const BRANCH = 'main';
+const API = `https://api.github.com/repos/${REPO}`;
+
+// Cada sección del panel. Define textos, campos del formulario y cómo se ve cada tarjeta.
+const SCHEMAS = {
+  discos: {
+    tab: 'Discos', singular: 'disco', newLabel: 'Nuevo disco', editLabel: 'Editar disco',
+    intro: 'Cada disco del sello. El orden de esta lista es el orden del catálogo y de la página de discos.',
+    emptyMsg: 'Todavía no cargaste ningún disco.',
+    titleOf: d => d.subtitulo || d.titulo,
+    sections: [
+      { title: 'Datos principales', fields: [
+        { k: 'titulo', label: 'Título', req: true, ph: 'מאַטעשפּיל', help: 'Como figura en la tapa (puede estar en ídish).', full: true },
+        { k: 'subtitulo', label: 'Subtítulo o transliteración', ph: 'Mateshpil' },
+        { k: 'artista', label: 'Artista(s)', req: true, ph: 'Julián Brenlle & …' },
+        { k: 'año', label: 'Año', type: 'number', ph: '2026' },
+      ]},
+      { title: 'Descripción', help: 'Texto corto sobre el disco. Si dejás un idioma vacío, el sitio muestra el español.', fields: [
+        { k: 'descripcion', type: 'i18n', rows: 5, full: true },
+      ]},
+      { title: 'Tapa y enlaces', fields: [
+        { k: 'cover', type: 'asset', dir: 'tapas', kind: 'image', label: 'Tapa', full: true, maxPx: 1400 },
+        { k: 'bandcamp', type: 'url', label: 'Link de Bandcamp', ph: 'https://jeveldiscos.bandcamp.com/album/…', full: true },
+      ]},
+      { title: 'Dónde aparece', fields: [
+        { k: 'destacado', type: 'toggle', label: 'Lanzamiento destacado', help: 'Es el disco grande de la portada de inicio. Solo uno a la vez: al marcarlo, se desmarca el anterior.' },
+        { k: 'recordbox', type: 'toggle', label: 'Mostrar en el catálogo del inicio', help: 'El orden en el catálogo es el de esta lista. En la página de discos aparecen todos.' },
+        { k: 'reseñaId', type: 'select', label: 'Entrada de blog vinculada', help: 'Si elegís una, el disco muestra un link a esa entrada.', full: true, options: () => [['', '— Ninguna —'], ...(DATA.blogs || []).map(b => [b.id, [b.titulo, b.fecha].filter(Boolean).join(' · ')])] },
+      ]},
+    ],
+  },
+  fanzines: {
+    tab: 'Fanzines', singular: 'número', newLabel: 'Nuevo número', editLabel: 'Editar número',
+    intro: 'Los números de Di Poyk (jeveldiscos.com/dipoyk). El orden de esta lista es el orden de la página.',
+    emptyMsg: 'Todavía no cargaste ningún número.',
+    titleOf: z => z.titulo,
+    sections: [
+      { title: 'Datos principales', fields: [
+        { k: 'titulo', label: 'Título', req: true, ph: 'El Baile Ídish', full: true },
+        { k: 'numero', label: 'Número', ph: '1' },
+        { k: 'fecha', label: 'Fecha', ph: 'Diciembre 2026' },
+      ]},
+      { title: 'Descripción', help: 'De qué trata este número. Si dejás un idioma vacío, el sitio muestra el español.', fields: [
+        { k: 'descripcion', type: 'i18n', rows: 5, full: true },
+      ]},
+      { title: 'Portada y archivo', fields: [
+        { k: 'cover', type: 'asset', dir: 'fanzines', kind: 'image', label: 'Portada', full: true, maxPx: 1600 },
+        { k: 'pdf', type: 'asset', dir: 'fanzines', kind: 'pdf', label: 'Archivo PDF', full: true, help: 'Solo se muestra en el sitio si activás la descarga libre.' },
+      ]},
+      { title: 'Venta', fields: [
+        { k: 'precio', label: 'Precio', ph: '$7000 ARS', help: 'Se muestra en el botón Comprar y en la ventana de compra.' },
+        { k: 'comprar', type: 'url', label: 'Link de compra (opcional)', ph: 'https://mpago.la/…', help: 'La ventana de compra ya indica alias y mail. Si cargás un link, se suma como botón extra.' },
+        { k: 'descargaLibre', type: 'toggle', label: 'Descarga libre del PDF', help: 'Muestra el botón de descarga a todos.' },
+        { k: 'agotado', type: 'toggle', label: 'Agotado', help: 'Reemplaza el botón Comprar por «Agotado».' },
+      ]},
+    ],
+  },
+  'reseñas': {
+    tab: 'Prensa', singular: 'reseña', newLabel: 'Nueva reseña', editLabel: 'Editar reseña',
+    intro: 'Lo que dicen los medios sobre Jevel. Aparecen en Prensa & Blog → Reseñas.',
+    emptyMsg: 'Todavía no cargaste ninguna reseña de prensa.',
+    titleOf: r => r.medio || 'Reseña',
+    sections: [
+      { title: 'La reseña', fields: [
+        { k: 'extracto', type: 'textarea', label: 'Extracto', req: true, full: true, rows: 5, help: 'La frase que se muestra entre comillas. Mejor corta y contundente.' },
+        { k: 'medio', label: 'Medio', req: true, ph: 'Nombre del diario o sitio' },
+        { k: 'autor', label: 'Autor/a', ph: 'Nombre de quien escribió' },
+        { k: 'fecha', label: 'Fecha', ph: 'Mayo 2026' },
+        { k: 'disco', label: 'Disco al que se refiere', list: () => (DATA.discos || []).map(d => d.subtitulo || d.titulo), ph: 'Mateshpil' },
+        { k: 'url', type: 'url', label: 'Link a la nota completa', ph: 'https://…', full: true },
+      ]},
+    ],
+  },
+  blogs: {
+    tab: 'Blog', singular: 'entrada', newLabel: 'Nueva entrada', editLabel: 'Editar entrada',
+    intro: 'Entradas propias. Aparecen en Prensa & Blog → Blog y se pueden vincular a un disco.',
+    emptyMsg: 'Todavía no escribiste ninguna entrada.',
+    titleOf: b => b.titulo,
+    sections: [
+      { title: 'La entrada', fields: [
+        { k: 'titulo', label: 'Título', req: true, full: true },
+        { k: 'fecha', label: 'Fecha', ph: 'Mayo 2026' },
+        { k: 'categoria', type: 'select', label: 'Categoría', options: () => [['nota', 'Nota'], ['cronica', 'Crónica'], ['entrevista', 'Entrevista'], ['editorial', 'Editorial']] },
+        { k: 'contenido', type: 'rich', label: 'Contenido', req: true, full: true, rows: 14, help: 'Escribí normal: una línea en blanco separa los párrafos. También podés usar HTML.' },
+      ]},
+    ],
+  },
+};
+const TYPES = Object.keys(SCHEMAS);
+
+// =====================================================================
+//  ESTADO
+// =====================================================================
 let TOKEN = '';
-let DATA = { discos: [], reseñas: [], blogs: [], fanzines: [] };
+let DATA = {};
 let FILE_SHA = '';
-let editingId = null;
-let currentType = null;
+let ORIG_ORDER = {};
+const DIRTY_ORDER = {};
+const FILES = {};            // carpeta -> [{name, url, size}] (caché del listado de GitHub)
+let currentTab = 'discos';
+let editing = { type: null, id: null, initial: '' };
 
-// ---- AUTH ----
-async function login() {
-  TOKEN = document.getElementById('token-input').value.trim();
-  document.getElementById('login-error').textContent = '';
-  if (!TOKEN) { document.getElementById('login-error').textContent = 'Ingresá tu token.'; return; }
-  try {
-    await loadData();
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    sessionStorage.setItem('jevel_token', TOKEN);
-  } catch(e) {
-    document.getElementById('login-error').textContent = 'Token inválido o sin permisos de repo.';
-  }
-}
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const strip = h => String(h || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const clip = (s, n) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s;
 
-function logout() {
-  TOKEN = '';
-  sessionStorage.removeItem('jevel_token');
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('login-screen').style.display = 'flex';
-  document.getElementById('token-input').value = '';
-}
-
-// Auto-login si hay token guardado en sesión
-window.addEventListener('DOMContentLoaded', async () => {
-  const saved = sessionStorage.getItem('jevel_token');
-  if (saved) {
-    TOKEN = saved;
-    document.getElementById('token-input').value = saved;
-    try {
-      await loadData();
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
-    } catch(e) {
-      sessionStorage.removeItem('jevel_token');
-    }
-  }
-});
-
-// ---- GITHUB API ----
-async function ghGet(path) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`, {
-    headers: { Authorization: `token ${TOKEN}`, Accept: 'application/vnd.github.v3+json' }
-  });
-  if (!r.ok) throw new Error(await r.text());
+// =====================================================================
+//  GITHUB
+// =====================================================================
+async function gh(path, opts = {}) {
+  const r = await fetch(API + path, Object.assign({}, opts, {
+    headers: Object.assign({ Authorization: `token ${TOKEN}`, Accept: 'application/vnd.github.v3+json' }, opts.headers || {}),
+  }));
+  if (!r.ok) { const e = new Error(await r.text()); e.status = r.status; throw e; }
   return r.json();
 }
-
-async function ghPut(path, content, sha, message) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
-    method: 'PUT',
-    headers: { Authorization: `token ${TOKEN}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, content: btoa(unescape(encodeURIComponent(content))), sha, branch: BRANCH })
-  });
-  if (!r.ok) throw new Error(await r.text());
-  return r.json();
-}
+const toB64 = s => btoa(unescape(encodeURIComponent(s)));
+const fromB64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
 
 async function loadData() {
-  const file = await ghGet(FILE);
-  FILE_SHA = file.sha;
-  DATA = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
-  if (!DATA.reseñas) DATA.reseñas = [];
-  if (!DATA.blogs) DATA.blogs = [];
-  if (!DATA.fanzines) DATA.fanzines = [];
-  renderAll();
+  const f = await gh(`/contents/${FILE}?ref=${BRANCH}`);
+  FILE_SHA = f.sha;
+  DATA = JSON.parse(fromB64(f.content));
+  TYPES.forEach(t => {
+    if (!Array.isArray(DATA[t])) DATA[t] = [];
+    DATA[t].forEach((x, i) => { if (!x.id) x.id = Date.now() + '-' + t + '-' + i; }); // los viejos sin id reciben uno
+  });
+  snapshotOrder();
 }
+function snapshotOrder() { TYPES.forEach(t => { ORIG_ORDER[t] = DATA[t].map(x => x.id); DIRTY_ORDER[t] = false; }); }
 
 async function saveData(msg) {
-  const res = await ghPut(FILE, JSON.stringify(DATA, null, 2), FILE_SHA, msg);
-  FILE_SHA = res.content.sha;
-}
-
-// ---- TABS ----
-function setTab(tab) {
-  ['discos','blogs','fanzines'].forEach(t => {
-    document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
-    document.querySelectorAll('.tab-btn').forEach((b,i) => {
-      b.classList.toggle('active', ['discos','blogs','fanzines'][i] === tab);
+  try {
+    const res = await gh(`/contents/${FILE}`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, content: toB64(JSON.stringify(DATA, null, 2)), sha: FILE_SHA, branch: BRANCH }),
     });
-  });
-}
-
-// ---- FORMS ----
-function toggleForm(id) {
-  const panel = document.getElementById(id);
-  panel.classList.toggle('open');
-  if (panel.classList.contains('open') && id === 'disco-form') populateReseñaSelect();
-  if (!panel.classList.contains('open')) resetForm();
-}
-
-function populateReseñaSelect(selectedId = '') {
-  const sel = document.getElementById('d-reseña');
-  if (!sel) return;
-  const blogs = DATA.blogs || [];
-  sel.innerHTML = '<option value="">— Sin entrada —</option>' +
-    blogs.map(b => {
-      const label = [b.titulo, b.fecha].filter(Boolean).join(' · ');
-      return `<option value="${b.id}" ${b.id === selectedId ? 'selected' : ''}>${label}</option>`;
-    }).join('');
-}
-
-function resetForm() {
-  editingId = null;
-  currentType = null;
-  const dest = document.getElementById('d-destacado');
-  if (dest) dest.checked = false;
-  const recbox = document.getElementById('d-recordbox');
-  if (recbox) recbox.checked = false;
-  const resSel = document.getElementById('d-reseña');
-  if (resSel) resSel.value = '';
-  ['d-titulo','d-subtitulo','d-artista','d-año','d-descripcion-es','d-descripcion-en','d-descripcion-pt','d-bandcamp','d-cover',
-   'b-titulo','b-fecha','b-contenido',
-   'f-titulo','f-numero','f-fecha','f-descripcion-es','f-descripcion-en','f-descripcion-pt','f-cover','f-pdf','f-comprar','f-precio'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-  const sel = document.getElementById('b-categoria');
-  if (sel) sel.value = 'nota';
-  ['f-libre','f-agotado'].forEach(id => { const c = document.getElementById(id); if (c) c.checked = false; });
-  document.getElementById('fanzine-form-title').textContent = 'Nuevo número';
-  document.getElementById('disco-form-title').textContent = 'Nuevo disco';
-  document.getElementById('blog-form-title').textContent = 'Nueva entrada';
-}
-
-// Devuelve el texto de descripción en un idioma dado, aceptando tanto el formato
-// nuevo (objeto {es,en,pt}) como discos viejos guardados con descripcion como string.
-function getDescLang(descripcion, lang) {
-  if (!descripcion) return '';
-  if (typeof descripcion === 'string') return descripcion;
-  return descripcion[lang] || '';
-}
-
-// ---- SAVE ----
-async function saveItem(type) {
-  let item, list, formId, msg;
-
-  if (type === 'disco') {
-    item = {
-      id: editingId || Date.now().toString(),
-      titulo: document.getElementById('d-titulo').value.trim(),
-      subtitulo: document.getElementById('d-subtitulo').value.trim(),
-      artista: document.getElementById('d-artista').value.trim(),
-      año: document.getElementById('d-año').value.trim(),
-      descripcion: {
-        es: document.getElementById('d-descripcion-es').value.trim(),
-        en: document.getElementById('d-descripcion-en').value.trim(),
-        pt: document.getElementById('d-descripcion-pt').value.trim(),
-      },
-      bandcamp: document.getElementById('d-bandcamp').value.trim(),
-      cover: document.getElementById('d-cover').value.trim(),
-      destacado: document.getElementById('d-destacado').checked,
-      recordbox: document.getElementById('d-recordbox').checked,
-      reseñaId: document.getElementById('d-reseña').value || '',
-    };
-    if (!item.titulo || !item.artista) { showStatus('Título y artista son obligatorios', 'err'); return; }
-    list = 'discos'; formId = 'disco-form'; msg = `Admin: ${editingId ? 'editar' : 'agregar'} disco ${item.subtitulo || item.titulo}`;
-    // Solo un disco destacado a la vez
-    if (item.destacado) DATA.discos.forEach(d => { if (d.id !== item.id) d.destacado = false; });
+    FILE_SHA = res.content.sha;
+  } catch (e) {
+    if (e.status === 409) throw new Error('Los datos cambiaron en GitHub desde que abriste el panel (¿otra pestaña o persona?). Recargá la página y repetí el cambio.');
+    throw e;
   }
+  snapshotOrder();
+  startPublishWatch();
+}
 
-  if (type === 'blog') {
-    item = {
-      id: editingId || Date.now().toString(),
-      titulo: document.getElementById('b-titulo').value.trim(),
-      fecha: document.getElementById('b-fecha').value.trim(),
-      categoria: document.getElementById('b-categoria').value,
-      contenido: document.getElementById('b-contenido').value.trim(),
-    };
-    if (!item.titulo || !item.contenido) { showStatus('Título y contenido son obligatorios', 'err'); return; }
-    list = 'blogs'; formId = 'blog-form'; msg = `Admin: ${editingId ? 'editar' : 'agregar'} entrada ${item.titulo}`;
-  }
-
-  if (type === 'fanzine') {
-    item = {
-      id: editingId || Date.now().toString(),
-      titulo: document.getElementById('f-titulo').value.trim(),
-      numero: document.getElementById('f-numero').value.trim(),
-      fecha: document.getElementById('f-fecha').value.trim(),
-      descripcion: {
-        es: document.getElementById('f-descripcion-es').value.trim(),
-        en: document.getElementById('f-descripcion-en').value.trim(),
-        pt: document.getElementById('f-descripcion-pt').value.trim(),
-      },
-      cover: document.getElementById('f-cover').value.trim(),
-      pdf: document.getElementById('f-pdf').value.trim(),
-      comprar: document.getElementById('f-comprar').value.trim(),
-      precio: document.getElementById('f-precio').value.trim(),
-      descargaLibre: document.getElementById('f-libre').checked,
-      agotado: document.getElementById('f-agotado').checked,
-    };
-    if (!item.titulo) { showStatus('El título es obligatorio', 'err'); return; }
-    list = 'fanzines'; formId = 'fanzine-form'; msg = `Admin: ${editingId ? 'editar' : 'agregar'} fanzine ${item.titulo}`;
-  }
-
+// ---- Estado de la publicación (la ejecución "pages build and deployment" de GitHub) ----
+let watchTimer = null, saveStamp = 0;
+function setChip(s, text) { const c = $('#publish-chip'); c.dataset.s = s; $('#publish-text').textContent = text; }
+async function refreshChip() {
   try {
-    showStatus('Guardando...', 'ok');
-    if (editingId) {
-      const idx = DATA[list].findIndex(x => x.id === editingId);
-      if (idx > -1) DATA[list][idx] = item;
-    } else {
-      DATA[list].unshift(item);
-    }
-    await saveData(msg);
-    renderAll();
-    document.getElementById(formId).classList.remove('open');
-    resetForm();
-    showStatus('Guardado y publicado ✦', 'ok');
-  } catch(e) {
-    showStatus('Error al guardar: ' + e.message, 'err');
-  }
+    const j = await gh(`/actions/runs?per_page=8&branch=${BRANCH}`);
+    const run = (j.workflow_runs || []).find(r => /pages/i.test(r.name || '')) || (j.workflow_runs || [])[0];
+    $('#publish-chip').href = (run && run.html_url) || `https://github.com/${REPO}/actions`;
+    if (!run) { setChip('idle', 'Sin datos'); return null; }
+    if (run.status !== 'completed') setChip('busy', 'Publicando…');
+    else if (run.conclusion === 'success') setChip('ok', 'Publicado');
+    else if (run.conclusion === 'cancelled') setChip('warn', 'Publicación cancelada');
+    else setChip('err', 'Error al publicar');
+    return run;
+  } catch (e) { setChip('idle', 'Estado no disponible'); return null; }
+}
+function startPublishWatch() {
+  saveStamp = Date.now();
+  setChip('busy', 'Publicando…');
+  clearInterval(watchTimer);
+  let tries = 0;
+  watchTimer = setInterval(async () => {
+    tries++;
+    const run = await refreshChip();
+    const finished = run && run.status === 'completed' && new Date(run.created_at).getTime() >= saveStamp - 20000;
+    if (finished || tries > 40) clearInterval(watchTimer);
+  }, 6000);
 }
 
-// ---- EDIT ----
-function editItem(type, id) {
-  const item = DATA[type].find(x => x.id === id);
-  if (!item) return;
-  editingId = id;
-  currentType = type;
+// ---- Archivos del repositorio (tapas/, fanzines/) ----
+async function listDir(dir, force) {
+  if (FILES[dir] && !force) return FILES[dir];
+  try {
+    const arr = await gh(`/contents/${dir}?ref=${BRANCH}`);
+    FILES[dir] = arr.filter(x => x.type === 'file').map(x => ({ name: x.name, url: x.download_url, size: x.size }));
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    FILES[dir] = [];
+  }
+  return FILES[dir];
+}
+const safeName = n => {
+  const m = n.match(/^(.*?)(\.[A-Za-z0-9]+)?$/);
+  const base = m[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'archivo';
+  return base + (m[2] || '').toLowerCase();
+};
+function uniqueName(name, taken) {
+  if (!taken.has(name.toLowerCase())) return name;
+  const m = name.match(/^(.*?)(\.[a-z0-9]+)?$/);
+  let i = 2;
+  while (taken.has(`${m[1]}-${i}${m[2] || ''}`.toLowerCase())) i++;
+  return `${m[1]}-${i}${m[2] || ''}`;
+}
+function loadBitmap(file) {
+  if (window.createImageBitmap) return createImageBitmap(file);
+  return new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i); i.onerror = rej;
+    i.src = URL.createObjectURL(file);
+    setTimeout(() => rej(new Error('timeout')), 6000);
+  });
+}
+// Achica las imágenes grandes antes de subirlas (el sitio carga más rápido, sobre todo en celular)
+async function optimizeImage(file, maxPx) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return { blob: file, name: file.name };
+  try {
+    const bmp = await loadBitmap(file);
+    const w = bmp.naturalWidth || bmp.width, h = bmp.naturalHeight || bmp.height;
+    const scale = Math.min(1, maxPx / Math.max(w, h));
+    if (scale === 1 && file.size <= 700 * 1024) return { blob: file, name: file.name };
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.88));
+    if (!blob || (scale === 1 && blob.size >= file.size)) return { blob: file, name: file.name };
+    return { blob, name: file.name.replace(/\.\w+$/, '') + '.jpg' };
+  } catch (e) { return { blob: file, name: file.name }; }
+}
+function blobToB64(blob) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(String(fr.result).split(',')[1]);
+    fr.onerror = rej;
+    fr.readAsDataURL(blob);
+  });
+}
+async function uploadFile(file, dir, maxPx) {
+  const opt = file.type.startsWith('image/') ? await optimizeImage(file, maxPx || 1600) : { blob: file, name: file.name };
+  const files = await listDir(dir, true);
+  const name = uniqueName(safeName(opt.name), new Set(files.map(f => f.name.toLowerCase())));
+  const res = await gh(`/contents/${dir}/${name}`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: `Admin: subir ${dir}/${name}`, content: await blobToB64(opt.blob), branch: BRANCH }),
+  });
+  const url = (res.content && res.content.download_url) || '';
+  FILES[dir].push({ name, url, size: opt.blob.size });
+  startPublishWatch();
+  return { name, url, blob: opt.blob };
+}
+const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
+function assetStatus(dir, name) {
+  if (!name) return 'none';
+  const files = FILES[dir];
+  if (!files) return 'unknown';
+  if (files.some(f => f.name === name)) return 'ok';
+  if (!/\.[A-Za-z0-9]{2,5}$/.test(name) && files.some(f => f.name.startsWith(name + '.'))) return 'noext';
+  return 'missing';
+}
 
+// =====================================================================
+//  DIÁLOGOS Y AVISOS
+// =====================================================================
+let toastTimer;
+function toast(msg, type) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'toast' + (type === 'err' ? ' err' : ''); t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, type === 'err' ? 9000 : 4500);
+}
+function openModal(html, opts = {}) {
+  const box = $('#modal-box');
+  box.className = 'modal-box' + (opts.wide ? ' wide' : '');
+  box.innerHTML = html;
+  $('#modal').hidden = false;
+  return box;
+}
+function closeModal() { $('#modal').hidden = true; $('#modal-box').innerHTML = ''; }
+function confirmDialog({ title, message, confirmLabel = 'Aceptar', danger = false }) {
+  return new Promise(resolve => {
+    const box = openModal(`
+      <div class="modal-head"><h3>${esc(title)}</h3></div>
+      <div class="modal-body">${message}</div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-r="0">Cancelar</button>
+        <button class="btn ${danger ? 'danger' : 'primary'}" type="button" data-r="1" style="${danger ? 'border-color:var(--err);color:var(--err);text-decoration:none' : ''}">${esc(confirmLabel)}</button>
+      </div>`);
+    const done = v => { closeModal(); document.removeEventListener('keydown', onKey); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') done(false); };
+    document.addEventListener('keydown', onKey);
+    $$('[data-r]', box).forEach(b => b.addEventListener('click', () => done(b.dataset.r === '1')));
+    $('[data-r="0"]', box).focus();
+  });
+}
+
+// =====================================================================
+//  SESIÓN
+// =====================================================================
+async function enter(token) {
+  TOKEN = token;
+  await loadData();
+  sessionStorage.setItem('jevel_token', TOKEN);
+  $('#login-screen').hidden = true;
+  $('#app').hidden = false;
+  buildShell();
+  refreshChip();
+  // En segundo plano: ver qué archivos hay, para avisar si una tapa no existe
+  Promise.all([listDir('tapas'), listDir('fanzines')]).then(renderAll).catch(() => {});
+}
+$('#login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const tok = $('#token-input').value.trim();
+  const err = $('#login-error');
+  err.textContent = '';
+  if (!tok) { err.textContent = 'Ingresá tu token.'; return; }
+  try { await enter(tok); }
+  catch (x) { err.textContent = 'Token inválido o sin permiso «repo».'; }
+});
+$('#logout').addEventListener('click', () => {
+  sessionStorage.removeItem('jevel_token');
+  TOKEN = '';
+  $('#app').hidden = true; $('#login-screen').hidden = false; $('#token-input').value = '';
+});
+window.addEventListener('DOMContentLoaded', async () => {
+  const saved = sessionStorage.getItem('jevel_token');
+  if (!saved) return;
+  try { await enter(saved); } catch (e) { sessionStorage.removeItem('jevel_token'); }
+});
+window.addEventListener('beforeunload', e => {
+  if (TYPES.some(t => DIRTY_ORDER[t])) { e.preventDefault(); e.returnValue = ''; }
+});
+
+// =====================================================================
+//  ESTRUCTURA: pestañas + paneles
+// =====================================================================
+function buildShell() {
+  $('#tabs').innerHTML = TYPES.map(t => `<button class="tab" role="tab" data-tab="${t}" aria-selected="false"><span>${esc(SCHEMAS[t].tab)}</span><span class="n" id="n-${t}">0</span></button>`).join('');
+  $('#content').innerHTML = TYPES.map(t => `
+    <section class="panel" id="panel-${t}" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div><h1>${esc(SCHEMAS[t].tab)}</h1><p>${esc(SCHEMAS[t].intro)}</p></div>
+        <button class="btn primary" type="button" data-new="${t}">+ ${esc(SCHEMAS[t].newLabel)}</button>
+      </div>
+      <div class="list" id="list-${t}"></div>
+    </section>`).join('');
+  $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $$('[data-new]').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.new, null)));
+  TYPES.forEach(t => $(`#list-${t}`).addEventListener('click', onListClick));
+  const fromHash = location.hash.slice(1);
+  const start = TYPES.includes(decodeURIComponent(fromHash)) ? decodeURIComponent(fromHash) : (sessionStorage.getItem('jevel_tab') || 'discos');
+  renderAll();
+  setTab(TYPES.includes(start) ? start : 'discos');
+}
+function setTab(t) {
+  currentTab = t;
+  sessionStorage.setItem('jevel_tab', t);
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  TYPES.forEach(x => { $(`#panel-${x}`).hidden = x !== t; });
+  updateOrderBar();
+}
+function renderAll() { TYPES.forEach(renderList); updateOrderBar(); }
+
+// =====================================================================
+//  LISTAS
+// =====================================================================
+function assetUrl(dir, name) { return name ? `${dir}/${encodeURI(name)}` : ''; }
+function thumbHtml(dir, name, portrait) {
+  const f = (FILES[dir] || []).find(x => x.name === name);
+  const raw = f && f.url ? f.url : '';
+  const src = assetUrl(dir, name);
+  return `<div class="thumb${portrait ? ' portrait' : ''}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="${raw ? `if(!this.dataset.r){this.dataset.r=1;this.src='${esc(raw)}';return}` : ''}this.remove()"/>` : ''}${src ? '' : '✦'}</div>`;
+}
+function coverBadge(dir, name) {
+  const s = assetStatus(dir, name);
+  if (s === 'none') return '<span class="badge warn">Sin tapa</span>';
+  if (s === 'missing') return '<span class="badge warn">⚠ Tapa no encontrada</span>';
+  if (s === 'noext') return '<span class="badge warn">⚠ Tapa sin extensión</span>';
+  return '';
+}
+function cardFor(type, item, idx, list) {
+  let thumb = '', title = '', meta = '', desc = '', badges = '';
   if (type === 'discos') {
-    document.getElementById('disco-form-title').textContent = 'Editar disco';
-    document.getElementById('d-titulo').value = item.titulo || '';
-    document.getElementById('d-subtitulo').value = item.subtitulo || '';
-    document.getElementById('d-artista').value = item.artista || '';
-    document.getElementById('d-año').value = item.año || '';
-    document.getElementById('d-descripcion-es').value = getDescLang(item.descripcion, 'es');
-    document.getElementById('d-descripcion-en').value = getDescLang(item.descripcion, 'en');
-    document.getElementById('d-descripcion-pt').value = getDescLang(item.descripcion, 'pt');
-    document.getElementById('d-bandcamp').value = item.bandcamp || '';
-    document.getElementById('d-cover').value = item.cover || '';
-    document.getElementById('d-destacado').checked = item.destacado || false;
-    document.getElementById('d-recordbox').checked = item.recordbox || false;
-    populateReseñaSelect(item.reseñaId || '');
-    document.getElementById('disco-form').classList.add('open');
-    setTab('discos');
+    thumb = thumbHtml('tapas', item.cover);
+    title = `${esc(item.subtitulo || item.titulo)}${item.subtitulo ? `<small dir="auto">${esc(item.titulo)}</small>` : ''}`;
+    meta = [item.artista, item.año].filter(Boolean).map(esc).join(' · ');
+    const d = typeof item.descripcion === 'string' ? item.descripcion : (item.descripcion && item.descripcion.es) || '';
+    desc = esc(strip(d));
+    const rbPos = item.recordbox ? list.filter(x => x.recordbox).findIndex(x => x.id === item.id) + 1 : 0;
+    badges = (item.destacado ? '<span class="badge star">★ Destacado en inicio</span>' : '') +
+             (item.recordbox ? `<span class="badge">Catálogo n.º ${rbPos}</span>` : '<span class="badge off">Fuera del catálogo</span>') +
+             coverBadge('tapas', item.cover);
+  } else if (type === 'fanzines') {
+    thumb = thumbHtml('fanzines', item.cover, true);
+    title = esc((item.numero ? `N.º ${item.numero} · ` : '') + item.titulo);
+    meta = [item.fecha, item.precio].filter(Boolean).map(esc).join(' · ');
+    const d = typeof item.descripcion === 'string' ? item.descripcion : (item.descripcion && item.descripcion.es) || '';
+    desc = esc(strip(d));
+    badges = (item.agotado ? '<span class="badge star">Agotado</span>' : '') +
+             (item.descargaLibre ? '<span class="badge">PDF de descarga libre</span>' : '') +
+             coverBadge('fanzines', item.cover);
+  } else if (type === 'reseñas') {
+    thumb = '<div class="thumb">«»</div>';
+    title = esc(item.medio || 'Sin medio');
+    meta = [item.autor, item.fecha, item.disco ? 're: ' + item.disco : ''].filter(Boolean).map(esc).join(' · ');
+    desc = esc(strip(item.extracto));
+  } else {
+    thumb = '<div class="thumb">✎</div>';
+    title = esc(item.titulo);
+    const cat = { nota: 'Nota', cronica: 'Crónica', entrevista: 'Entrevista', editorial: 'Editorial' }[item.categoria] || item.categoria;
+    meta = [cat, item.fecha].filter(Boolean).map(esc).join(' · ');
+    desc = esc(clip(strip(item.contenido), 200));
+    const linked = (DATA.discos || []).filter(d => d.reseñaId === item.id);
+    badges = linked.map(d => `<span class="badge">Vinculada a ${esc(d.subtitulo || d.titulo)}</span>`).join('');
   }
-  if (type === 'fanzines') {
-    document.getElementById('fanzine-form-title').textContent = 'Editar número';
-    document.getElementById('f-titulo').value = item.titulo || '';
-    document.getElementById('f-numero').value = item.numero || '';
-    document.getElementById('f-fecha').value = item.fecha || '';
-    document.getElementById('f-descripcion-es').value = getDescLang(item.descripcion, 'es');
-    document.getElementById('f-descripcion-en').value = getDescLang(item.descripcion, 'en');
-    document.getElementById('f-descripcion-pt').value = getDescLang(item.descripcion, 'pt');
-    document.getElementById('f-cover').value = item.cover || '';
-    document.getElementById('f-pdf').value = item.pdf || '';
-    document.getElementById('f-comprar').value = item.comprar || '';
-    document.getElementById('f-precio').value = item.precio || '';
-    document.getElementById('f-libre').checked = !!item.descargaLibre;
-    document.getElementById('f-agotado').checked = !!item.agotado;
-    document.getElementById('fanzine-form').classList.add('open');
-    setTab('fanzines');
-  }
-  if (type === 'blogs') {
-    document.getElementById('blog-form-title').textContent = 'Editar entrada';
-    document.getElementById('b-titulo').value = item.titulo || '';
-    document.getElementById('b-fecha').value = item.fecha || '';
-    document.getElementById('b-categoria').value = item.categoria || 'nota';
-    document.getElementById('b-contenido').value = item.contenido || '';
-    document.getElementById('blog-form').classList.add('open');
-    setTab('blogs');
-  }
+  return `
+  <article class="card" data-id="${esc(item.id)}">
+    <div class="pos">${idx + 1}</div>
+    ${thumb}
+    <div class="card-main">
+      <div class="card-title" dir="auto">${title}</div>
+      ${meta ? `<div class="card-meta">${meta}</div>` : ''}
+      ${desc ? `<div class="card-desc">${desc}</div>` : ''}
+      ${badges ? `<div class="badges">${badges}</div>` : ''}
+    </div>
+    <div class="card-actions">
+      <div class="move">
+        <button class="btn icon" type="button" data-act="up" data-id="${esc(item.id)}" aria-label="Subir" title="Subir" ${idx === 0 ? 'disabled' : ''}>↑</button>
+        <button class="btn icon" type="button" data-act="down" data-id="${esc(item.id)}" aria-label="Bajar" title="Bajar" ${idx === list.length - 1 ? 'disabled' : ''}>↓</button>
+      </div>
+      <button class="btn sm" type="button" data-act="edit" data-id="${esc(item.id)}">Editar</button>
+      <button class="btn sm danger" type="button" data-act="del" data-id="${esc(item.id)}">Borrar</button>
+    </div>
+  </article>`;
 }
-
-// ---- DELETE ----
-async function deleteItem(type, id) {
-  if (!confirm('¿Eliminar este elemento?')) return;
-  try {
-    DATA[type] = DATA[type].filter(x => x.id !== id);
-    await saveData(`Admin: eliminar de ${type}`);
-    renderAll();
-    showStatus('Eliminado ✦', 'ok');
-  } catch(e) {
-    showStatus('Error: ' + e.message, 'err');
-  }
-}
-
-// ---- RENDER ----
-function renderAll() {
-  renderList('discos');
-  renderList('blogs');
-  renderList('fanzines');
-}
-
-function renderList(type) {
-  const container = document.getElementById(`list-${type}`);
-  const items = DATA[type] || [];
-
-  const labels = { discos: `${items.length} disco${items.length !== 1 ? 's' : ''}`,
-                   blogs: `${items.length} entrada${items.length !== 1 ? 's' : ''}`,
-                   fanzines: `${items.length} número${items.length !== 1 ? 's' : ''}` };
-  document.getElementById(`count-${type}`).textContent = labels[type];
-
-  if (items.length === 0) {
-    container.innerHTML = `<div class="empty-state"><div class="empty-ornament">✦</div>Sin contenido aún. Agregá el primero.</div>`;
+function renderList(type, movedId) {
+  const list = DATA[type] || [];
+  $(`#n-${type}`).textContent = list.length;
+  const box = $(`#list-${type}`);
+  if (!list.length) {
+    box.innerHTML = `<div class="empty"><h3>${esc(SCHEMAS[type].emptyMsg)}</h3><p>Empezá con el botón de abajo.</p><button class="btn primary" type="button" data-new="${type}">+ ${esc(SCHEMAS[type].newLabel)}</button></div>`;
+    $('[data-new]', box).addEventListener('click', () => openDrawer(type, null));
     return;
   }
-
-  container.innerHTML = items.map(item => {
-    let title = '', meta = '', desc = '';
-    if (type === 'discos') {
-      title = `${item.titulo || ''} ${item.subtitulo ? `<small style="font-family:var(--font-mono);font-size:0.7em;color:var(--mid)">${item.subtitulo}</small>` : ''}${item.destacado ? ' <small style="font-family:var(--font-mono);font-size:0.65em;background:var(--ink);color:var(--paper);padding:0.1em 0.5em;letter-spacing:0.1em">★ INICIO</small>' : ''}${item.recordbox ? ' <small style="font-family:var(--font-mono);font-size:0.65em;border:1px solid var(--ink);padding:0.1em 0.5em;letter-spacing:0.1em">□ RECORD BOX</small>' : ''}`;
-      meta = [item.artista, item.año].filter(Boolean).join(' · ');
-      const blogVinculado = item.reseñaId ? (DATA.blogs || []).find(b => b.id === item.reseñaId) : null;
-      // Vista previa: se muestra la descripción en español, con etiqueta de idioma
-      const descEs = getDescLang(item.descripcion, 'es');
-      desc = (descEs ? `<span class="desc-lang-badge">ES</span>${descEs}` : '') +
-             (blogVinculado ? ` <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--mid);display:inline-block;margin-top:0.3rem">✦ Blog: ${blogVinculado.titulo}</span>` : '');
-    }
-    if (type === 'fanzines') {
-      title = `${item.titulo || ''}${item.agotado ? ' <small style="font-family:var(--font-mono);font-size:0.65em;border:1px solid var(--ink);padding:0.1em 0.5em">AGOTADO</small>' : ''}`;
-      meta = [item.numero ? 'N° ' + item.numero : '', item.fecha, item.precio].filter(Boolean).join(' · ');
-      const dEs = getDescLang(item.descripcion, 'es');
-      desc = dEs ? dEs.slice(0, 120) + (dEs.length > 120 ? '…' : '') : '';
-    }
-    if (type === 'blogs') {
-      title = item.titulo || '';
-      meta = [item.categoria, item.fecha].filter(Boolean).join(' · ');
-      desc = item.contenido ? item.contenido.replace(/<[^>]+>/g, '').slice(0, 120) + (item.contenido.length > 120 ? '…' : '') : '';
-    }
-    return `
-    <div class="card">
-      <div>
-        <div class="card-title">${title}</div>
-        <div class="card-meta">${meta}</div>
-        ${desc ? `<div class="card-desc">${desc}</div>` : ''}
-      </div>
-      <div class="card-actions">
-        <button class="btn btn-sm btn-secondary" onclick="editItem('${type}', '${item.id}')">Editar</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteItem('${type}', '${item.id}')">Borrar</button>
-      </div>
-    </div>`;
-  }).join('');
+  box.innerHTML = list.map((it, i) => cardFor(type, it, i, list)).join('');
+  if (movedId) { const el = $(`.card[data-id="${CSS.escape(movedId)}"]`, box); if (el) { el.classList.add('moved'); setTimeout(() => el.classList.remove('moved'), 900); } }
+}
+function onListClick(e) {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const type = currentTab, id = b.dataset.id;
+  if (b.dataset.act === 'edit') openDrawer(type, id);
+  if (b.dataset.act === 'del') deleteItem(type, id);
+  if (b.dataset.act === 'up') moveItem(type, id, -1);
+  if (b.dataset.act === 'down') moveItem(type, id, 1);
 }
 
-// ---- STATUS ----
-let statusTimer;
-function showStatus(msg, type) {
-  const bar = document.getElementById('status-bar');
-  bar.textContent = msg;
-  bar.className = `status-bar show ${type}`;
-  clearTimeout(statusTimer);
-  if (msg !== 'Guardando...') {
-    statusTimer = setTimeout(() => bar.classList.remove('show'), 3000);
+// ---- Orden ----
+function moveItem(type, id, delta) {
+  const arr = DATA[type];
+  const i = arr.findIndex(x => x.id === id), j = i + delta;
+  if (i < 0 || j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  DIRTY_ORDER[type] = arr.some((x, k) => x.id !== ORIG_ORDER[type][k]);
+  renderList(type, id);
+  updateOrderBar();
+  const el = $(`.card[data-id="${CSS.escape(id)}"]`, $(`#list-${type}`));
+  if (el) el.scrollIntoView({ block: 'nearest' });
+}
+function updateOrderBar() {
+  const dirty = DIRTY_ORDER[currentTab];
+  $('#order-bar').hidden = !dirty;
+  if (dirty) $('#order-msg').textContent = `Cambiaste el orden de «${SCHEMAS[currentTab].tab}». Todavía no se publicó.`;
+}
+$('#order-save').addEventListener('click', async () => {
+  const t = currentTab, btn = $('#order-save');
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  try {
+    await saveData(`Admin: reordenar ${t}`);
+    renderAll();
+    toast('Orden guardado y publicado ✦');
+  } catch (e) { toast('No se pudo guardar el orden: ' + e.message, 'err'); }
+  btn.disabled = false; btn.textContent = 'Guardar orden';
+});
+$('#order-discard').addEventListener('click', () => {
+  const t = currentTab, pos = id => ORIG_ORDER[t].indexOf(id);
+  DATA[t].sort((a, b) => pos(a.id) - pos(b.id));
+  DIRTY_ORDER[t] = false;
+  renderList(t); updateOrderBar();
+});
+
+// ---- Borrar ----
+async function deleteItem(type, id) {
+  const item = DATA[type].find(x => x.id === id);
+  if (!item) return;
+  const name = SCHEMAS[type].titleOf(item) || 'este elemento';
+  const ok = await confirmDialog({
+    title: `¿Borrar ${SCHEMAS[type].singular}?`,
+    message: `<p>Vas a borrar <b>${esc(name)}</b> del sitio. Esto no se puede deshacer desde acá.</p>`,
+    confirmLabel: 'Sí, borrar', danger: true,
+  });
+  if (!ok) return;
+  const backup = DATA[type].slice();
+  try {
+    DATA[type] = DATA[type].filter(x => x.id !== id);
+    await saveData(`Admin: borrar ${SCHEMAS[type].singular} ${name}`);
+    renderAll();
+    toast('Borrado y publicado ✦');
+  } catch (e) { DATA[type] = backup; renderAll(); toast('No se pudo borrar: ' + e.message, 'err'); }
+}
+
+// =====================================================================
+//  FORMULARIO (panel lateral)
+// =====================================================================
+const toHtml = text => /<[a-z][\s\S]*>/i.test(text) ? text : text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('\n');
+const fromHtml = html => {
+  if (!html) return '';
+  if (/<(?!\/?(p|br)\b)[a-z][^>]*>/i.test(html)) return html; // tiene otras etiquetas: se deja como HTML
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html.replace(/<br\s*\/?>/gi, '\n');
+  return [...tmp.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n') || tmp.textContent.trim();
+};
+const LANGS = [['es', 'Español'], ['en', 'English'], ['pt', 'Português']];
+
+function fieldHtml(f, value, uid) {
+  const id = `f-${f.k}`;
+  const lbl = f.label ? `<label class="lbl" for="${id}">${esc(f.label)}${f.req ? ' <span class="req" title="Obligatorio">*</span>' : ''}</label>` : '';
+  const help = f.help ? `<div class="help">${esc(f.help)}</div>` : '';
+  const wrap = inner => `<div class="field${f.full ? ' full' : ''}" data-field="${f.k}">${inner}<div class="err" role="alert" hidden></div></div>`;
+  const v = value == null ? '' : value;
+  switch (f.type) {
+    case 'toggle':
+      return `<div class="field full" data-field="${f.k}"><label class="toggle"><input type="checkbox" id="${id}" ${value ? 'checked' : ''}/><div><b>${esc(f.label)}</b><span>${esc(f.help || '')}</span></div></label></div>`;
+    case 'select': {
+      const opts = f.options().map(([val, text]) => `<option value="${esc(val)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(text)}</option>`).join('');
+      return wrap(`${lbl}<select id="${id}">${opts}</select>${help}`);
+    }
+    case 'i18n': {
+      const d = typeof value === 'string' ? { es: value } : (value || {});
+      const tabs = LANGS.map(([c, n], i) => `<button type="button" role="tab" data-lang="${c}" aria-selected="${i === 0}">${n}<span class="dot${d[c] ? ' on' : ''}"></span></button>`).join('');
+      const areas = LANGS.map(([c, n], i) => `<textarea data-lang="${c}" rows="${f.rows || 5}" aria-label="${n}" ${i ? 'hidden' : ''}>${esc(d[c] || '')}</textarea>`).join('');
+      return wrap(`<div class="lang-tabs" role="tablist">${tabs}</div>${areas}`);
+    }
+    case 'textarea':
+    case 'rich':
+      return wrap(`${lbl}<textarea id="${id}" rows="${f.rows || 5}">${esc(f.type === 'rich' ? fromHtml(v) : v)}</textarea>${help}`);
+    case 'asset':
+      return wrap(`${lbl}
+        <div class="asset" data-dir="${f.dir}" data-kind="${f.kind}" data-max="${f.maxPx || 1600}">
+          <div class="thumb${f.dir === 'fanzines' && f.kind === 'image' ? ' portrait' : ''}" data-thumb></div>
+          <div>
+            <input type="text" id="${id}" value="${esc(v)}" placeholder="${f.kind === 'pdf' ? 'nombre-del-archivo.pdf' : 'nombre-de-la-imagen.jpg'}" spellcheck="false" autocomplete="off"/>
+            <div class="asset-btns">
+              <button class="btn sm" type="button" data-a="upload">⬆ Subir ${f.kind === 'pdf' ? 'PDF' : 'imagen'}</button>
+              <button class="btn sm ghost" type="button" data-a="pick">Elegir de las ya subidas</button>
+              <button class="btn sm ghost" type="button" data-a="clear">Quitar</button>
+            </div>
+            <input type="file" hidden accept="${f.kind === 'pdf' ? 'application/pdf' : 'image/*'}"/>
+            <div class="asset-msg" aria-live="polite"></div>
+          </div>
+        </div>${help}`);
+    default: {
+      const type = f.type === 'number' ? 'number' : f.type === 'url' ? 'url' : 'text';
+      const list = f.list ? `<datalist id="dl-${f.k}">${f.list().map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist>` : '';
+      return wrap(`${lbl}<input type="${type}" id="${id}" value="${esc(v)}" placeholder="${esc(f.ph || '')}" ${f.list ? `list="dl-${f.k}"` : ''} ${type === 'number' ? 'inputmode="numeric"' : ''} autocomplete="off" dir="auto"/>${list}${help}`);
+    }
   }
 }
+
+function openDrawer(type, id) {
+  const s = SCHEMAS[type];
+  const item = id ? DATA[type].find(x => x.id === id) : null;
+  editing = { type, id: item ? item.id : null, initial: '' };
+  $('#drawer-title').textContent = item ? `${s.editLabel}: ${clip(s.titleOf(item) || '', 28)}` : s.newLabel;
+  const form = $('#drawer-form');
+  form.innerHTML = s.sections.map(sec => `
+    <fieldset class="sec">
+      <legend>${esc(sec.title)}</legend>
+      ${sec.help ? `<div class="sec-help">${esc(sec.help)}</div>` : ''}
+      <div class="grid2">${sec.fields.map(f => fieldHtml(f, item ? item[f.k] : (f.type === 'select' && f.k === 'categoria' ? 'nota' : undefined))).join('')}</div>
+    </fieldset>`).join('') + (item ? '' : `
+    <fieldset class="sec"><legend>Posición</legend>
+      <div class="pos-choice">
+        <label><input type="radio" name="pos" value="top" checked/> Agregar al principio de la lista</label>
+        <label><input type="radio" name="pos" value="end"/> Agregar al final</label>
+      </div>
+      <div class="sec-help">Después podés moverlo con las flechas ↑ ↓ de la lista.</div>
+    </fieldset>`);
+  wireForm(form);
+  $('#drawer-overlay').hidden = false; $('#drawer').hidden = false;
+  document.body.style.overflow = 'hidden';
+  form.scrollTop = 0;
+  const first = $('input[type=text], input[type=number], textarea', form);
+  if (first) first.focus();
+  editing.initial = JSON.stringify(readItem(type));
+  // asegura que el listado de archivos esté cargado para validar tapas
+  Promise.all([listDir('tapas'), listDir('fanzines')]).then(() => $$('.asset', form).forEach(refreshAsset)).catch(() => {});
+}
+async function closeDrawer(force) {
+  if (!force && editing.type && JSON.stringify(readItem(editing.type)) !== editing.initial) {
+    const ok = await confirmDialog({ title: '¿Descartar los cambios?', message: '<p>Hay cambios sin guardar en este formulario.</p>', confirmLabel: 'Descartar', danger: true });
+    if (!ok) return;
+  }
+  $('#drawer').hidden = true; $('#drawer-overlay').hidden = true;
+  document.body.style.overflow = '';
+  $('#drawer-form').innerHTML = '';
+  editing = { type: null, id: null, initial: '' };
+}
+
+function wireForm(form) {
+  // pestañas de idioma
+  $$('.lang-tabs', form).forEach(tabs => {
+    const field = tabs.closest('.field');
+    $$('button', tabs).forEach(b => b.addEventListener('click', () => {
+      $$('button', tabs).forEach(x => x.setAttribute('aria-selected', x === b));
+      $$('textarea', field).forEach(t => { t.hidden = t.dataset.lang !== b.dataset.lang; });
+      $(`textarea[data-lang="${b.dataset.lang}"]`, field).focus();
+    }));
+    $$('textarea', field).forEach(t => t.addEventListener('input', () => {
+      $(`button[data-lang="${t.dataset.lang}"] .dot`, tabs).classList.toggle('on', !!t.value.trim());
+    }));
+  });
+  // campos de archivo
+  $$('.asset', form).forEach(wireAsset);
+  // al corregir un campo con error, se limpia el aviso
+  form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) clearError(f); });
+}
+
+// ---- Archivos (tapa / PDF) ----
+function refreshAsset(root) {
+  const dir = root.dataset.dir, kind = root.dataset.kind;
+  const input = $('input[type=text]', root), msg = $('.asset-msg', root), thumb = $('[data-thumb]', root);
+  const name = input.value.trim();
+  const st = assetStatus(dir, name);
+  msg.className = 'asset-msg'; msg.innerHTML = '';
+  if (st === 'ok') { msg.classList.add('ok'); msg.textContent = `✓ Encontrado en ${dir}/`; }
+  else if (st === 'missing') { msg.classList.add('warn'); msg.textContent = `⚠ No encuentro «${name}» en ${dir}/. Subilo con el botón o elegí uno ya subido.`; }
+  else if (st === 'noext') {
+    const real = FILES[dir].find(f => f.name.startsWith(name + '.')).name;
+    msg.classList.add('warn');
+    msg.innerHTML = `⚠ Falta la extensión. ¿Querés usar «${esc(real)}»? <button type="button" data-fix="${esc(real)}">Usar ese</button>`;
+    $('[data-fix]', msg).addEventListener('click', () => { input.value = real; refreshAsset(root); });
+  }
+  // vista previa
+  if (kind === 'pdf') { thumb.textContent = name ? 'PDF' : '✦'; return; }
+  const f = (FILES[dir] || []).find(x => x.name === name);
+  const src = root._blob && root._blobName === name ? root._blob : (f && f.url) || (name ? assetUrl(dir, name) : '');
+  thumb.innerHTML = src ? `<img src="${esc(src)}" alt="" onerror="this.remove()"/>` : '✦';
+}
+function wireAsset(root) {
+  const dir = root.dataset.dir, kind = root.dataset.kind, max = +root.dataset.max;
+  const input = $('input[type=text]', root), file = $('input[type=file]', root), msg = $('.asset-msg', root);
+  input.addEventListener('input', () => refreshAsset(root));
+  $('[data-a="clear"]', root).addEventListener('click', () => { input.value = ''; refreshAsset(root); input.dispatchEvent(new Event('input', { bubbles: true })); });
+  $('[data-a="upload"]', root).addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const fl = file.files[0];
+    file.value = '';
+    if (!fl) return;
+    if (kind === 'image' && !fl.type.startsWith('image/')) { msg.className = 'asset-msg err'; msg.textContent = 'Ese archivo no es una imagen.'; return; }
+    if (kind === 'pdf' && fl.type !== 'application/pdf') { msg.className = 'asset-msg err'; msg.textContent = 'Ese archivo no es un PDF.'; return; }
+    msg.className = 'asset-msg'; msg.textContent = 'Subiendo… no cierres esta ventana.';
+    $$('button', root).forEach(b => { b.disabled = true; });
+    try {
+      const r = await uploadFile(fl, dir, max);
+      input.value = r.name;
+      if (kind === 'image') { if (root._blob) URL.revokeObjectURL(root._blob); root._blob = URL.createObjectURL(r.blob); root._blobName = r.name; }
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      refreshAsset(root);
+      msg.className = 'asset-msg ok'; msg.textContent = `✓ Subido como «${r.name}». Recordá guardar para publicarlo en el sitio.`;
+    } catch (e) { msg.className = 'asset-msg err'; msg.textContent = 'No se pudo subir: ' + String(e.message).slice(0, 160); }
+    $$('button', root).forEach(b => { b.disabled = false; });
+  });
+  $('[data-a="pick"]', root).addEventListener('click', async () => {
+    msg.className = 'asset-msg'; msg.textContent = 'Buscando archivos…';
+    let files;
+    try { files = await listDir(dir, true); } catch (e) { msg.className = 'asset-msg err'; msg.textContent = 'No se pudo leer la carpeta: ' + String(e.message).slice(0, 120); return; }
+    msg.textContent = '';
+    const okName = n => kind === 'pdf' ? /\.pdf$/i.test(n) : IMG_RE.test(n);
+    const list = files.filter(f => okName(f.name));
+    const box = openModal(`
+      <div class="modal-head"><h3>Archivos en ${esc(dir)}/</h3><button class="btn icon" type="button" data-x aria-label="Cerrar">✕</button></div>
+      <div class="modal-body">${list.length ? `<div class="picker-grid">${list.map((f, i) => `<button class="pick" type="button" data-i="${i}"><div class="pimg">${kind === 'pdf' ? 'PDF' : `<img src="${esc(f.url)}" alt="" loading="lazy" onerror="this.remove()"/>`}</div><div class="pname">${esc(f.name)}</div></button>`).join('')}</div>` : '<p>No hay archivos todavía. Subí uno con el botón «Subir».</p>'}</div>`, { wide: true });
+    const close = () => { closeModal(); document.removeEventListener('keydown', onKey); };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    $('[data-x]', box).addEventListener('click', close);
+    $$('.pick', box).forEach(p => p.addEventListener('click', () => {
+      input.value = list[+p.dataset.i].name;
+      root._blob = null;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      refreshAsset(root); close();
+    }));
+  });
+  refreshAsset(root);
+}
+
+// ---- Leer, validar y guardar ----
+function readItem(type) {
+  const form = $('#drawer-form'), item = {};
+  SCHEMAS[type].sections.forEach(sec => sec.fields.forEach(f => {
+    const root = $(`[data-field="${f.k}"]`, form);
+    if (!root) return;
+    if (f.type === 'i18n') item[f.k] = Object.fromEntries(LANGS.map(([c]) => [c, ($(`textarea[data-lang="${c}"]`, root).value || '').trim()]));
+    else if (f.type === 'toggle') item[f.k] = $('input', root).checked;
+    else {
+      const v = ($('input[type=text],input[type=number],input[type=url],select,textarea', root).value || '').trim();
+      item[f.k] = f.type === 'rich' ? toHtml(v) : v;
+    }
+  }));
+  return item;
+}
+function showError(root, text) {
+  root.classList.add('invalid');
+  const e = $('.err', root);
+  if (e) { e.textContent = text; e.hidden = false; }
+}
+function clearError(root) {
+  root.classList.remove('invalid');
+  const e = $('.err', root);
+  if (e) e.hidden = true;
+}
+function validate(type, item) {
+  const form = $('#drawer-form');
+  $$('.field', form).forEach(clearError);
+  let first = null;
+  const fail = (k, text) => { const r = $(`[data-field="${k}"]`, form); showError(r, text); if (!first) first = r; };
+  SCHEMAS[type].sections.forEach(sec => sec.fields.forEach(f => {
+    const v = item[f.k];
+    if (f.req && !String(v || '').trim()) fail(f.k, `Completá «${f.label}».`);
+    else if (f.type === 'url' && v && !/^https?:\/\/\S+\.\S+/.test(v)) fail(f.k, 'El link tiene que empezar con https://');
+    else if (f.type === 'number' && v && !/^\d{4}$/.test(v)) fail(f.k, 'Poné un año de cuatro cifras, por ejemplo 2026.');
+  }));
+  if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); const i = $('input,textarea,select', first); if (i) i.focus(); }
+  return !first;
+}
+$('#btn-save').addEventListener('click', async () => {
+  const { type, id } = editing;
+  if (!type) return;
+  const s = SCHEMAS[type];
+  const data = readItem(type);
+  if (!validate(type, data)) { toast('Revisá los campos marcados en rojo.', 'err'); return; }
+
+  const btn = $('#btn-save');
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  const backup = JSON.stringify(DATA[type]);
+  try {
+    let item;
+    if (id) {
+      const idx = DATA[type].findIndex(x => x.id === id);
+      item = Object.assign({}, DATA[type][idx], data); // conserva campos que el panel no edita
+      DATA[type][idx] = item;
+    } else {
+      item = Object.assign({ id: Date.now().toString() }, data);
+      const atEnd = ($('input[name=pos]:checked', $('#drawer-form')) || {}).value === 'end';
+      atEnd ? DATA[type].push(item) : DATA[type].unshift(item);
+    }
+    if (type === 'discos' && item.destacado) DATA.discos.forEach(d => { if (d.id !== item.id) d.destacado = false; }); // uno solo
+    await saveData(`Admin: ${id ? 'editar' : 'agregar'} ${s.singular} ${s.titleOf(item) || ''}`.trim());
+    renderAll();
+    await closeDrawer(true);
+    toast('Guardado ✦ Se está publicando en el sitio (alrededor de un minuto).');
+  } catch (e) {
+    DATA[type] = JSON.parse(backup);
+    toast('No se pudo guardar: ' + e.message, 'err');
+  }
+  btn.disabled = false; btn.textContent = 'Guardar y publicar';
+});
+$('#btn-cancel').addEventListener('click', () => closeDrawer());
+$('#drawer-x').addEventListener('click', () => closeDrawer());
+$('#drawer-overlay').addEventListener('click', () => closeDrawer());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#drawer').hidden && $('#modal').hidden) closeDrawer(); });
 </script>
 </body>
 </html>
