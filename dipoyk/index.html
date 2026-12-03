@@ -1,99 +1,52 @@
+---
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Di Poyk · Jevel</title>
-<link rel="stylesheet" href="../style.css?v=13"/>
-<link rel="stylesheet" href="../panels.css?v=13"/>
+<link rel="stylesheet" href="../style.css?v={{ site.time | date: '%s' }}"/>
+<link rel="stylesheet" href="../panels.css?v={{ site.time | date: '%s' }}"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-.page-header {
-  padding: 6rem 2rem 4rem;
-  border-bottom: 2px solid var(--ink);
-  text-align: center;
-  position: relative;
-}
-.page-header::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 6px;
-  background: repeating-linear-gradient(90deg,var(--ink) 0px,var(--ink) 8px,transparent 8px,transparent 16px);
-}
-.dp-back {
-  position: absolute;
-  top: 1.4rem;
-  right: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--mid);
-  transition: color 0.2s;
-}
-.dp-back:hover { color: var(--ink); }
-.page-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--mid);
-  margin-bottom: 1rem;
-}
-.page-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem,6vw,4rem);
-  line-height: 1;
-}
 .dp-main { max-width: 960px; margin: 0 auto; padding: 4rem 2rem 6rem; }
-@media (max-width: 600px) {
-  .dp-main { padding: 2.5rem 1rem 4rem; }
-  .dp-back { right: 1rem; }
-}
+@media (max-width: 600px) { .dp-main { padding: 2.5rem 1rem 4rem; } }
 </style>
+<noscript><style>.recordbox-empty,[data-i18n="recordboxLoading"]{display:none}</style></noscript>
 </head>
 <body>
 
-<div class="lang-switcher">
-  <button class="lang-btn active" data-lang="es">Español</button>
-  <button class="lang-btn" data-lang="pt">Português</button>
-  <button class="lang-btn" data-lang="en">English</button>
-</div>
+<div class="lang-switcher" data-auto></div>
 
-<div class="page-header">
-  <a class="dp-back" href="../">← <span data-i18n="navHero">Inicio</span></a>
+<header class="page-header">
+  <a class="page-back" href="../">← <span data-i18n="navHero">Inicio</span></a>
   <div class="page-label">Jevel</div>
   <h1 class="page-title">Di Poyk</h1>
-</div>
+</header>
 
 <main class="dp-main">
-  <div id="fanzine-wrap"><div class="recordbox-empty" data-i18n="recordboxLoading">Cargando...</div></div>
+  <div id="fanzine-wrap"><div class="status-msg" data-i18n="recordboxLoading">Cargando...</div></div>
+  <noscript><div class="status-msg">Activá JavaScript para ver los fanzines.<br>Enable JavaScript to view the fanzines.<br>Ative o JavaScript para ver os fanzines.<br><br><a href="mailto:jeveldiscos@gmail.com">jeveldiscos@gmail.com</a></div></noscript>
 </main>
 
-<footer class="footer">
-  <div class="footer-divider"></div>
-  <p class="footer-text">© 2026 Jevel · <span data-i18n="footerLocation">Buenos Aires, Argentina</span></p>
-</footer>
+<footer class="footer" data-auto></footer>
 
-<script src="../script.js?v=13"></script>
-<script src="../panels.js?v=13"></script>
+<script src="../script.js?v={{ site.time | date: '%s' }}"></script>
+<script src="../panels.js?v={{ site.time | date: '%s' }}"></script>
 <script>
 (function () {
-  const { t, esc, getDescripcion, asset, makePanels, openBuy } = JevelPanels;
+  const { t, esc, currentLang, getDescripcion, asset, loadJSON, showError, makePanels, openBuy } = JevelPanels;
   const PAYMENT_ALIAS = 'jeveldiscos';
   const CONTACT_EMAIL = 'jeveldiscos@gmail.com';
-  let data = null;
+  const wrap = document.getElementById('fanzine-wrap');
   const state = { sel: 0 };
-
-  const currentLang = () => localStorage.getItem('jevel-language') || 'es';
+  let data = null, failed = false;
 
   function render(lang) {
-    if (!data) return;
     makePanels({
-      wrap: document.getElementById('fanzine-wrap'),
+      wrap,
       items: data.fanzines || [],
       state, portrait: true,
       prev: t('fanzinePrev'), next: t('fanzineNext'),
@@ -107,9 +60,9 @@
       actions: z => {
         const buy = z.agotado
           ? `<span class="pn-note">${t('fanzineSold')}</span>`
-          : `<button class="pn-btn solid" type="button" data-buy>${t('fanzineBuy')}${z.precio ? ' · ' + esc(z.precio) : ''} →</button>`;
+          : `<button class="pn-btn solid" type="button" data-buy data-track="comprar/${esc(z.titulo)}">${t('fanzineBuy')}${z.precio ? ' · ' + esc(z.precio) : ''} →</button>`;
         const dl = z.pdf && z.descargaLibre
-          ? `<a class="pn-btn ghost" href="${esc(z.pdf)}" download target="_blank" rel="noopener">${t('fanzineDl')}</a>`
+          ? `<a class="pn-btn ghost" href="${esc(z.pdf)}" download target="_blank" rel="noopener" data-track="pdf/${esc(z.titulo)}">${t('fanzineDl')}</a>`
           : '';
         return buy + dl;
       }
@@ -117,9 +70,9 @@
   }
 
   async function load() {
+    failed = false;
     try {
-      const r = await fetch('../data.json?t=' + Date.now());
-      data = await r.json();
+      data = await loadJSON('../data.json');
       // Las rutas del data.json son relativas a la raíz del sitio; esta página vive en /dipoyk/
       (data.fanzines || []).forEach(z => {
         z.cover = asset('../fanzines', z.cover);
@@ -127,11 +80,15 @@
       });
       render(currentLang());
     } catch (e) {
-      document.getElementById('fanzine-wrap').innerHTML = '<div class="recordbox-empty">Error al cargar.</div>';
+      failed = true;
+      showError(wrap, load);
     }
   }
 
-  document.addEventListener('jevel:langchange', e => render(e.detail.lang));
+  document.addEventListener('jevel:langchange', e => {
+    if (data) render(e.detail.lang);
+    else if (failed) showError(wrap, load);
+  });
   load();
 })();
 </script>
