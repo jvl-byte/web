@@ -12,10 +12,20 @@
   --accent-muted: #a33508;
   --mid: #7a6f62;
   --border: #1a1209;
-  --font-display: 'Special Elite', serif;
-  --font-body: 'Libre Baskerville', serif;
-  --font-mono: 'Courier Prime', monospace;
+  --text-soft: #5a5044; /* texto de lectura en gris: más contraste que --mid */
+
+  /* TIPOGRAFÍA — solo tres fuentes, cada una con un rol:
+     --font-title : títulos y subtítulos      (Special Elite)
+     --font-text  : texto de lectura          (Libre Baskerville)
+     --font-ui    : botones y interactuables  (Courier Prime)  */
+  --font-title: 'Special Elite', serif;
+  --font-text: 'Libre Baskerville', serif;
+  --font-ui: 'Courier Prime', monospace;
 }
+
+/* Los controles del navegador no heredan la fuente: se fuerza para que no aparezca una cuarta */
+button, input, select, textarea { font-family: var(--font-ui); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); font-weight: 400; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -31,7 +41,7 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font-text);
   overflow-x: hidden;
   position: relative;
 }
@@ -82,7 +92,7 @@ body::before {
 }
 
 .dot-nav-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.65rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -151,7 +161,7 @@ body::before {
   background: none;
   border: none;
   border-right: 1.5px solid var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   padding: 0.35rem 0.75rem;
@@ -228,15 +238,7 @@ body::before {
   to   { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
-.tagline {
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 2.2vw, 1.2rem);
-  line-height: 1.9;
-  text-align: center;
-  letter-spacing: 0.03em;
-  color: var(--ink);
-  max-width: 520px;
-}
+.tagline { font-family: var(--font-text); font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.8; text-align: center; color: var(--ink); max-width: 520px; }
 
 .deco-line {
   width: 120px;
@@ -276,17 +278,6 @@ body::before {
 }
 
 /* ---- SHARED SECTION STYLES ---- */
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--mid);
-  border-bottom: 1px solid var(--mid);
-  display: inline-block;
-  padding-bottom: 0.2rem;
-  margin-bottom: 2rem;
-}
 
 /* ---- RELEASE SECTION ---- */
 .release {
@@ -346,7 +337,7 @@ body::before {
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 1rem;
   color: var(--paper);
   letter-spacing: 0.05em;
@@ -357,44 +348,29 @@ body::before {
 }
 
 .release-title {
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
 
-.release-subtitle {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--mid);
-  margin: 0.3rem 0 0.9rem;
-  letter-spacing: 0.1em;
-}
+.release-subtitle { font-family: var(--font-title); font-size: 1.1rem; font-weight: 400; color: var(--mid); margin: 0.3rem 0 0.9rem; letter-spacing: 0.05em; }
 
 .release-artist {
-  font-family: var(--font-body);
+  font-family: var(--font-text);
   font-style: italic;
   font-size: 1.1rem;
   margin-bottom: 1.3rem;
   color: var(--ink);
 }
 
-.release-desc {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--mid);
-  margin-bottom: 2.2rem;
-  max-width: 100%;
-  white-space: pre-line;
-}
+.release-desc { font-family: var(--font-text); font-size: 1rem; line-height: 1.75; color: var(--text-soft); margin-bottom: 2.2rem; max-width: 100%; white-space: pre-line; }
 
 .btn-bandcamp {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -489,7 +465,7 @@ body::before {
   padding: 0 1rem;
   opacity: 0;
   transition: opacity 0.3s;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   color: var(--paper);
   letter-spacing: 0.05em;
@@ -506,20 +482,13 @@ body::before {
 }
 
 .playlist-title {
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(1.6rem, 3.5vw, 2.2rem);
   line-height: 1.15;
   margin-bottom: 0.9rem;
 }
 
-.playlist-desc {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.8;
-  color: var(--mid);
-  margin-bottom: 1.6rem;
-  max-width: 480px;
-}
+.playlist-desc { font-family: var(--font-text); font-size: 1rem; line-height: 1.75; color: var(--text-soft); margin-bottom: 1.6rem; max-width: 480px; }
 
 @media (max-width: 600px) {
   .playlist {
@@ -563,10 +532,6 @@ body::before {
   pointer-events: none;
 }
 
-.game .section-label {
-  color: rgba(242,237,228,0.45);
-  border-bottom-color: rgba(242,237,228,0.2);
-}
 
 .game-inner {
   max-width: 960px;
@@ -584,28 +549,16 @@ body::before {
 }
 
 .game-title {
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   line-height: 1;
   letter-spacing: -0.01em;
   margin-bottom: 0.3rem;
 }
 
-.game-subtitle {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: rgba(242,237,228,0.5);
-  letter-spacing: 0.15em;
-  margin-bottom: 2rem;
-}
+.game-subtitle { font-family: var(--font-title); font-size: 1rem; color: rgba(242,237,228,0.6); letter-spacing: 0.1em; margin-bottom: 2rem; }
 
-.game-desc p {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  line-height: 1.85;
-  color: rgba(242,237,228,0.8);
-  margin-bottom: 1rem;
-}
+.game-desc p { font-family: var(--font-text); font-size: 1rem; line-height: 1.8; color: rgba(242,237,228,0.88); margin-bottom: 1rem; }
 
 .game-desc strong {
   color: var(--paper);
@@ -619,12 +572,7 @@ body::before {
   margin: 1.8rem 0 2.5rem;
 }
 
-.game-features span {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: rgba(242,237,228,0.55);
-  letter-spacing: 0.05em;
-}
+.game-features span { font-family: var(--font-text); font-size: 0.88rem; color: rgba(242,237,228,0.7); }
 
 .game-features span::before {
   content: '—';
@@ -632,19 +580,7 @@ body::before {
   opacity: 0.5;
 }
 
-.btn-game {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-  background: var(--paper);
-  border: 2px solid var(--paper);
-  padding: 0.85rem 2.2rem;
-  text-decoration: none;
-  position: relative;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
+.btn-game { display: inline-block; font-family: var(--font-ui); font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); background: var(--paper); border: 2px solid var(--paper); padding: 0.85rem 2.2rem; text-decoration: none; position: relative; transition: background 0.15s, color 0.15s, border-color 0.15s; }
 
 .btn-game::after {
   content: '';
@@ -709,7 +645,7 @@ body::before {
   gap: 1.2rem;
   text-decoration: none;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 1rem;
   padding: 1rem 0;
   border-bottom: 1px solid rgba(26,18,9,0.15);
@@ -742,7 +678,7 @@ body::before {
   opacity: 0.35;
   flex-shrink: 0;
   transition: color 0.2s, opacity 0.2s;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
 }
 
 .contact-item:hover .contact-icon {
@@ -771,14 +707,7 @@ body::before {
   margin: 0 auto 2.2rem;
 }
 
-.footer-text {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  color: var(--mid);
-  text-transform: uppercase;
-  margin-bottom: 0.9rem;
-}
+.footer-text { font-family: var(--font-text); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--mid); text-transform: uppercase; margin-bottom: 0.9rem; }
 
 /* ---- ANIMATIONS ---- */
 @keyframes fadeUp {
@@ -905,13 +834,7 @@ body::before {
 }
 
 /* ---- FOOTER LOCATION ---- */
-.footer-location {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
-  color: var(--mid);
-  margin-top: 0.4rem;
-}
+.footer-location { font-family: var(--font-text); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--mid); margin-top: 0.4rem; }
 
 /* ---- PÁGINAS INTERNAS (discos, prensa, dipoyk) ---- */
 .page-header {
@@ -931,7 +854,7 @@ body::before {
   position: absolute;
   top: 1.4rem;
   right: 2rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.78rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -940,34 +863,19 @@ body::before {
   transition: color 0.2s;
 }
 .page-back:hover { color: var(--ink); }
-.page-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--mid);
-  margin-bottom: 1rem;
-}
+.page-label { font-family: var(--font-text); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
 .page-title {
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(2.5rem, 6vw, 4rem);
   line-height: 1;
 }
 @media (max-width: 600px) { .page-back { right: 1rem; } }
 
 /* Mensajes de carga, vacío y error (todas las páginas) */
-.status-msg {
-  text-align: center;
-  padding: 5rem 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--mid);
-  letter-spacing: 0.05em;
-}
+.status-msg { text-align: center; padding: 5rem 2rem; font-family: var(--font-text); font-size: 1rem; line-height: 1.7; color: var(--text-soft); }
 .status-retry {
   margin-top: 1.4rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;

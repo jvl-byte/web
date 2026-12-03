@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css?v={{ site.time | date: '%s' }}" />
 <link rel="stylesheet" href="panels.css?v={{ site.time | date: '%s' }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ---- RECORD BOX ---- */
 .recordbox { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
@@ -18,8 +18,8 @@
 /* ---- FANZINES (acceso a /dipoyk) ---- */
 .fanzine { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
 .fanzine-teaser { text-align: center; padding: 1rem 0 0.5rem; }
-.fanzine-teaser-title { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; margin-bottom: 1rem; }
-.fanzine-teaser-desc { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.8; color: var(--mid); max-width: 46ch; margin: 0 auto 2rem; }
+.fanzine-teaser-title { font-family: var(--font-title); font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; margin-bottom: 1rem; }
+.fanzine-teaser-desc { font-family: var(--font-text); font-size: 1rem; line-height: 1.75; color: var(--text-soft); max-width: 46ch; margin: 0 auto 2rem; }
 @media (max-width: 600px) { .fanzine { padding: 3rem 1rem; } }
 </style>
 <noscript><style>.recordbox-empty,[data-i18n="recordboxLoading"]{display:none}</style></noscript>
@@ -248,7 +248,7 @@
 
     const coverHtml = disco.cover
       ? `<img src="${disco.cover}" alt="${disco.subtitulo || disco.titulo}" class="cover-img" onerror="this.style.display='none'"/>`
-      : `<div style="width:100%;aspect-ratio:1;background:var(--paper-dark);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:4rem;color:var(--mid)">✦</div>`;
+      : `<div style="width:100%;aspect-ratio:1;background:var(--paper-dark);display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:4rem;color:var(--mid)">✦</div>`;
 
     document.getElementById('release-inner').innerHTML = `
       ${disco.bandcamp
@@ -271,7 +271,7 @@
                <span class="btn-arrow">→</span>
              </a>`
           : ''}
-        ${(() => { const res = getReseña(disco, data); return res ? `<a href="prensa.html#${res.id}" rel="noopener" data-track="resena/destacado" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--mid);margin-top:0.8rem;transition:color 0.15s,border-color 0.15s" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--mid)';this.style.borderColor='var(--mid)'">${t('reviewPrefix')} ${res.titulo}</a>` : ''; })()}
+        ${(() => { const res = getReseña(disco, data); return res ? `<a href="prensa.html#${res.id}" rel="noopener" data-track="resena/destacado" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-ui);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--mid);margin-top:0.8rem;transition:color 0.15s,border-color 0.15s" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--mid)';this.style.borderColor='var(--mid)'">${t('reviewPrefix')} ${res.titulo}</a>` : ''; })()}
       </div>`;
 
     if (typeof setupTilt === 'function') setupTilt();

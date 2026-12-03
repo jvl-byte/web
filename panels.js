@@ -235,18 +235,18 @@
 .bm .bm-box { position: relative; display: block; flex: none; gap: 0; width: 100%; max-width: 540px; max-height: 100%; overflow-x: hidden; overflow-y: auto; box-sizing: border-box; padding: 30px 32px 26px; background: var(--ink,#1a1209); color: var(--paper,#fafafa); border: 0; box-shadow: 8px 8px 0 var(--accent,#c8440a); }
 .bm .bm-close { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font-size: 1.1rem; color: var(--paper,#fafafa); }
 .bm .bm-close:hover { color: #f0a070; }
-.bm .bm-cta { margin: 0 0 20px; padding: 0 34px 0 0; border: 0; font-family: var(--font-display,'Special Elite',serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--paper,#fafafa); }
+.bm .bm-cta { margin: 0 0 20px; padding: 0 34px 0 0; border: 0; font-family: var(--font-title,'Special Elite',serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--paper,#fafafa); }
 .bm .bm-pay { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 30px; margin: 0; }
-.bm .bm-label { display: block; width: auto; min-width: 0; margin: 0 0 6px; font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #cfc6b6; }
-.bm .bm-price { display: block; font-family: var(--font-display,'Special Elite',serif); font-size: 2.1rem; line-height: 1; }
+.bm .bm-label { display: block; width: auto; min-width: 0; margin: 0 0 6px; font-family: var(--font-text,'Libre Baskerville',serif); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #cfc6b6; }
+.bm .bm-price { display: block; font-family: var(--font-title,'Special Elite',serif); font-size: 2rem; line-height: 1; }
 .bm .bm-aliasrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.bm .bm-alias { display: inline-block; padding: 6px 14px; border: 2px dashed var(--paper,#fafafa); font-family: var(--font-mono,'Courier Prime',monospace); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; color: var(--paper,#fafafa); }
-.bm .bm-step { margin: 16px 0 0; font-family: var(--font-body,'Libre Baskerville',serif); font-size: 1rem; line-height: 1.45; font-style: italic; color: var(--paper,#fafafa); }
-.bm .bm-shipping { margin: 8px 0 0; padding: 0 0 16px; border: 0; border-bottom: 1px solid rgba(250,250,250,0.3); font-family: var(--font-body,'Libre Baskerville',serif); font-size: 0.92rem; line-height: 1.5; color: #e6dfd0; }
+.bm .bm-alias { display: inline-block; padding: 6px 14px; border: 2px dashed var(--paper,#fafafa); font-family: var(--font-ui,'Courier Prime',monospace); font-size: 1.2rem; letter-spacing: 0.04em; color: var(--paper,#fafafa); }
+.bm .bm-step { margin: 16px 0 0; font-family: var(--font-text,'Libre Baskerville',serif); font-size: 1rem; line-height: 1.5; color: var(--paper,#fafafa); }
+.bm .bm-shipping { margin: 8px 0 0; padding: 0 0 16px; border: 0; border-bottom: 1px solid rgba(250,250,250,0.3); font-family: var(--font-text,'Libre Baskerville',serif); font-size: 0.9rem; line-height: 1.5; color: #d9d0c0; }
 .bm .bm-contact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 16px 0 0; }
-.bm .bm-mail { font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.95rem; color: var(--paper,#fafafa); border-bottom: 1px solid var(--paper,#fafafa); text-decoration: none; overflow-wrap: anywhere; }
+.bm .bm-mail { font-family: var(--font-ui,'Courier Prime',monospace); font-size: 0.9rem; color: var(--paper,#fafafa); border-bottom: 1px solid var(--paper,#fafafa); text-decoration: none; overflow-wrap: anywhere; }
 .bm .bm-mail:hover { color: #f0a070; border-color: #f0a070; }
-.bm .pn-btn { font-family: var(--font-mono,'Courier Prime',monospace); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none; padding: 10px 16px; cursor: pointer; border: 2px solid var(--paper,#fafafa); background: var(--paper,#fafafa); color: var(--ink,#1a1209); box-shadow: none; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.bm .pn-btn { font-family: var(--font-ui,'Courier Prime',monospace); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none; padding: 10px 16px; cursor: pointer; border: 2px solid var(--paper,#fafafa); background: var(--paper,#fafafa); color: var(--ink,#1a1209); box-shadow: none; transition: background 0.15s, color 0.15s, border-color 0.15s; }
 .bm .pn-btn:hover { background: var(--accent,#c8440a); border-color: var(--accent,#c8440a); color: var(--paper,#fafafa); }
 /* Copiar reserva el ancho de "Copiar" y de "¡Copiado!": al cambiar el texto no se mueve nada */
 .bm .bm-copy { display: inline-grid; }
@@ -263,7 +263,7 @@
   .bm .bm-pay { gap: 12px 18px; }
   .bm .bm-price { font-size: 1.7rem; }
   .bm .bm-alias { font-size: 1.05rem; padding: 5px 10px; }
-  .bm .bm-step { font-size: 0.9rem; margin-top: 14px; }
+  .bm .bm-step { font-size: 0.92rem; margin-top: 14px; }
   .bm .bm-shipping { font-size: 0.82rem; padding-bottom: 12px; }
   .bm .bm-contact { margin-top: 12px; }
   .bm .bm-mail { font-size: 0.85rem; }
@@ -275,7 +275,7 @@
   .bm .bm-price { font-size: 1.4rem; }
   .bm .bm-alias { font-size: 0.95rem; padding: 3px 8px; }
   .bm .pn-btn { padding: 6px 12px; }
-  .bm .bm-step { margin-top: 8px; font-size: 0.82rem; }
+  .bm .bm-step { margin-top: 8px; font-size: 0.85rem; }
   .bm .bm-shipping { margin-top: 4px; padding-bottom: 8px; font-size: 0.78rem; }
   .bm .bm-contact { margin-top: 8px; }
 }
