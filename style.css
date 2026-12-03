@@ -912,3 +912,70 @@ body::before {
   color: var(--mid);
   margin-top: 0.4rem;
 }
+
+/* ---- PÁGINAS INTERNAS (discos, prensa, dipoyk) ---- */
+.page-header {
+  padding: 6rem 2rem 4rem;
+  border-bottom: 2px solid var(--ink);
+  text-align: center;
+  position: relative;
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 8px, transparent 8px, transparent 16px);
+}
+.page-back {
+  position: absolute;
+  top: 1.4rem;
+  right: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--mid);
+  transition: color 0.2s;
+}
+.page-back:hover { color: var(--ink); }
+.page-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1;
+}
+@media (max-width: 600px) { .page-back { right: 1rem; } }
+
+/* Mensajes de carga, vacío y error (todas las páginas) */
+.status-msg {
+  text-align: center;
+  padding: 5rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--mid);
+  letter-spacing: 0.05em;
+}
+.status-retry {
+  margin-top: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  padding: 0.6rem 1.4rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.status-retry:hover { background: var(--ink); color: var(--paper); }

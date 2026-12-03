@@ -37,6 +37,27 @@ const translations = {
     recordboxLoading: "Cargando...",
     recordboxEmpty: "✦ &nbsp; Próximamente",
     comingSoon: "Próximamente ✦",
+    ariaPlay: "Reproducir",
+    ariaPause: "Pausar",
+    ariaListenBandcamp: "Escuchar en Bandcamp",
+    ariaListenPlaylist: "Escuchar playlist en Bandcamp",
+    ariaSections: "Secciones",
+    loadError: "No se pudo cargar el contenido. Probá de nuevo.",
+    retry: "Reintentar",
+    pageDiscosLabel: "Jevel Discos",
+    pageDiscosTitle: "Discografía",
+    tabReviews: "Reseñas",
+    tabBlog: "Blog",
+    noReviews: "✦ &nbsp; Sin reseñas aún",
+    noPosts: "✦ &nbsp; Sin entradas aún",
+    readLink: "Leer →",
+    readMore: "Leer más →",
+    readLess: "Leer menos ↑",
+    reviewOf: "re:",
+    catNota: "Nota",
+    catCronica: "Crónica",
+    catEntrevista: "Entrevista",
+    catEditorial: "Editorial",
     fanzineBuyPre: "Pedí tu copia física o comprá la versión digital",
     fanzineAlias: "Alias para pagar",
     fanzineContact: "Contacto",
@@ -96,6 +117,27 @@ const translations = {
     recordboxLoading: "Loading...",
     recordboxEmpty: "✦ &nbsp; Coming soon",
     comingSoon: "Coming soon ✦",
+    ariaPlay: "Play",
+    ariaPause: "Pause",
+    ariaListenBandcamp: "Listen on Bandcamp",
+    ariaListenPlaylist: "Listen to the playlist on Bandcamp",
+    ariaSections: "Sections",
+    loadError: "Could not load the content. Please try again.",
+    retry: "Try again",
+    pageDiscosLabel: "Jevel Records",
+    pageDiscosTitle: "Discography",
+    tabReviews: "Reviews",
+    tabBlog: "Blog",
+    noReviews: "✦ &nbsp; No reviews yet",
+    noPosts: "✦ &nbsp; No posts yet",
+    readLink: "Read →",
+    readMore: "Read more →",
+    readLess: "Read less ↑",
+    reviewOf: "re:",
+    catNota: "Note",
+    catCronica: "Chronicle",
+    catEntrevista: "Interview",
+    catEditorial: "Editorial",
     fanzineBuyPre: "Order your physical copy or buy the digital version",
     fanzineAlias: "Payment alias",
     fanzineContact: "Contact",
@@ -155,6 +197,27 @@ const translations = {
     recordboxLoading: "Carregando...",
     recordboxEmpty: "✦ &nbsp; Em breve",
     comingSoon: "Em breve ✦",
+    ariaPlay: "Reproduzir",
+    ariaPause: "Pausar",
+    ariaListenBandcamp: "Ouvir no Bandcamp",
+    ariaListenPlaylist: "Ouvir a playlist no Bandcamp",
+    ariaSections: "Seções",
+    loadError: "Não foi possível carregar o conteúdo. Tente novamente.",
+    retry: "Tentar novamente",
+    pageDiscosLabel: "Jevel Discos",
+    pageDiscosTitle: "Discografia",
+    tabReviews: "Resenhas",
+    tabBlog: "Blog",
+    noReviews: "✦ &nbsp; Ainda sem resenhas",
+    noPosts: "✦ &nbsp; Ainda sem posts",
+    readLink: "Ler →",
+    readMore: "Ler mais →",
+    readLess: "Ler menos ↑",
+    reviewOf: "re:",
+    catNota: "Nota",
+    catCronica: "Crônica",
+    catEntrevista: "Entrevista",
+    catEditorial: "Editorial",
     fanzineBuyPre: "Peça a sua cópia física ou compre a versão digital",
     fanzineAlias: "Alias para pagar",
     fanzineContact: "Contato",
@@ -184,28 +247,40 @@ const translations = {
   }
 };
 
+// Idioma activo desde el primer momento, para que los mensajes que se dibujen
+// antes de DOMContentLoaded (ej. un error de red) ya salgan traducidos.
+(function () {
+  let saved = 'es';
+  try { saved = localStorage.getItem('jevel-language') || 'es'; } catch (e) {}
+  window._jevelT = translations[saved] || translations.es;
+})();
+
 // ---- LANGUAGE SWITCHER ----
 function setLanguage(lang) {
-  console.log('Setting language to:', lang);
 
   const t = translations[lang];
   window._jevelT = t;
 
-  if (!t) {
-    console.error('Language not found:', lang);
-    return;
-  }
+  if (!t) return;
 
   // Update all elements with data-i18n attribute
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key] !== undefined) {
       el.innerHTML = t[key];
-      console.log(`Updated ${key}:`, t[key]);
     } else {
-      console.warn(`Translation missing for key: ${key}`);
     }
   });
+
+  // aria-label traducibles: <button data-i18n-aria="ariaPlay">
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+  });
+
+  // Título de la pestaña: <html data-title-key="pageDiscosTitle">
+  const titleKey = document.documentElement.getAttribute('data-title-key');
+  if (titleKey && t[titleKey] !== undefined) document.title = t[titleKey].replace(/<[^>]*>/g, '') + ' · Jevel';
 
   // Update active language button
   document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -223,27 +298,22 @@ function setLanguage(lang) {
   // contenido dinámico sin tener que recargar la página.
   document.dispatchEvent(new CustomEvent('jevel:langchange', { detail: { lang } }));
 
-  console.log('Language set successfully');
 }
 
 function setupLangSwitcher() {
-  console.log('Setting up language switcher');
 
   const buttons = document.querySelectorAll('.lang-btn');
-  console.log('Found', buttons.length, 'language buttons');
 
   buttons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const lang = btn.getAttribute('data-lang');
-      console.log('Language button clicked:', lang);
       setLanguage(lang);
     });
   });
 
   // Restore saved language preference
   const savedLang = localStorage.getItem('jevel-language') || 'es';
-  console.log('Restoring saved language:', savedLang);
   setLanguage(savedLang);
 }
 
@@ -308,24 +378,28 @@ function setupAudio() {
   const audio = document.getElementById('audioPlayer');
   if (!btn || !audio) return;
 
+  const label = playing => {
+    const t = window._jevelT || {};
+    btn.setAttribute('aria-label', (playing ? t.ariaPause : t.ariaPlay) || (playing ? 'Pausar' : 'Reproducir'));
+    btn.setAttribute('data-i18n-aria', playing ? 'ariaPause' : 'ariaPlay');
+  };
+
   btn.addEventListener('click', () => {
     if (audio.paused) {
       const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => { btn.classList.add('playing'); })
-          .catch(err => { console.warn('Audio play failed:', err); });
-      } else {
-        btn.classList.add('playing');
-      }
+      const on = () => { btn.classList.add('playing'); label(true); };
+      if (playPromise !== undefined) playPromise.then(on).catch(() => {});
+      else on();
     } else {
       audio.pause();
       btn.classList.remove('playing');
+      label(false);
     }
   });
 
   audio.addEventListener('ended', () => {
     btn.classList.remove('playing');
+    label(false);
   });
 }
 
@@ -454,14 +528,64 @@ function setupLangAutoHide() {
   update();
 }
 
+// ---- ENCABEZADO / PIE COMPARTIDOS ----
+// Las páginas internas (discos, prensa, dipoyk) declaran solo
+//   <div class="lang-switcher" data-auto></div>   y   <footer class="footer" data-auto></footer>
+// y acá se completan, para no copiar el mismo HTML en cada página.
+function setupSharedChrome() {
+  document.querySelectorAll('.lang-switcher[data-auto]').forEach(el => {
+    if (el.children.length) return;
+    el.innerHTML =
+      '<button class="lang-btn" data-lang="es" data-track="idioma/es">Español</button>' +
+      '<button class="lang-btn" data-lang="pt" data-track="idioma/pt">Português</button>' +
+      '<button class="lang-btn" data-lang="en" data-track="idioma/en">English</button>';
+  });
+  document.querySelectorAll('footer.footer[data-auto]').forEach(el => {
+    if (el.children.length) return;
+    el.innerHTML =
+      '<div class="footer-divider"></div>' +
+      '<p class="footer-text">© 2026 Jevel · <span data-i18n="footerLocation">Buenos Aires, Argentina</span></p>';
+  });
+}
+
+// ---- MÉTRICAS (GoatCounter: sin cookies, sin datos personales) ----
+// 1) Creá una cuenta gratis en https://www.goatcounter.com y elegí un código
+//    (ej. "jeveldiscos" → https://jeveldiscos.goatcounter.com).
+// 2) Pegalo acá. Mientras esté vacío, no se carga nada ni se registra nada.
+// Se cuentan las visitas y los clics en cualquier elemento con data-track="nombre".
+const ANALYTICS = { goatcounter: '' };
+
+function track(name) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path: name, title: name, event: true });
+    }
+  } catch (e) { /* las métricas nunca deben romper la página */ }
+}
+window.JevelTrack = track;
+
+function setupAnalytics() {
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('[data-track]');
+    if (el) track(el.getAttribute('data-track'));
+  }, true);
+
+  if (!ANALYTICS.goatcounter) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + ANALYTICS.goatcounter + '.goatcounter.com/count');
+  document.head.appendChild(s);
+}
+
 // ---- INIT ----
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM fully loaded, initializing Jevel...');
+  setupSharedChrome();
   setupLangSwitcher();
+  setupAnalytics();
   setupReveal();
   setupTilt();
   setupAudio();
   setupDotNav();
   setupLangAutoHide();
-  console.log('Jevel initialized successfully');
 });

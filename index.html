@@ -1,11 +1,13 @@
+---
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Jevel</title>
-<link rel="stylesheet" href="style.css?v=10" />
-<link rel="stylesheet" href="panels.css?v=10" />
+<link rel="stylesheet" href="style.css?v={{ site.time | date: '%s' }}" />
+<link rel="stylesheet" href="panels.css?v={{ site.time | date: '%s' }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -20,18 +22,15 @@
 .fanzine-teaser-desc { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.8; color: var(--mid); max-width: 46ch; margin: 0 auto 2rem; }
 @media (max-width: 600px) { .fanzine { padding: 3rem 1rem; } }
 </style>
+<noscript><style>.recordbox-empty,[data-i18n="recordboxLoading"]{display:none}</style></noscript>
 </head>
 <body>
 
 <!-- Language Switcher -->
-<div class="lang-switcher">
-  <button class="lang-btn active" data-lang="es">Español</button>
-  <button class="lang-btn" data-lang="pt">Português</button>
-  <button class="lang-btn" data-lang="en">English</button>
-</div>
+<div class="lang-switcher" data-auto></div>
 
 <!-- Section dot-nav -->
-<nav class="dot-nav" aria-label="Secciones" id="dotNav">
+<nav class="dot-nav" aria-label="Secciones" data-i18n-aria="ariaSections" id="dotNav">
   <a href="#hero" class="dot-nav-item active" data-section="hero">
     <span class="dot-nav-label" data-i18n="navHero">Inicio</span>
     <span class="dot-nav-dot"></span>
@@ -70,7 +69,7 @@
   <div class="hero-inner">
     <div class="logo-wrap">
       <img src="img/rca.png" alt="Jevel" class="logo" />
-      <button class="gram-play-btn" id="audioPlayBtn" aria-label="Reproducir">
+      <button class="gram-play-btn" id="audioPlayBtn" aria-label="Reproducir" data-i18n-aria="ariaPlay" data-track="audio/hero">
         <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24"><polygon points="5,3 5,21 21,12" fill="#1a1209"/></svg>
         <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" style="display:none"><rect x="4" y="3" width="5" height="18" fill="#1a1209"/><rect x="15" y="3" width="5" height="18" fill="#1a1209"/></svg>
       </button>
@@ -87,7 +86,7 @@
 <!-- NEW RELEASE -->
 <section class="release" id="release">
   <div class="release-inner" id="release-inner">
-    <a href="https://jeveldiscos.bandcamp.com" target="_blank" class="cover-link" aria-label="Escuchar en Bandcamp">
+    <a href="https://jeveldiscos.bandcamp.com" target="_blank" class="cover-link" aria-label="Escuchar en Bandcamp" data-i18n-aria="ariaListenBandcamp" data-track="bandcamp/destacado">
       <div class="cover-wrap">
         <img src="tapas/Mateshpil-cover.jpg" alt="Mateshpil" class="cover-img" />
         <div class="cover-overlay">
@@ -102,7 +101,7 @@
       <p class="release-desc" data-i18n="releaseDesc">
         Una sesión klezmer en Buenos Aires, 2024.
       </p>
-      <a href="https://jeveldiscos.bandcamp.com" target="_blank" class="btn-bandcamp">
+      <a href="https://jeveldiscos.bandcamp.com" target="_blank" class="btn-bandcamp" data-track="bandcamp/destacado">
         <span data-i18n="listenNow">Escuchar ahora</span>
         <span class="btn-arrow">→</span>
       </a>
@@ -113,7 +112,7 @@
 <!-- PLAYLIST -->
 <section class="playlist" id="playlist">
   <div class="playlist-inner">
-    <a href="https://bandcamp.com/discotecajevel/playlist/playlist" target="_blank" rel="noopener" class="playlist-cover-link" aria-label="Escuchar playlist en Bandcamp">
+    <a href="https://bandcamp.com/discotecajevel/playlist/playlist" target="_blank" rel="noopener" class="playlist-cover-link" aria-label="Escuchar playlist en Bandcamp" data-i18n-aria="ariaListenPlaylist" data-track="playlist">
       <div class="playlist-cover-wrap">
         <img src="img/playlist-imagen.webp" alt="Playlist Jevel" class="playlist-cover-img" />
         <div class="playlist-cover-overlay">
@@ -124,7 +123,7 @@
     <div class="playlist-info">
       <h2 class="playlist-title" data-i18n="playlistTitle">Descubrí nuestra playlist</h2>
       <p class="playlist-desc" data-i18n="playlistDesc">Una selección continua de nuestro catálogo — sonidos ídish y klezmer para explorar, actualizada con cada lanzamiento.</p>
-      <a href="https://bandcamp.com/discotecajevel/playlist/playlist" target="_blank" rel="noopener" class="btn-bandcamp">
+      <a href="https://bandcamp.com/discotecajevel/playlist/playlist" target="_blank" rel="noopener" class="btn-bandcamp" data-track="playlist">
         <span data-i18n="playlistBtn">Escuchar playlist</span>
         <span class="btn-arrow">→</span>
       </a>
@@ -134,7 +133,9 @@
 
 <!-- RECORD BOX -->
 <section class="recordbox" id="recordbox">
-  <div id="recordbox-wrap"><div class="recordbox-empty" data-i18n="recordboxLoading">Cargando...</div></div>
+  <div id="recordbox-wrap"><div class="recordbox-empty" data-i18n="recordboxLoading">Cargando...</div>
+    <noscript><div class="status-msg">Activá JavaScript para ver el catálogo.<br>Enable JavaScript to see the catalogue.<br>Ative o JavaScript para ver o catálogo.<br><br><a href="https://jeveldiscos.bandcamp.com">jeveldiscos.bandcamp.com</a></div></noscript>
+  </div>
 </section>
 
 <!-- FANZINES → /dipoyk — OCULTO: para volver a mostrarlo, sacar este comentario
@@ -169,7 +170,7 @@
         <span data-i18n="feat7">Cuadrada / Cursiva</span>
       </div>
       <div class="game-btns">
-        <a href="oyfnpripetshik.html" target="_blank" class="btn-game">
+        <a href="oyfnpripetshik.html" target="_blank" class="btn-game" data-track="juego">
           <span data-i18n="playBtn">Jugar</span>
         </a>
       </div>
@@ -187,19 +188,19 @@
   <div class="contact-body">
     <img src="img/vitrola.png" alt="" class="rca-img" />
     <div class="contact-links">
-      <a href="mailto:jeveldiscos@gmail.com" class="contact-item">
+      <a href="mailto:jeveldiscos@gmail.com" class="contact-item" data-track="contacto/mail">
         <span class="contact-icon">·</span>
         <span class="contact-text">jeveldiscos@gmail.com</span>
       </a>
-      <a href="https://instagram.com/jeveldiscos" target="_blank" class="contact-item" rel="noopener">
+      <a href="https://instagram.com/jeveldiscos" target="_blank" class="contact-item" rel="noopener" data-track="contacto/instagram">
         <span class="contact-icon">·</span>
         <span class="contact-text">instagram.com/jeveldiscos</span>
       </a>
-      <a href="https://jeveldiscos.bandcamp.com" target="_blank" class="contact-item" rel="noopener">
+      <a href="https://jeveldiscos.bandcamp.com" target="_blank" class="contact-item" rel="noopener" data-track="contacto/bandcamp">
         <span class="contact-icon">·</span>
         <span class="contact-text">jeveldiscos.bandcamp.com</span>
       </a>
-      <a href="prensa.html" class="contact-item">
+      <a href="prensa.html" class="contact-item" data-track="contacto/prensa">
         <span class="contact-icon">·</span>
         <span class="contact-text" data-i18n="pressAndBlog">Prensa &amp; Blog</span>
       </a>
@@ -217,13 +218,13 @@
   <p class="footer-text"><span data-i18n="footerLocation">Buenos Aires, Argentina</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 900 600" style="vertical-align:middle;margin-left:4px"><rect width="900" height="200" y="0" fill="#74acdf"/><rect width="900" height="200" y="200" fill="#fff"/><rect width="900" height="200" y="400" fill="#74acdf"/><circle cx="450" cy="300" r="60" fill="#f6b40e" stroke="#85340a" stroke-width="4"/></svg></p>
 </footer>
 
-<script src="script.js?v=10"></script>
-<script src="panels.js?v=10"></script>
+<script src="script.js?v={{ site.time | date: '%s' }}"></script>
+<script src="panels.js?v={{ site.time | date: '%s' }}"></script>
 <script>
 (function () {
   let discosData = null; // guarda el data.json ya parseado para poder re-renderizar al cambiar idioma
 
-  const { t, esc, getDescripcion, asset, makePanels, openCover } = JevelPanels;
+  const { t, esc, getDescripcion, asset, loadJSON, showError, makePanels, openCover } = JevelPanels;
 
   function normalizeAssets(data) {
     (data.discos || []).forEach(d => { d.cover = asset('tapas', d.cover); });
@@ -243,8 +244,6 @@
     const disco = (data.discos || []).find(d => d.destacado);
     if (!disco) return;
 
-    const listenLabel = { es: 'Escuchar en Bandcamp →', en: 'Listen on Bandcamp →', pt: 'Ouvir no Bandcamp →' };
-    const listenNow   = { es: 'Escuchar ahora', en: 'Listen now', pt: 'Ouvir agora' };
     const descripcion = getDescripcion(disco, lang);
 
     const coverHtml = disco.cover
@@ -253,10 +252,10 @@
 
     document.getElementById('release-inner').innerHTML = `
       ${disco.bandcamp
-        ? `<a href="${disco.bandcamp}" target="_blank" class="cover-link" aria-label="Escuchar en Bandcamp">
+        ? `<a href="${disco.bandcamp}" target="_blank" class="cover-link" aria-label="${esc(t('ariaListenBandcamp'))}" data-track="bandcamp/destacado">
              <div class="cover-wrap">
                ${coverHtml}
-               <div class="cover-overlay"><span>${listenLabel[lang] || listenLabel.es}</span></div>
+               <div class="cover-overlay"><span>${t('listenBandcamp')}</span></div>
              </div>
            </a>`
         : `<div class="cover-link"><div class="cover-wrap">${coverHtml}</div></div>`
@@ -267,12 +266,12 @@
         ${disco.artista    ? `<p class="release-artist">${disco.artista}</p>` : ''}
         ${descripcion      ? `<p class="release-desc">${descripcion}</p>` : ''}
         ${disco.bandcamp
-          ? `<a href="${disco.bandcamp}" target="_blank" class="btn-bandcamp">
-               <span>${listenNow[lang] || listenNow.es}</span>
+          ? `<a href="${disco.bandcamp}" target="_blank" class="btn-bandcamp" data-track="bandcamp/destacado">
+               <span>${t('listenNow')}</span>
                <span class="btn-arrow">→</span>
              </a>`
           : ''}
-        ${(() => { const res = getReseña(disco, data); return res ? `<a href="prensa.html#${res.id}" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--mid);margin-top:0.8rem;transition:color 0.15s,border-color 0.15s" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--mid)';this.style.borderColor='var(--mid)'">${t('reviewPrefix')} ${res.titulo}</a>` : ''; })()}
+        ${(() => { const res = getReseña(disco, data); return res ? `<a href="prensa.html#${res.id}" rel="noopener" data-track="resena/destacado" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--mid);margin-top:0.8rem;transition:color 0.15s,border-color 0.15s" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--mid)';this.style.borderColor='var(--mid)'">${t('reviewPrefix')} ${res.titulo}</a>` : ''; })()}
       </div>`;
 
     if (typeof setupTilt === 'function') setupTilt();
@@ -293,8 +292,8 @@
       meta: d => [esc(d.subtitulo), esc(d.año)].filter(Boolean).join(' · '),
       actions: d => {
         const res = getReseña(d, data);
-        return `${d.bandcamp ? `<a class="pn-btn solid" href="${esc(d.bandcamp)}" target="_blank" rel="noopener">${t('playlistBtn')} →</a>` : ''}
-                ${res ? `<a class="pn-btn ghost" href="prensa.html#${esc(res.id)}">${t('reviewLink')}</a>` : ''}`;
+        return `${d.bandcamp ? `<a class="pn-btn solid" href="${esc(d.bandcamp)}" target="_blank" rel="noopener" data-track="bandcamp/${esc(d.titulo)}">${t('playlistBtn')} →</a>` : ''}
+                ${res ? `<a class="pn-btn ghost" href="prensa.html#${esc(res.id)}" data-track="resena/${esc(d.titulo)}">${t('reviewLink')}</a>` : ''}`;
       }
     });
   }
@@ -305,21 +304,28 @@
     renderRecordbox(discosData, lang);
   }
 
+  let failed = false;
+  const wrap = document.getElementById('recordbox-wrap');
+
   async function loadData() {
+    failed = false;
     try {
-      const r = await fetch('data.json?t=' + Date.now());
-      discosData = await r.json();
+      discosData = await loadJSON('data.json');
       normalizeAssets(discosData);
       renderAll(currentLang());
     } catch (e) {
-      console.warn('No se pudo cargar data.json, usando fallback.');
-      document.getElementById('recordbox-wrap').innerHTML = '';
+      // El destacado ya viene escrito en el HTML; solo el catálogo depende de data.json
+      failed = true;
+      showError(wrap, loadData);
     }
   }
 
   // Cuando cambia el idioma (botones .lang-btn en script.js), se re-renderiza
   // el destacado y el catálogo con las traducciones y descripciones correctas.
-  document.addEventListener('jevel:langchange', (e) => renderAll(e.detail.lang));
+  document.addEventListener('jevel:langchange', (e) => {
+    if (discosData) renderAll(e.detail.lang);
+    else if (failed) showError(wrap, loadData);
+  });
 
   loadData();
 })();

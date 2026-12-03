@@ -10,13 +10,36 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  // Descripción en el idioma pedido. Acepta {es,en,pt} o un string simple.
-  function getDescripcion(d, lang) {
-    const desc = d.descripcion;
-    if (!desc) return '';
-    if (typeof desc === 'string') return desc;
-    return desc[lang] || desc.es || desc.en || desc.pt || '';
+  // ---- Helpers compartidos por todas las páginas ----
+  function currentLang() {
+    try { return localStorage.getItem('jevel-language') || 'es'; } catch (e) { return 'es'; }
   }
+
+  // Texto en el idioma pedido. Acepta un string simple o un objeto {es,en,pt}.
+  function pick(v, lang) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    return v[lang] || v.es || v.en || v.pt || '';
+  }
+
+  // Descarga un JSON (sin caché). Falla también si el servidor responde 404/500.
+  async function loadJSON(url) {
+    const r = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now());
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+
+  // Mensaje de error visible, con botón para reintentar.
+  function showError(el, retry) {
+    el.innerHTML = `<div class="status-msg" role="alert"><div>${esc(t('loadError'))}</div><button class="status-retry" type="button">${esc(t('retry'))}</button></div>`;
+    el.querySelector('.status-retry').addEventListener('click', () => {
+      el.innerHTML = `<div class="status-msg">${esc(t('recordboxLoading'))}</div>`;
+      retry();
+    });
+  }
+
+  // Descripción en el idioma pedido. Acepta {es,en,pt} o un string simple.
+  function getDescripcion(d, lang) { return pick(d.descripcion, lang); }
 
   // Las rutas en data.json son solo el nombre del archivo; la carpeta se agrega acá.
   // Si el valor ya trae una carpeta o es una URL completa, se respeta tal cual.
@@ -98,7 +121,7 @@
             ${body ? `<div class="pn-desc">${body}</div>` : '<div></div>'}
             <div class="pn-actions">
               ${o.actions(d)}
-              ${cands.length ? `<button class="pn-btn ghost view-cover" type="button">${t('fanzineView')}</button>` : ''}
+              ${cands.length ? `<button class="pn-btn ghost view-cover" type="button" data-track="portada/${esc(d.titulo)}">${t('fanzineView')}</button>` : ''}
             </div>
           </div>
         </div>
@@ -289,11 +312,11 @@
             <p class="bm-cta">${esc(t('fanzineBuyPre'))}</p>
             <div class="bm-pay">
               ${it.precio ? `<div><span class="bm-label">${esc(t('fanzinePrice'))}</span><span class="bm-price">${esc(it.precio)}</span></div>` : ''}
-              <div><span class="bm-label">${esc(t('fanzineAlias'))}</span><div class="bm-aliasrow"><span class="bm-alias">${esc(opts.alias)}</span><button class="pn-btn bm-copy" type="button">${esc(t('fanzineCopy'))}</button></div></div>
+              <div><span class="bm-label">${esc(t('fanzineAlias'))}</span><div class="bm-aliasrow"><span class="bm-alias">${esc(opts.alias)}</span><button class="pn-btn bm-copy" type="button" data-track="copiar-alias">${esc(t('fanzineCopy'))}</button></div></div>
             </div>
             <p class="bm-step">${esc(t('fanzineSendProof'))}</p>
-            <div class="bm-contact"><span class="bm-label">${esc(t('fanzineContact'))}</span><a class="bm-mail" href="mailto:${esc(opts.email)}">${esc(opts.email)}</a></div>
-            ${it.comprar ? `<a class="pn-btn bm-link" href="${esc(it.comprar)}" target="_blank" rel="noopener">${esc(t('fanzineBuyLink'))} →</a>` : ''}
+            <div class="bm-contact"><span class="bm-label">${esc(t('fanzineContact'))}</span><a class="bm-mail" data-track="mail-fanzine" href="mailto:${esc(opts.email)}">${esc(opts.email)}</a></div>
+            ${it.comprar ? `<a class="pn-btn bm-link" data-track="link-compra" href="${esc(it.comprar)}" target="_blank" rel="noopener">${esc(t('fanzineBuyLink'))} →</a>` : ''}
           </div>
         </div>
       </div>`;
@@ -337,5 +360,5 @@
     box.querySelector('.bm-close').focus();
   }
 
-  window.JevelPanels = { t, esc, getDescripcion, asset, makePanels, openCover, openBuy };
+  window.JevelPanels = { t, esc, currentLang, pick, loadJSON, showError, getDescripcion, asset, makePanels, openCover, openBuy };
 })();
