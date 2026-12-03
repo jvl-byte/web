@@ -556,7 +556,7 @@ function setupSharedChrome() {
 //    (ej. "jeveldiscos" → https://jeveldiscos.goatcounter.com).
 // 2) Pegalo acá. Mientras esté vacío, no se carga nada ni se registra nada.
 // Se cuentan las visitas y los clics en cualquier elemento con data-track="nombre".
-const ANALYTICS = { goatcounter: '' };
+const ANALYTICS = { goatcounter: 'jevel' }; // → https://jevel.goatcounter.com
 
 function track(name) {
   try {
