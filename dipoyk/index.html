@@ -54,9 +54,9 @@
       year: z => esc(z.fecha),
       tag: z => `Jevel ✦ ${esc(z.fecha)}`,
       head: z => z.numero ? `${t('fanzineIssue')} ${esc(z.numero)}` : '',
-      meta: z => esc(z.fecha),
+      meta: () => '', // la fecha ya figura debajo de la portada
       body: z => esc(getDescripcion(z, lang)),
-      onBuy: z => openBuy({ item: z, desc: getDescripcion(z, currentLang()), alias: PAYMENT_ALIAS, email: CONTACT_EMAIL }),
+      onBuy: z => openBuy({ item: z, alias: PAYMENT_ALIAS, email: CONTACT_EMAIL }),
       actions: z => {
         const buy = z.agotado
           ? `<span class="pn-note">${t('fanzineSold')}</span>`
