@@ -289,7 +289,7 @@
       year: d => esc(d.año),
       tag: d => `Jevel ✦ ${esc(d.año)}`,
       head: d => esc(d.artista),
-      meta: d => [esc(d.subtitulo), esc(d.año)].filter(Boolean).join(' · '),
+      meta: d => esc(d.subtitulo), // el año ya figura debajo de la tapa
       actions: d => {
         const res = getReseña(d, data);
         return `${d.bandcamp ? `<a class="pn-btn solid" href="${esc(d.bandcamp)}" target="_blank" rel="noopener" data-track="bandcamp/${esc(d.titulo)}">${t('playlistBtn')} →</a>` : ''}
