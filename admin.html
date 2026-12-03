@@ -603,7 +603,7 @@ function setTab(t) {
   TYPES.forEach(x => { $(`#panel-${x}`).hidden = x !== t; });
   updateOrderBar();
 }
-function renderAll() { TYPES.forEach(renderList); updateOrderBar(); }
+function renderAll() { TYPES.forEach(t => renderList(t)); updateOrderBar(); }
 
 // =====================================================================
 //  LISTAS
