@@ -5,11 +5,51 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jevel</title>
+<title>Jevel · Sello de música ídish y klezmer</title>
+<meta name="description" content="Jevel es un sello independiente de música ídish y klezmer. Discos, fanzines y sesiones desde Buenos Aires." />
+<link rel="canonical" href="{{ page.url | absolute_url }}" />
+<meta name="theme-color" content="#fafafa" />
+
+<!-- Al compartir el enlace (WhatsApp, Instagram, Facebook, X, Telegram, etc.) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jevel" />
+<meta property="og:title" content="Jevel · Sello de música ídish y klezmer" />
+<meta property="og:description" content="Jevel es un sello independiente de música ídish y klezmer. Discos, fanzines y sesiones desde Buenos Aires." />
+<meta property="og:url" content="{{ page.url | absolute_url }}" />
+<meta property="og:image" content="{{ '/img/og-jevel.jpg' | absolute_url }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Jevel: tapas de Klezmer Três Rios, Parke Sessions y Mateshpil" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Jevel · Sello de música ídish y klezmer" />
+<meta name="twitter:description" content="Jevel es un sello independiente de música ídish y klezmer. Discos, fanzines y sesiones desde Buenos Aires." />
+<meta name="twitter:image" content="{{ '/img/og-jevel.jpg' | absolute_url }}" />
+
+<!-- Datos estructurados para buscadores -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Jevel",
+  "description": "Jevel es un sello independiente de música ídish y klezmer. Discos, fanzines y sesiones desde Buenos Aires.",
+  "url": "{{ '/' | absolute_url }}",
+  "email": "jeveldiscos@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" },
+  "sameAs": ["https://jeveldiscos.bandcamp.com"]
+}
+</script>
 <link rel="stylesheet" href="style.css?v={{ site.time | date: '%s' }}" />
 <link rel="stylesheet" href="panels.css?v={{ site.time | date: '%s' }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script>
+// Empieza a bajar data.json ya, sin esperar a que carguen los scripts (panels.js lo reutiliza)
+try { window.__early = { 'data.json': fetch('data.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }) }; window.__early['data.json'].catch(function () {}); } catch (e) {}
+</script>
 <style>
 /* ---- RECORD BOX ---- */
 .recordbox { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
@@ -18,9 +58,9 @@
 /* ---- FANZINES (acceso a /dipoyk) ---- */
 .fanzine { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
 .fanzine-teaser { text-align: center; padding: 1rem 0 0.5rem; }
-.fanzine-teaser-label { font-family: var(--font-text); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
+.fanzine-teaser-label { font-family: var(--font-short); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
 .fanzine-teaser-title { font-family: var(--font-title); font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; margin-bottom: 1rem; }
-.fanzine-teaser-desc { font-family: var(--font-text); font-size: 1rem; line-height: 1.75; color: var(--text-soft); max-width: 52ch; margin: 0 auto 2rem; text-wrap: balance; }
+.fanzine-teaser-desc { font-family: var(--font-short); font-size: 1rem; line-height: 1.75; color: var(--text-soft); max-width: 52ch; margin: 0 auto 2rem; text-wrap: balance; }
 @media (max-width: 600px) { .fanzine { padding: 3rem 1rem; } }
 </style>
 <noscript><style>.recordbox-empty,[data-i18n="recordboxLoading"]{display:none}</style></noscript>
@@ -72,7 +112,7 @@
         <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24"><polygon points="5,3 5,21 21,12" fill="#1a1209"/></svg>
         <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" style="display:none"><rect x="4" y="3" width="5" height="18" fill="#1a1209"/><rect x="15" y="3" width="5" height="18" fill="#1a1209"/></svg>
       </button>
-      <audio id="audioPlayer" src="audio/muchoojo.mp3"></audio>
+      <audio id="audioPlayer" src="audio/muchoojo.mp3" preload="none"></audio>
     </div>
     <p class="tagline" data-i18n="tagline">
       Jevel es un sello independiente de música ídish y klezmer.

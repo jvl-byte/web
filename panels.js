@@ -24,6 +24,9 @@
 
   // Descarga un JSON (sin caché). Falla también si el servidor responde 404/500.
   async function loadJSON(url) {
+    // Si la página ya empezó a bajarlo (ver <head>), se reutiliza esa descarga una sola vez
+    const early = window.__early && window.__early[url];
+    if (early) { delete window.__early[url]; try { return await early; } catch (e) { /* se reintenta normal */ } }
     const r = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now());
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
@@ -318,12 +321,12 @@
 .bm .bm-close:hover { color: #f0a070; }
 .bm .bm-cta { margin: 0 0 20px; padding: 0 34px 0 0; border: 0; font-family: var(--font-title,'Special Elite',serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--paper,#fafafa); }
 .bm .bm-pay { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 30px; margin: 0; }
-.bm .bm-label { display: block; width: auto; min-width: 0; margin: 0 0 6px; font-family: var(--font-text,'Libre Baskerville',serif); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #cfc6b6; }
+.bm .bm-label { display: block; width: auto; min-width: 0; margin: 0 0 6px; font-family: var(--font-short,'Courier Prime',monospace); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #cfc6b6; }
 .bm .bm-price { display: block; font-family: var(--font-title,'Special Elite',serif); font-size: 2rem; line-height: 1; }
 .bm .bm-aliasrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bm .bm-alias { display: inline-block; padding: 6px 14px; border: 2px dashed var(--paper,#fafafa); font-family: var(--font-ui,'Courier Prime',monospace); font-size: 1.2rem; letter-spacing: 0.04em; color: var(--paper,#fafafa); }
-.bm .bm-step { margin: 16px 0 0; font-family: var(--font-text,'Libre Baskerville',serif); font-size: 1rem; line-height: 1.5; color: var(--paper,#fafafa); }
-.bm .bm-shipping { margin: 8px 0 0; padding: 0 0 16px; border: 0; border-bottom: 1px solid rgba(250,250,250,0.3); font-family: var(--font-text,'Libre Baskerville',serif); font-size: 0.9rem; line-height: 1.5; color: #d9d0c0; }
+.bm .bm-step { margin: 16px 0 0; font-family: var(--font-short,'Courier Prime',monospace); font-size: 1rem; line-height: 1.5; color: var(--paper,#fafafa); }
+.bm .bm-shipping { margin: 8px 0 0; padding: 0 0 16px; border: 0; border-bottom: 1px solid rgba(250,250,250,0.3); font-family: var(--font-short,'Courier Prime',monospace); font-size: 0.9rem; line-height: 1.5; color: #d9d0c0; }
 .bm .bm-contact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 16px 0 0; }
 .bm .bm-mail { font-family: var(--font-ui,'Courier Prime',monospace); font-size: 0.9rem; color: var(--paper,#fafafa); border-bottom: 1px solid var(--paper,#fafafa); text-decoration: none; overflow-wrap: anywhere; }
 .bm .bm-mail:hover { color: #f0a070; border-color: #f0a070; }

@@ -540,8 +540,12 @@ function setupDotNavAutoHide(nav) {
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   document.addEventListener('jevel:langchange', schedule);
-  // Los paneles se animan sin disparar scroll: se revisa de vez en cuando
-  setInterval(schedule, 300);
+  // Los paneles se animan y las secciones cambian de alto sin disparar scroll:
+  // se revisa solo cuando termina una transición o cambia el alto de la página
+  document.addEventListener('transitionend', schedule, true);
+  document.addEventListener('transitioncancel', schedule, true);
+  window.addEventListener('load', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
   update();
 }
 
