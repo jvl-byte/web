@@ -79,8 +79,8 @@
     { bg: '#7a9a6d', ink: '#1a1209' },
     { bg: '#1a1209', ink: '#fafafa' }
   ];
-  const PN_SOON_W = 60, PN_GAP = 12;
-  const PN_ALWAYS_VERT = true; // true: siempre acordeón vertical (barras apiladas); false: horizontal cuando hay lugar
+  const PN_SOON_W = 60, PN_GAP = 12, PN_PAD = 8;
+  const PN_REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pnFits = new Map(); // wrap -> fit(); se reajusta todo al cambiar el tamaño de la ventana
   window.addEventListener('resize', () => pnFits.forEach(f => f()));
 
@@ -136,25 +136,62 @@
         <button class="crate-btn crate-prev" type="button" aria-label="${o.prev}">←</button>
         <button class="crate-btn crate-next" type="button" aria-label="${o.next}">→</button>
       </div>
-      <div class="pn-grid${o.portrait ? ' portrait' : ''}">${panels}<div class="pn-soon" aria-hidden="true">${t('comingSoon')}</div></div>`;
+      <div class="pn-scroll"><div class="pn-grid${o.portrait ? ' portrait' : ''}">${panels}<div class="pn-soon" aria-hidden="true">${t('comingSoon')}</div></div></div>`;
 
+    const scroller = wrap.querySelector('.pn-scroll');
     const grid = wrap.querySelector('.pn-grid');
     const q = s => wrap.querySelector(s);
 
-    // Ancho del panel abierto según el espacio disponible; si no alcanza para
-    // mostrar tapa + texto, pasa a modo vertical (acordeón).
-    const fit = () => {
-      const W = grid.clientWidth;
+    // Las tapas contraídas son siempre tiras verticales (disposición horizontal).
+    // El panel abierto tiene un ancho mínimo; si no entra en la pantalla, el
+    // conjunto se desplaza con scroll horizontal (con bordes que se desvanecen).
+    const metrics = () => {
+      const W = scroller.clientWidth;
       const cw = n <= 2 ? 120 : n <= 4 ? 96 : 72;
-      const aw = W - (n - 1) * cw - PN_SOON_W - PN_GAP * n;
-      grid.classList.toggle('vert', PN_ALWAYS_VERT || aw < (o.portrait ? 540 : 620));
+      const minAw = o.portrait ? 540 : 620;
+      const aw = Math.max(W - PN_PAD - (n - 1) * cw - PN_SOON_W - PN_GAP * n, minAw);
+      return { W, cw, aw };
+    };
+
+    // Bordes que se desvanecen solo del lado donde hay más contenido
+    const edges = () => {
+      const x = scroller.scrollLeft, max = scroller.scrollWidth - scroller.clientWidth;
+      scroller.style.setProperty('--fl', x > 2 ? '40px' : '0px');
+      scroller.style.setProperty('--fr', max - x > 2 ? '40px' : '0px');
+    };
+    scroller.addEventListener('scroll', edges, { passive: true });
+
+    const fit = () => {
+      const { cw, aw } = metrics();
+      grid.style.width = ((n - 1) * cw + aw + PN_SOON_W + PN_GAP * n + PN_PAD) + 'px';
       grid.style.setProperty('--aw', aw + 'px');
       grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
-      grid.style.setProperty('--rows', items.map((_, i) => (i === state.sel ? (o.portrait ? '760px' : '660px') : '64px')).join(' '));
+      edges();
+    };
+
+    // Desplazamiento suave (misma curva y duración que la apertura del panel)
+    let raf = 0;
+    const stopScroll = () => cancelAnimationFrame(raf);
+    ['wheel', 'touchstart', 'pointerdown'].forEach(ev => scroller.addEventListener(ev, stopScroll, { passive: true }));
+    const revealSelected = instant => {
+      const { W, cw, aw } = metrics();
+      const max = scroller.scrollWidth - W;
+      const left = state.sel * (cw + PN_GAP);
+      const target = Math.max(0, Math.min(max, left - Math.max(0, (W - aw) / 2)));
+      stopScroll();
+      const from = scroller.scrollLeft, d = target - from;
+      if (instant || PN_REDUCE || Math.abs(d) < 2) { scroller.scrollLeft = target; return; }
+      const t0 = performance.now(), dur = 600;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur);
+        scroller.scrollLeft = from + d * (1 - Math.pow(1 - k, 5)); // easeOutQuint
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     };
     pnFits.set(wrap, fit);
 
-    const select = i => {
+    const select = (i, instant) => {
       if (i < 0 || i >= n) return;
       state.sel = i;
       wrap.querySelectorAll('.pn-panel').forEach(el => {
@@ -166,6 +203,7 @@
       q('.crate-prev').disabled = i === 0;
       q('.crate-next').disabled = i === n - 1;
       fit();
+      revealSelected(instant);
     };
 
     wrap.querySelectorAll('.pn-panel').forEach(el => {
@@ -182,7 +220,7 @@
       if (e.key === 'ArrowLeft') select(state.sel - 1);
       if (e.key === 'ArrowRight') select(state.sel + 1);
     };
-    select(state.sel);
+    select(state.sel, true);
   }
 
 
