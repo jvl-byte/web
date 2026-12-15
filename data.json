@@ -1,6 +1,23 @@
 {
   "discos": [
     {
+      "id": "1797299018099",
+      "titulo": "Klezmer Três Rios",
+      "subtitulo": "",
+      "artista": "Klezmer Três Rios",
+      "año": "2026",
+      "descripcion": {
+        "es": "En el barrio de Bom Retiro, en São Paulo, el klezmer echó raíces dando forma a un shtetl en el trópico. Desde 2019, Klezmer Três Rios hace música en ese territorio de memoria inmigrante.\n\nEste primer álbum reúne siete composiciones gestadas a lo largo de siete años de trabajo colectivo. Es una música de diáspora en la que las raíces del este europeo y la tradición sefardí dialogan y se funden con los ritmos del nordeste brasileño, como el baião, el forró y los pífanos, evocando recuerdos familiares y escenas del barrio.",
+        "en": "In the Bom Retiro neighborhood of São Paulo, klezmer put down roots, giving shape to a shtetl in the tropics. Since 2019, Klezmer Três Rios has been making music within this territory of immigrant memory.\n\nThis debut album brings together seven compositions crafted over seven years of collective work. It is a music of diaspora where Eastern European roots and Sephardic tradition converse and merge with rhythms from the Brazilian Northeast—such as baião, forró, and pífano flutes—evoking family memories and scenes of the neighborhood.",
+        "pt": "No bairro do Bom Retiro, em São Paulo, o klezmer criou raízes, dando forma a um shtetl nos trópicos. Desde 2019, a Klezmer Três Rios faz música nesse território de memória imigrante.\n\nEste primeiro álbum reúne sete composições gestadas ao longo de sete anos de trabalho coletivo. É uma música de diáspora em que as raízes do Leste Europeu e a tradição sefardita dialogam e se fundem com os ritmos do Nordeste brasileiro — como o baião, o forró e os pífanos —, evocando lembranças familiares e cenas do bairro."
+      },
+      "cover": "klezmertresrios-cover.jpg",
+      "bandcamp": "https://jeveldiscos.bandcamp.com/album/klezmer-tr-s-rios",
+      "destacado": true,
+      "recordbox": true,
+      "reseñaId": ""
+    },
+    {
       "id": "1783992912252",
       "titulo": "Parke Sessions Vol.1 - Pascal Demalsy",
       "subtitulo": "",
@@ -13,7 +30,7 @@
       },
       "bandcamp": "https://jeveldiscos.bandcamp.com/album/parke-sessions-vol-1-pascal-demalsy",
       "cover": "parke_seshn_1_cover.jpg.jpeg",
-      "destacado": true,
+      "destacado": false,
       "recordbox": true,
       "reseñaId": ""
     },
