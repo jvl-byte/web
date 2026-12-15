@@ -80,6 +80,7 @@
     { bg: '#1a1209', ink: '#fafafa' }
   ];
   const PN_SOON_W = 60, PN_GAP = 12;
+  const PN_ALWAYS_VERT = true; // true: siempre acordeón vertical (barras apiladas); false: horizontal cuando hay lugar
   const pnFits = new Map(); // wrap -> fit(); se reajusta todo al cambiar el tamaño de la ventana
   window.addEventListener('resize', () => pnFits.forEach(f => f()));
 
@@ -146,7 +147,7 @@
       const W = grid.clientWidth;
       const cw = n <= 2 ? 120 : n <= 4 ? 96 : 72;
       const aw = W - (n - 1) * cw - PN_SOON_W - PN_GAP * n;
-      grid.classList.toggle('vert', aw < (o.portrait ? 540 : 620));
+      grid.classList.toggle('vert', PN_ALWAYS_VERT || aw < (o.portrait ? 540 : 620));
       grid.style.setProperty('--aw', aw + 'px');
       grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
       grid.style.setProperty('--rows', items.map((_, i) => (i === state.sel ? (o.portrait ? '760px' : '660px') : '64px')).join(' '));
