@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../style.css?v={{ site.time | date: '%s' }}"/>
 <link rel="stylesheet" href="../panels.css?v={{ site.time | date: '%s' }}"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 .dp-main { max-width: 960px; margin: 0 auto; padding: 4rem 2rem 6rem; }
 @media (max-width: 600px) { .dp-main { padding: 2.5rem 1rem 4rem; } }
@@ -44,7 +44,39 @@
   const state = { sel: 0 };
   let data = null, failed = false;
 
+  // ---- Precio según país: Argentina → $7.000 · resto del mundo → USD 5 ----
+  const PRICE_AR = '$7.000';
+  const PRICE_INTL = 'USD 5';
+
+  // Estimación inmediata (sin red) por zona horaria del dispositivo
+  function guessCountry() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (tz.indexOf('America/Argentina/') === 0 || tz === 'America/Buenos_Aires') return 'AR';
+    } catch (e) {}
+    return '';
+  }
+  let country = guessCountry();
+
+  // Confirmación por IP (más precisa); si falla, queda la estimación anterior
+  async function detectCountry() {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch('https://api.country.is/', { signal: ctrl.signal });
+      clearTimeout(timer);
+      const j = await r.json();
+      return (j && j.country) || '';
+    } catch (e) { return ''; }
+  }
+
+  function applyPrices() {
+    const price = country === 'AR' ? PRICE_AR : PRICE_INTL;
+    (data.fanzines || []).forEach(z => { if (!z.agotado) z.precio = price; });
+  }
+
   function render(lang) {
+    applyPrices();
     makePanels({
       wrap,
       items: data.fanzines || [],
@@ -90,6 +122,12 @@
     else if (failed) showError(wrap, load);
   });
   load();
+  detectCountry().then(c => {
+    if (c && c !== country) {
+      country = c;
+      if (data) render(currentLang());
+    }
+  });
 })();
 </script>
 </body>
