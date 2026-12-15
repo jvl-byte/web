@@ -422,16 +422,54 @@ function setupDotNav() {
     });
   };
 
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      });
-    },
-    { threshold: 0.4, rootMargin: '-10% 0px -10% 0px' }
-  );
+  // La sección activa es la última cuyo borde superior ya pasó una línea de referencia.
+  // La línea baja de ~35% de la ventana (arriba de todo) hasta el 100% (al final de la
+  // página), así TODAS las secciones se activan en algún momento, por cortas que sean,
+  // incluidas las últimas, que no pueden llegar a subir hasta la mitad de la pantalla.
+  let current = null;
+  const update = () => {
+    const doc = document.documentElement;
+    const max = Math.max(0, doc.scrollHeight - window.innerHeight);
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    const line = window.innerHeight * (0.35 + 0.65 * progress);
+    let id = sections[0].id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) id = section.id;
+    }
+    if (max > 0 && window.scrollY >= max - 4) id = sections[sections.length - 1].id;
+    if (id !== current) { current = id; setActive(id); }
+  };
 
-  sections.forEach(section => observer.observe(section));
+  // Al hacer clic en un punto, ese punto queda marcado hasta que la persona vuelva a
+  // mover la página por su cuenta (si no, una sección corta cedería el lugar a la siguiente)
+  let lockId = null, lockY = null, settleTimer = 0;
+  const armSettle = () => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { lockY = window.scrollY; }, 200);
+  };
+  const release = () => { lockId = null; lockY = null; clearTimeout(settleTimer); };
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      lockId = item.dataset.section; lockY = null;
+      current = lockId; setActive(lockId);
+      armSettle();
+    });
+  });
+  ['wheel', 'touchmove', 'keydown'].forEach(ev => window.addEventListener(ev, release, { passive: true }));
+
+  let ticking = false;
+  const onScroll = () => {
+    if (lockId) {
+      if (lockY === null) armSettle();
+      else if (Math.abs(window.scrollY - lockY) > 30) release();
+    }
+    if (lockId || ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { if (!lockId) update(); });
+  update();
 
   setupDotNavAutoHide(document.getElementById('dotNav'));
 }
