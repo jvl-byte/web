@@ -98,3 +98,9 @@
 .pn-grid.mob .pn-short { font-size: 1.15rem; }
 /* Celular: el deslizamiento horizontal lo maneja el carrusel (el vertical sigue siendo de la página) */
 .pn-grid.mob, .pn-grid.mob * { touch-action: pan-y; }
+
+/* Pantallas táctiles: botones con área de toque de al menos 44 px */
+@media (pointer: coarse) {
+  .crate-btn { width: 44px; height: 44px; }
+  .pn-actions .pn-btn { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+}

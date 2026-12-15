@@ -97,7 +97,7 @@
       const p = PN_PALETTE[i % PN_PALETTE.length];
       const cands = coverCandidates(d);
       const cover = cands.length
-        ? `<img src="${esc(cands[d._ci])}" alt="" draggable="false"/>`
+        ? `<img src="${esc(cands[d._ci])}" alt="" draggable="false" loading="lazy" decoding="async"/>`
         : fallbackHtml(esc(d.titulo), o.head(d));
       const body = o.body ? o.body(d) : '';
       return `
