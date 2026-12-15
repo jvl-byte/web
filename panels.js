@@ -147,22 +147,26 @@
     // conjunto se desplaza con scroll horizontal (con bordes que se desvanecen).
     const metrics = () => {
       const W = scroller.clientWidth;
-      const cw = n <= 2 ? 120 : n <= 4 ? 96 : 72;
-      const minAw = o.portrait ? 540 : 620;
+      // Móvil: el panel abierto ocupa casi todo el ancho y las tiras vecinas asoman a los costados
+      const mob = W < 600;
+      const cw = mob ? 44 : n <= 2 ? 120 : n <= 4 ? 96 : 72;
+      const minAw = mob ? W - 56 : o.portrait ? 540 : 620;
       const aw = Math.max(W - PN_PAD - (n - 1) * cw - PN_SOON_W - PN_GAP * n, minAw);
-      return { W, cw, aw };
+      return { W, cw, aw, mob };
     };
 
     // Bordes que se desvanecen solo del lado donde hay más contenido
     const edges = () => {
       const x = scroller.scrollLeft, max = scroller.scrollWidth - scroller.clientWidth;
-      scroller.style.setProperty('--fl', x > 2 ? '40px' : '0px');
-      scroller.style.setProperty('--fr', max - x > 2 ? '40px' : '0px');
+      const f = scroller.clientWidth < 600 ? '18px' : '40px';
+      scroller.style.setProperty('--fl', x > 2 ? f : '0px');
+      scroller.style.setProperty('--fr', max - x > 2 ? f : '0px');
     };
     scroller.addEventListener('scroll', edges, { passive: true });
 
     const fit = () => {
-      const { cw, aw } = metrics();
+      const { cw, aw, mob } = metrics();
+      grid.classList.toggle('mob', mob);
       grid.style.width = ((n - 1) * cw + aw + PN_SOON_W + PN_GAP * n + PN_PAD) + 'px';
       grid.style.setProperty('--aw', aw + 'px');
       grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
