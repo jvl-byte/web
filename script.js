@@ -577,9 +577,9 @@ function setupSharedChrome() {
   document.querySelectorAll('.lang-switcher[data-auto]').forEach(el => {
     if (el.children.length) return;
     el.innerHTML =
-      '<button class="lang-btn" data-lang="es" data-track="idioma/es">Español</button>' +
-      '<button class="lang-btn" data-lang="pt" data-track="idioma/pt">Português</button>' +
-      '<button class="lang-btn" data-lang="en" data-track="idioma/en">English</button>';
+      '<button class="lang-btn" data-lang="es" data-track="idioma/es" aria-label="Español"><span class="lb-full">Español</span><span class="lb-short" aria-hidden="true">ES</span></button>' +
+      '<button class="lang-btn" data-lang="pt" data-track="idioma/pt" aria-label="Português"><span class="lb-full">Português</span><span class="lb-short" aria-hidden="true">PT</span></button>' +
+      '<button class="lang-btn" data-lang="en" data-track="idioma/en" aria-label="English"><span class="lb-full">English</span><span class="lb-short" aria-hidden="true">EN</span></button>';
   });
   document.querySelectorAll('footer.footer[data-auto]').forEach(el => {
     if (el.children.length) return;

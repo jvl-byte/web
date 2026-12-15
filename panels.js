@@ -167,6 +167,7 @@
     const fit = () => {
       const { cw, aw, mob } = metrics();
       grid.classList.toggle('mob', mob);
+      scroller.style.touchAction = mob ? 'pan-y' : ''; // celular: el deslizamiento horizontal lo maneja el carrusel
       grid.style.width = ((n - 1) * cw + aw + PN_SOON_W + PN_GAP * n + PN_PAD) + 'px';
       grid.style.setProperty('--aw', aw + 'px');
       grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
@@ -200,6 +201,36 @@
       };
       raf = requestAnimationFrame(step);
     };
+    // Celular: el dedo arrastra el carrusel y, al soltar, pasa al disco anterior o siguiente
+    let sw = null, swiped = false;
+    scroller.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'mouse' || scroller.clientWidth >= 600) return;
+      stopScroll();
+      sw = { id: ev.pointerId, x: ev.clientX, left: scroller.scrollLeft, moved: false, v: 0, lx: ev.clientX, lt: performance.now() };
+    });
+    scroller.addEventListener('pointermove', ev => {
+      if (!sw || ev.pointerId !== sw.id) return;
+      const dx = ev.clientX - sw.x;
+      if (!sw.moved) { if (Math.abs(dx) < 8) return; sw.moved = true; try { scroller.setPointerCapture(sw.id); } catch (e) {} }
+      scroller.scrollLeft = sw.left - dx;
+      const now = performance.now();
+      sw.v = 0.7 * sw.v + 0.3 * (ev.clientX - sw.lx) / Math.max(1, now - sw.lt);
+      sw.lx = ev.clientX; sw.lt = now;
+    });
+    const endSwipe = (ev, cancelled) => {
+      if (!sw || ev.pointerId !== sw.id) return;
+      const s0 = sw; sw = null;
+      if (!s0.moved) return;
+      swiped = true; setTimeout(() => { swiped = false; }, 0);
+      const dx = ev.clientX - s0.x;
+      const dir = cancelled ? 0 : (Math.abs(s0.v) > 0.35 ? -Math.sign(s0.v) : Math.abs(dx) > 40 ? -Math.sign(dx) : 0);
+      const to = Math.max(0, Math.min(n - 1, state.sel + dir));
+      if (to !== state.sel) select(to); else revealSelected(false);
+    };
+    scroller.addEventListener('pointerup', ev => endSwipe(ev, false));
+    scroller.addEventListener('pointercancel', ev => endSwipe(ev, true));
+    scroller.addEventListener('click', ev => { if (swiped) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+
     pnFits.set(wrap, fit);
 
     const select = (i, instant) => {

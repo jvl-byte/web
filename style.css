@@ -875,8 +875,8 @@ body::before {
    para que no se pisen con el selector de idiomas fijo */
 @media (max-width: 600px) {
   .lang-switcher:has(+ .page-header) { top: 0.9rem; left: 50%; transform: translateX(-50%); }
-  .page-header { padding: 5.9rem 1.2rem 3rem; }
-  .page-header .page-back { top: 3.6rem; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
+  .page-header { padding: 6.4rem 1.2rem 3rem; }
+  .page-header .page-back { top: 4.1rem; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
   .page-label { margin-bottom: 0.7rem; }
 }
 
@@ -896,3 +896,11 @@ body::before {
   transition: background 0.15s, color 0.15s;
 }
 .status-retry:hover { background: var(--ink); color: var(--paper); }
+
+/* ---- Selector de idioma en celular: ES / PT / EN, con área táctil más grande ---- */
+.lb-short { display: none; }
+@media (max-width: 600px) {
+  .lb-full { display: none; }
+  .lb-short { display: inline; }
+  .lang-btn { min-width: 46px; min-height: 40px; padding: 0.5rem 0.7rem; font-size: 0.82rem; letter-spacing: 0.1em; }
+}

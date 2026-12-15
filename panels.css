@@ -82,9 +82,9 @@
 
 /* ---- Móvil: panel abierto a casi todo el ancho, con las tiras vecinas asomando ---- */
 .pn-grid.mob { height: 560px; transition: grid-template-columns 0.6s cubic-bezier(0.22,1,0.36,1), height 0.5s cubic-bezier(0.22,1,0.36,1); }
-.pn-grid.mob .pn-num { font-size: 0.72rem; top: 14px; }
+.pn-grid.mob .pn-num { font-size: 0.88rem; top: 14px; }
 .pn-grid.mob .pn-short { font-size: 1.1rem; top: 48px; max-height: calc(100% - 96px); }
-.pn-grid.mob .pn-year { font-size: 0.75rem; bottom: 14px; }
+.pn-grid.mob .pn-year { font-size: 0.88rem; bottom: 14px; }
 .pn-grid.mob .pn-on { flex-direction: column; gap: 14px; padding: 16px; overflow-y: auto; }
 .pn-grid.mob .pn-left { flex: none; }
 .pn-grid.mob .pn-cover { width: calc(100% - 6px); height: auto; aspect-ratio: 1; box-shadow: 5px 5px 0 var(--ink); }
@@ -93,3 +93,8 @@
 .pn-grid.mob .pn-desc { overflow: visible; margin: 0; }
 .pn-grid.mob .pn-actions { padding-bottom: 8px; }
 .pn-grid.portrait.mob .pn-cover { width: min(calc(100% - 6px), 240px); aspect-ratio: 3 / 4; }
+.pn-grid.mob .pn-off.has-img::after { background: rgba(26,18,9,0.68); }
+.pn-grid.mob .pn-off > span { text-shadow: 0 1px 3px rgba(0,0,0,0.75); }
+.pn-grid.mob .pn-short { font-size: 1.15rem; }
+/* Celular: el deslizamiento horizontal lo maneja el carrusel (el vertical sigue siendo de la página) */
+.pn-grid.mob, .pn-grid.mob * { touch-action: pan-y; }
