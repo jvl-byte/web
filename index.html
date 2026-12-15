@@ -18,8 +18,9 @@
 /* ---- FANZINES (acceso a /dipoyk) ---- */
 .fanzine { padding: 5rem 2rem; border-bottom: 2px solid var(--ink); max-width: 960px; margin: 0 auto; }
 .fanzine-teaser { text-align: center; padding: 1rem 0 0.5rem; }
+.fanzine-teaser-label { font-family: var(--font-text); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
 .fanzine-teaser-title { font-family: var(--font-title); font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; margin-bottom: 1rem; }
-.fanzine-teaser-desc { font-family: var(--font-text); font-size: 1rem; line-height: 1.75; color: var(--text-soft); max-width: 46ch; margin: 0 auto 2rem; }
+.fanzine-teaser-desc { font-family: var(--font-text); font-size: 1rem; line-height: 1.75; color: var(--text-soft); max-width: 52ch; margin: 0 auto 2rem; text-wrap: balance; }
 @media (max-width: 600px) { .fanzine { padding: 3rem 1rem; } }
 </style>
 <noscript><style>.recordbox-empty,[data-i18n="recordboxLoading"]{display:none}</style></noscript>
@@ -139,10 +140,11 @@
 <!-- FANZINES → /dipoyk -->
 <section class="fanzine" id="fanzine">
   <div class="fanzine-teaser">
+    <p class="fanzine-teaser-label" id="fz-label">Fanzine</p>
     <h2 class="fanzine-teaser-title">Di Poyk</h2>
-    <p class="fanzine-teaser-desc" data-i18n="fanzineTeaser">Todos los números de nuestros fanzines, en Di Poyk.</p>
+    <p class="fanzine-teaser-desc" id="fz-desc">Una revista por y para klezmorim y para quienes aman el klezmer y su lengua. Arrimá tu silla.</p>
     <a href="dipoyk/" class="btn-bandcamp">
-      <span data-i18n="fanzineBtn">Ver los fanzines</span>
+      <span id="fz-btn">Ver los números</span>
       <span class="btn-arrow">→</span>
     </a>
   </div>
@@ -328,5 +330,22 @@
 })();
 </script>
 
+<script>
+// Textos de la sección Di Poyk (propios de esta sección, en los tres idiomas)
+(function () {
+  const FZ = {
+    es: { label: 'Fanzine', desc: 'Una revista por y para klezmorim y para quienes aman el klezmer y su lengua. Arrimá tu silla.', btn: 'Ver los números' },
+    pt: { label: 'Fanzine', desc: 'Uma revista por e para klezmorim e para quem ama o klezmer e sua língua. Puxe uma cadeira.', btn: 'Ver as edições' },
+    en: { label: 'Fanzine', desc: 'A magazine by and for klezmorim, and for anyone who loves klezmer and its language. Pull up a chair.', btn: 'See the issues' }
+  };
+  const $ = id => document.getElementById(id);
+  function apply(lang) {
+    const x = FZ[lang] || FZ.es;
+    $('fz-label').textContent = x.label; $('fz-desc').textContent = x.desc; $('fz-btn').textContent = x.btn;
+  }
+  apply(window.JevelPanels ? JevelPanels.currentLang() : 'es');
+  document.addEventListener('jevel:langchange', e => apply(e.detail.lang));
+})();
+</script>
 </body>
 </html>
