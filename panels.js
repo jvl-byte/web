@@ -170,8 +170,15 @@
       grid.style.width = ((n - 1) * cw + aw + PN_SOON_W + PN_GAP * n + PN_PAD) + 'px';
       grid.style.setProperty('--aw', aw + 'px');
       grid.style.setProperty('--cols', items.map((_, i) => (i === state.sel ? aw : cw) + 'px').join(' ') + ' ' + PN_SOON_W + 'px');
+      // Móvil: la altura se ajusta al contenido del disco abierto (si no, los botones quedan fuera de vista)
+      if (mob) {
+        const on = grid.querySelectorAll('.pn-panel')[state.sel];
+        const l = on && on.querySelector('.pn-left'), r = on && on.querySelector('.pn-right');
+        if (l && r) grid.style.height = Math.max(460, l.offsetHeight + r.offsetHeight + 14 + 32 + 4) + 'px';
+      } else grid.style.height = '';
       edges();
     };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit());
 
     // Desplazamiento suave (misma curva y duración que la apertura del panel)
     let raf = 0;

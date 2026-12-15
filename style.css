@@ -871,6 +871,15 @@ body::before {
 }
 @media (max-width: 600px) { .page-back { right: 1rem; } }
 
+/* Encabezado de páginas internas en celular: idiomas y "Inicio" centrados, uno bajo el otro,
+   para que no se pisen con el selector de idiomas fijo */
+@media (max-width: 600px) {
+  .lang-switcher:has(+ .page-header) { top: 0.9rem; left: 50%; transform: translateX(-50%); }
+  .page-header { padding: 5.9rem 1.2rem 3rem; }
+  .page-header .page-back { top: 3.6rem; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
+  .page-label { margin-bottom: 0.7rem; }
+}
+
 /* Mensajes de carga, vacío y error (todas las páginas) */
 .status-msg { text-align: center; padding: 5rem 2rem; font-family: var(--font-text); font-size: 1rem; line-height: 1.7; color: var(--text-soft); }
 .status-retry {
